@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>WATTQILA - Intelligent Energy Resilience</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#e2e3e0", "on-error": "#ffffff", "inverse-surface": "#2e312f", "on-secondary-container": "#506b00", "primary-container": "#1a1c1e", "primary-fixed": "#e2e2e5", "surface-container-low": "#f3f4f1", "surface-dim": "#d9dad7", "secondary-fixed-dim": "#a4d700", "on-secondary": "#ffffff", "secondary-container": "#b9f208", "surface-tint": "#5d5e61", "surface-bright": "#f9faf7", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#1a1c1e", "inverse-on-surface": "#f0f1ee", "outline-variant": "#c5c6ca", "surface-container": "#edeeeb", "on-background": "#191c1b", "tertiary-fixed-dim": "#c0c7d6", "on-primary-fixed-variant": "#454749", "on-tertiary": "#ffffff", "primary-fixed-dim": "#c6c6c9", "on-surface-variant": "#44474a", "on-secondary-fixed-variant": "#394d00", "on-tertiary-container": "#7d8492", "on-primary-container": "#838486", "error": "#ba1a1a", "tertiary-fixed": "#dce2f3", "on-error-container": "#93000a", "surface": "#f9faf7", "secondary-fixed": "#bcf511", "on-surface": "#191c1b", "outline": "#75777a", "on-tertiary-fixed": "#151c27", "inverse-primary": "#c6c6c9", "on-tertiary-fixed-variant": "#404754", "surface-container-high": "#e7e8e6", "tertiary-container": "#151c27", "error-container": "#ffdad6", "primary": "#000000", "secondary": "#4d6700", "background": "#f9faf7", "on-primary": "#ffffff", "surface-container-highest": "#e2e3e0", "tertiary": "#000000", "on-secondary-fixed": "#151f00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2.5rem", "space-sm": "0.75rem", "space-xs": "0.5rem", "gutter": "1.5rem", "margin": "3rem", "gutter-mobile": "1rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem" }, "fontFamily": { "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "data-metric": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "label-caps": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "display-hero": ["Inter"], "display-hero-mobile": ["Inter"], "headline-sm": ["Inter"] }, "fontSize": { "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "data-metric": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter h-20 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="home" href="#"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><span class="font-headline-sm text-headline-sm tracking-tight text-primary">WATTQILA</span></a></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-md text-label-md rounded-lg"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="power-stations" href="#">Power Stations</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="power-calculator" href="#">Power Calculator</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About Us</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact-us" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center justify-center px-space-lg py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-all hover:bg-secondary-container hover:text-on-secondary-container" data-path="power-stations" href="#">View Stations</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Top Protocol Ambient Banner -->
+<section class="w-full bg-surface-container-low py-space-sm">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter flex flex-col md:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-highest">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface tracking-wider">Logistics Stream: Live</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">South Asian Primary Dispatch Hub: DHA Phase 6 Karachi</span>
+</div>
+<div class="flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
+          Heavy-Battery Transit Certified
+        </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">local_shipping</span>
+          Inspected Pallet Cargo
+        </span>
+</div>
+</div>
+</section>
+<!-- Editorial Hero Section -->
+<section class="w-full bg-surface py-space-xl">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter">
+<!-- Breadcrumb & Badge -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-lg">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors" data-path="home" href="#">Home</a>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="text-on-surface-variant">Customer Information</span>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="text-primary font-semibold">Shipping &amp; Delivery</span>
+</nav>
+<div class="inline-flex items-center gap-2 px-space-md py-1 rounded-full bg-surface-container-high w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface tracking-wider">Customer Information Protocol</span>
+</div>
+</div>
+<!-- Main Headline Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-end pb-space-xl">
+<div class="lg:col-span-8 flex flex-col gap-space-sm">
+<h1 class="font-display-hero text-display-hero tracking-tight text-primary">Shipping &amp; Delivery</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Everything you need to know about receiving your WATTQILA order. Precision energy reserves engineered for seamless delivery straight to your doorstep or operational site.
+          </p>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-space-xs bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Hub Direct Telemetry</span>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold">Ready For Dispatch</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-data-metric text-data-metric text-primary">99.4%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">On-schedule secure handover rate</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary-container h-full w-[99.4%]"></div>
+</div>
+</div>
+</div>
+<!-- Protocol Reassurance Badges -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">warehouse</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Direct Dispatch from Karachi Hub</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Central facility in DHA Phase 6 and Korangi</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Verified Transit Handover</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Chain-of-custody tracking with dedicated cargo</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Official Inspection Protocol</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Customer doorstep security verification standard</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Visual Break: Logistics Hub & Fleet Render -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl overflow-hidden p-space-lg flex flex-col justify-between shadow-sm relative">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Logistics Infrastructure</span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps">Secure Battery Chain</span>
+</div>
+<div class="my-space-lg">
+<img class="w-full h-72 object-cover rounded-lg" data-alt="High precision architectural clean room dispatch bay for high capacity portable power stations, clean white and charcoal tones, modern industrial lighting, packaged high tech hardware lined on precision transport pallets with lime green verification security tags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlw4lutwtrlAxBkveSy8CfsXUYOOnF_iBiIUvLOiOUrY3ZrUCfS6rdgWq3YFrzhfSVM0DgbFNopWgNcFBP-Lr-3UIAU4Zq0_IGPjWqptL-nD76NcAkdnwzV7hjjX4HtQW6LNAT4StQgtn29VpWQtCiaBUqtvrU2t_B6tNiqXOm8ieG5_ppSTFdomvv7whrVZx4pnbbPQYZriqq7MgKgMrd3leEsqVWuyfgcToOhVk"/>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm text-on-surface-variant font-body-sm text-body-sm">
+<span>Specialized handling for high-density lithium iron phosphate cells</span>
+<span class="text-primary font-medium">Class 9 Dangerous Goods Compliant</span>
+</div>
+</div>
+<div class="lg:col-span-5 bg-primary text-on-primary rounded-xl p-space-lg flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-secondary-container tracking-wider">Transit Integrity</span>
+<h2 class="font-headline-md text-headline-md text-on-primary">Machined for Extreme Shocks</h2>
+<p class="font-body-md text-body-md text-on-primary-container mt-2">
+              Every WATTQILA station is sealed within custom molded high-density foam buffers, internal vapor shielding, and twin tamper-evident holographic bands before leaving our Karachi dispatch floor.
+            </p>
+</div>
+<div class="grid grid-cols-2 gap-space-md mt-space-lg pt-space-md">
+<div class="bg-surface-container-lowest/10 p-space-md rounded-lg backdrop-blur-sm">
+<span class="font-data-metric text-data-metric text-on-primary block">3,000+</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Kilowatt-hours safely moved nationwide</span>
+</div>
+<div class="bg-surface-container-lowest/10 p-space-md rounded-lg backdrop-blur-sm">
+<span class="font-data-metric text-data-metric text-secondary-container block">&lt; 24h</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Damage assessment guarantee resolution</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comprehensive Policy Architecture Sections -->
+<section class="w-full bg-surface py-space-xl">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter">
+<div class="flex flex-col gap-space-xl">
+<!-- SECTION 1: WHERE WE DELIVER -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg md:p-space-xl shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">map</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">1. Where We Deliver</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                We deliver across Karachi and nationwide across Pakistan through our verified logistics network.
+              </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px] text-secondary">location_city</span>
+                    Karachi Metropolitan
+                  </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Direct delivery and technical handover from our Karachi Operations Hub (DHA Phase 6 &amp; Korangi). In-house transport technicians ensure hardware verification upon physical receipt.
+                  </p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px] text-secondary">flag</span>
+                    Nationwide Delivery
+                  </div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Major cities and regions across Pakistan via verified tracked cargo partners. Specialized fragile freight routing guarantees pallet safety during multi-city transit.
+                  </p>
+</div>
+</div>
+<div class="bg-surface-container rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant flex-shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Remote Area Verification:</strong> For remote or specific off-grid areas, please verify delivery availability with our dispatch desk before ordering. Our dispatch team will confirm road connectivity and carrier accessibility for heavy equipment.
+                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- SECTION 2: DELIVERY CHARGES -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg md:p-space-xl shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">2. Delivery Charges</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Delivery charges are calculated based on your location and the size or weight of the power station hardware. All applicable delivery charges are clearly displayed and confirmed before you complete your order during checkout.
+              </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-secondary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">price_check</span>
+                  Transparent Pricing Guarantee
+                </div>
+<h3 class="font-headline-sm text-headline-sm text-primary">No hidden freight fees. What you see at checkout is the final transit cost.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                  Because high-capacity lithium iron phosphate systems require special cargo protocols, rates reflect certified hazardous goods container protection, shock handling, and comprehensive transit loss indemnity.
+                </p>
+</div>
+<!-- Editable placeholder pill as requested -->
+<div class="p-space-md rounded-lg bg-surface-container flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline flex-shrink-0">edit_note</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">
+                  [Team Note: Specific delivery rate tiers by city or order value to be finalized by WATTQILA Operations Desk before public release]
+                </span>
+</div>
+</div>
+</div>
+</article>
+<!-- SECTION 3: DELIVERY TIME -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg md:p-space-xl shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">schedule</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">3. Delivery Time</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Expected delivery timelines depend on your destination and the dispatch schedule from our Karachi facility.
+              </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Checkout Visibility</span>
+<p class="font-body-md text-body-md text-on-surface">
+                    During checkout, your estimated delivery window will be shown based on your provided address.
+                  </p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Real-time Updates</span>
+<p class="font-body-md text-body-md text-on-surface">
+                    You will receive tracking details and schedule updates as your order moves through dispatch.
+                  </p>
+</div>
+</div>
+<!-- Editable placeholder note as requested -->
+<div class="p-space-md rounded-lg bg-surface-container flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline flex-shrink-0">edit_note</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">
+                  [Team Note: Standard transit SLA per region (e.g. Karachi transit vs. Nationwide cargo) to be confirmed by WATTQILA Logistics]
+                </span>
+</div>
+</div>
+</div>
+</article>
+<!-- SECTION 4: ORDER PROCESSING -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg md:p-space-xl shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">sync_alt</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">4. Order Processing</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Every order undergoes system verification before hardware release.
+              </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md relative">
+<!-- Step 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Phase 01</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">mark_email_read</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">Instant Confirmation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    You will receive an immediate order confirmation via email and SMS / WhatsApp once your order is successfully placed.
+                  </p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Phase 02</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">inventory_2</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">Hardware Allocation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Your power station and accessories are allocated from local inventory at our Karachi Operations Hub.
+                  </p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Phase 03</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">local_shipping</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold">Dispatch Notification</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    When your shipment is prepared and dispatched, we send you updated tracking details and technician handover telemetry.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- SECTION 5: RECEIVING YOUR ORDER & DOORSTEP INSPECTION -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg md:p-space-xl shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-4 flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">5. Receiving Your Order</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Because high-capacity power stations are precision electronic equipment, we ask all customers to inspect their delivery upon handover.
+              </p>
+</div>
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-bold">Doorstep Inspection Standard Protocol</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-semibold flex-shrink-0">
+                      1
+                    </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Outer Seal Inspection</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                        Check that the tamper-evident holographic security seals on the product carton are fully intact.
+                      </p>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-semibold flex-shrink-0">
+                      2
+                    </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Physical Condition</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                        Inspect the outer box and handles for any visible transit damage before signing or providing the release code.
+                      </p>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary font-semibold flex-shrink-0">
+                      3
+                    </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Reporting Visible Damage</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                        If you notice any external damage or seal tampering, note it immediately on the courier consignment sheet and report it to WATTQILA Support within 24 hours with photos of the package. We will immediately arrange a priority replacement or technical review.
+                      </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Transit Checklist Visual -->
+<div class="p-space-md rounded-lg bg-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary">shield</span>
+<span class="font-body-sm text-body-sm text-on-surface">Inspection ensures immediate transit liability coverage activation.</span>
+</div>
+<a class="font-label-md text-label-md text-primary hover:text-secondary flex items-center gap-1 transition-colors flex-shrink-0" data-path="warranty-and-returns" href="#">
+                  Read Warranty Policy
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Quick Support Callout Banner (Bold Charcoal with Neon Lime Accents) -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter">
+<div class="bg-primary text-on-primary rounded-xl p-space-lg md:p-space-xl relative overflow-hidden shadow-xl">
+<!-- Lime kinetic aura accent -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl relative z-10">
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-2 px-space-md py-1 rounded-full bg-surface-container-lowest/10 w-fit backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-caps text-label-caps uppercase text-secondary-container tracking-wider">Priority Dispatch Desk</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">We're Here to Help.</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-xl">
+              Have a question about your delivery? Contact our team and we'll help you resolve routing, regional scheduling, or technical handover questions.
+            </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold transition-transform hover:-translate-y-0.5" href="https://wa.me/923009288745" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+                Contact Us on WhatsApp (+92 300 WATTQILA)
+              </a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-surface-container-lowest/10 text-on-primary font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" href="tel:+922135009288">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                +92 21 3500 9288
+              </a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-md py-3 text-on-primary-container font-label-md text-label-md hover:text-on-primary transition-colors" href="mailto:ops@wattqila.com">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                ops@wattqila.com
+              </a>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col justify-between gap-space-lg bg-surface-container-lowest/5 p-space-lg rounded-xl backdrop-blur-sm">
+<div class="flex flex-col gap-space-md">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary-container">Operational Parameters</span>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary-container flex-shrink-0 mt-0.5">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-primary font-semibold">Operating Hours</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Monday to Saturday: 9:00 AM - 7:00 PM PKT</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary-container flex-shrink-0 mt-0.5">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-primary font-semibold">Karachi Central Hub</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Plot 44-C, Khayaban-e-Ittehad, DHA Phase 6, Karachi</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between font-label-caps text-label-caps uppercase text-on-primary-container">
+<span>National Carrier Protocol</span>
+<span class="text-secondary-container font-mono">PK-DISPATCH-V4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Policy Links Bar -->
+<section class="w-full bg-surface py-space-xl">
+<div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter">
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">quick_reference</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Related Operational Standards</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Review hardware coverage, calculators, and terms</span>
+</div>
+</div>
+<nav aria-label="Related Policies" class="flex flex-wrap items-center gap-space-xs">
+<a class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all shadow-sm" data-path="warranty-and-returns" href="#">
+            Warranty &amp; Returns
+          </a>
+<a class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all shadow-sm" data-path="power-calculator" href="#">
+            Power Calculator
+          </a>
+<a class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all shadow-sm" data-path="faqs" href="#">
+            FAQs
+          </a>
+<a class="px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all shadow-sm" data-path="contact-us" href="#">
+            Contact Us
+          </a>
+</nav>
+</div>
+</div>
+</section>
+<!-- Interactive Telemetry & Accordion Micro-Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Subtle hover feedback on interactive cards
+      const policyCards = document.querySelectorAll('article');
+      policyCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          card.classList.add('transition-shadow');
+        });
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg"><div class="max-w-[1360px] mx-auto px-gutter-mobile lg:px-gutter"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl pb-space-xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><span class="font-headline-sm text-headline-sm tracking-tight text-primary">WATTQILA</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Architectural clean energy systems and high-capacity portable power reserves engineered for resilience in demanding operational environments.</p><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high w-fit"><span class="w-2 h-2 rounded-full bg-secondary-container"></span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Grid Operational • PK</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Regional Operations</span><div class="flex flex-col gap-space-xs text-on-surface font-body-sm text-body-sm"><p class="font-label-md text-label-md text-primary">Southern Logistics Headquarters</p><p class="text-on-surface-variant">Plot 14-C, Khayaban-e-Shahbaz</p><p class="text-on-surface-variant">Phase 6, DHA Karachi, Pakistan</p></div><div class="pt-space-xs"><span class="inline-flex items-center gap-space-xs font-label-caps text-label-caps text-on-surface-variant uppercase"><span class="material-symbols-outlined text-[14px]">location_on</span>Dispatch Zone 01</span></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Support &amp; Dispatch</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><div class="flex flex-col"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">UAN Hotline</span><a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors" href="tel:+9221111928874">+92 (21) 111-928-874</a></div><div class="flex flex-col"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Instant Dispatch WhatsApp</span><a class="font-label-md text-label-md text-on-surface hover:text-primary transition-colors" href="https://wa.me/923009288745">+92 300 WATTQILA</a></div><div class="flex flex-col"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Technical Inquiry</span><a class="text-on-surface-variant hover:text-primary transition-colors" href="mailto:dispatch@wattqila.com">dispatch@wattqila.com</a></div></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Governance &amp; Policy</span><nav class="flex flex-col gap-space-xs font-body-sm text-body-sm" data-active-classes="font-label-md text-label-md text-primary"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About Us</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact-us" href="#">Contact Us</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="faqs" href="#">FAQs</a><a aria-current="page" class="transition-colors font-label-md text-label-md text-primary" data-path="shipping-and-delivery" href="#">Shipping &amp; Delivery</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="warranty-and-returns" href="#">Warranty &amp; Returns</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a></nav></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-xs"><span class="font-body-sm text-body-sm text-on-surface-variant">© 2025 WATTQILA. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">High-Performance Power Infrastructure</span></div></div></div></footer></body></html>

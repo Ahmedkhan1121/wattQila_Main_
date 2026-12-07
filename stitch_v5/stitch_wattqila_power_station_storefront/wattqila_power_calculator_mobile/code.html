@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#394d00", "secondary-fixed-dim": "#a4d700", "on-primary-fixed-variant": "#454749", "on-primary": "#ffffff", "on-error": "#ffffff", "outline-variant": "#c5c6ca", "on-tertiary-container": "#7d8492", "surface-variant": "#e2e3e0", "on-surface": "#191c1b", "primary-fixed-dim": "#c6c6c9", "surface-container-highest": "#e2e3e0", "on-tertiary-fixed": "#151c27", "surface-container": "#edeeeb", "error": "#ba1a1a", "on-surface-variant": "#44474a", "on-tertiary": "#ffffff", "inverse-primary": "#c6c6c9", "inverse-on-surface": "#f0f1ee", "background": "#f9faf7", "surface-container-low": "#f3f4f1", "outline": "#75777a", "primary": "#000000", "on-error-container": "#93000a", "surface-container-high": "#e7e8e6", "on-primary-fixed": "#1a1c1e", "error-container": "#ffdad6", "surface-tint": "#5d5e61", "secondary-fixed": "#bcf511", "on-secondary-container": "#506b00", "surface-dim": "#d9dad7", "on-background": "#191c1b", "on-primary-container": "#838486", "primary-container": "#1a1c1e", "tertiary": "#000000", "tertiary-fixed-dim": "#c0c7d6", "tertiary-container": "#151c27", "inverse-surface": "#2e312f", "on-secondary": "#ffffff", "surface": "#f9faf7", "on-secondary-fixed": "#151f00", "surface-container-lowest": "#ffffff", "secondary-container": "#b9f208", "surface-bright": "#f9faf7", "secondary": "#4d6700", "on-tertiary-fixed-variant": "#404754", "tertiary-fixed": "#dce2f3", "primary-fixed": "#e2e2e5" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "space-md": "1rem", "space-xs": "0.5rem", "margin-mobile": "1.25rem", "space-sm": "0.75rem", "gutter": "1.5rem", "margin": "3rem", "space-xl": "2.5rem", "space-lg": "1.5rem" }, "fontFamily": { "data-metric": ["Inter"], "headline-sm": ["Inter"], "label-caps": ["Inter"], "body-lg": ["Inter"], "display-hero-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "display-hero": ["Inter"] }, "fontSize": { "data-metric": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-secondary-fixed selection:text-on-secondary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AOf_eGOMQvU_Y16BwGq6h0y8t7mU4iQ21fC1vV-ZqW=s0"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase">WATTQILA</span><span class="hidden">Power Calculator</span></div><div class="flex items-center gap-space-sm"><a class="flex items-center gap-1.5 h-11 px-3.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors" data-path="catalog-products" href="#"><span class="material-symbols-outlined text-[18px] text-on-surface">storefront</span><span class="font-label-caps text-label-caps uppercase text-on-surface tracking-wider">Shop</span></a><a aria-label="User Account" class="w-11 h-11 flex items-center justify-center" data-path="account-settings" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full">
+<!-- Subtle Architectural Indicator -->
+<div class="px-margin-mobile pt-space-md pb-space-xs flex items-center justify-between">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">Karachi Household Sizing Tool</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">v2.4 Smart Grid</span>
+</div>
+<!-- Hero Section -->
+<section class="px-margin-mobile pt-space-sm pb-space-lg flex flex-col gap-space-sm">
+<div class="inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="font-label-caps text-label-caps uppercase tracking-widest font-semibold">SIMPLE SIZING TOOL</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">
+      Find the Right Power Station for Your Home
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+      Select your appliances and outage hours to see which power station fits your home.
+    </p>
+<div class="pt-space-xs flex flex-col gap-space-xs">
+<a class="h-12 w-full rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-transform" href="#step-appliances">
+<span>Start Calculating</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+<span class="font-body-sm text-body-sm">Takes under 60 seconds · No electrical knowledge needed</span>
+</div>
+</div>
+</section>
+<!-- STEP 1: Appliances Selection -->
+<section class="px-margin-mobile py-space-md flex flex-col gap-space-md scroll-mt-20" id="step-appliances">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">1. What Do You Want to Keep Running?</h2>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-semibold" id="total-selected-badge">0 items</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tap an appliance and set the quantity:</p>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-margin-mobile px-margin-mobile no-scrollbar" id="category-filter-bar">
+<button class="filter-pill active px-3.5 py-1.5 rounded-full text-label-caps font-label-caps uppercase transition-colors bg-primary text-on-primary font-semibold whitespace-nowrap" data-filter="all" type="button">All</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-caps font-label-caps uppercase transition-colors bg-surface-container text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-filter="essential" type="button">Essential</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-caps font-label-caps uppercase transition-colors bg-surface-container text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-filter="cooling" type="button">Cooling &amp; Fans</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-caps font-label-caps uppercase transition-colors bg-surface-container text-on-surface-variant hover:text-on-surface whitespace-nowrap" data-filter="heavy" type="button">Kitchen &amp; Heavy</button>
+</div>
+<!-- Appliance Cards Container -->
+<div class="flex flex-col gap-space-sm" id="appliances-container">
+<!-- 1. Ceiling Fan -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="cooling essential" data-id="fan-ceiling">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">mode_fan</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Ceiling Fan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">75W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1.5 overflow-x-auto">
+<button class="variant-btn active px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-primary text-on-primary" data-watts="75" type="button">Standard (75W)</button>
+<button class="variant-btn px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-surface-container text-on-surface-variant hover:text-on-surface" data-watts="40" type="button">Inverter BLDC (40W)</button>
+<button class="variant-btn px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-surface-container text-on-surface-variant hover:text-on-surface" data-watts="65" type="button">Not Sure (65W)</button>
+</div>
+</div>
+<!-- 2. DC Fan -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="cooling essential" data-id="fan-dc">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">cyclone</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">DC Fan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">35W each (Energy Saver)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 3. Pedestal Fan -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="cooling" data-id="fan-pedestal">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">air</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Pedestal Fan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">85W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 4. LED Bulb -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="light-led">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">LED Bulb</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">12W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. Tube Light -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="light-tube">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">horizontal_rule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Tube Light</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">28W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 6. Refrigerator -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="kitchen heavy" data-id="fridge">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">kitchen</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Refrigerator</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">160W running</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1.5">
+<button class="variant-btn active px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-primary text-on-primary" data-watts="160" type="button">Inverter (160W)</button>
+<button class="variant-btn px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-surface-container text-on-surface-variant hover:text-on-surface" data-watts="320" type="button">Direct Cool (320W)</button>
+</div>
+</div>
+<!-- 7. LED TV -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="tv-led">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">tv</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">LED TV (43"-55")</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">95W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 8. Wi-Fi Router -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="router-wifi">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">router</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Wi-Fi Router</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">15W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 9. Laptop -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="laptop">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">laptop_mac</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Laptop Charger</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">65W each</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 10. Mobile Phone -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="essential" data-id="phone">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">smartphone</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Mobile Phone</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">18W fast charge</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 11. Water Pump -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="heavy" data-id="water-pump">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">water_damage</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Water Pump (0.5 HP)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">450W running</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 12. Air Conditioner -->
+<div class="appliance-card p-space-md rounded-xl bg-surface-container-lowest transition-all" data-category="cooling heavy" data-id="ac-inverter">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[22px]">ac_unit</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Inverter AC</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant rated-wattage-label">1,100W avg running</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button aria-label="Decrease quantity" class="btn-dec w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="qty-display font-headline-sm text-headline-sm font-semibold w-7 text-center text-on-surface">0</span>
+<button aria-label="Increase quantity" class="btn-inc w-9 h-9 rounded-lg bg-primary text-on-primary hover:bg-surface-tint flex items-center justify-center active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1.5">
+<button class="variant-btn active px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-primary text-on-primary" data-watts="1100" type="button">1.0 Ton (1,100W)</button>
+<button class="variant-btn px-2.5 py-1 rounded text-label-caps font-label-caps uppercase bg-surface-container text-on-surface-variant hover:text-on-surface" data-watts="1650" type="button">1.5 Ton (1,650W)</button>
+</div>
+</div>
+</div>
+</section>
+<!-- STEP 2: Backup Duration -->
+<section class="px-margin-mobile py-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">2. How Long Do You Need Backup?</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select typical loadshedding duration for your area:</p>
+</div>
+<!-- Duration 2-Column Grid -->
+<div class="grid grid-cols-2 gap-2.5" id="hours-grid">
+<button class="hour-btn p-space-md rounded-xl text-left bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col justify-between h-20" data-hours="2" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">2 Hours</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Quick relief</span>
+</button>
+<button class="hour-btn active p-space-md rounded-xl text-left bg-primary text-on-primary transition-all flex flex-col justify-between h-20 relative overflow-hidden" data-hours="4" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-primary">4 Hours</span>
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary-fixed uppercase font-semibold">Most Common</span>
+</button>
+<button class="hour-btn p-space-md rounded-xl text-left bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col justify-between h-20" data-hours="6" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">6 Hours</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Extended</span>
+</button>
+<button class="hour-btn p-space-md rounded-xl text-left bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col justify-between h-20" data-hours="8" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">8 Hours</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Overnight Sleep</span>
+</button>
+<button class="hour-btn p-space-md rounded-xl text-left bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col justify-between h-20" data-hours="10" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">10 Hours</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Full Day Work</span>
+</button>
+<button class="hour-btn p-space-md rounded-xl text-left bg-surface-container-lowest hover:bg-surface-container transition-all flex flex-col justify-between h-20" data-hours="12" type="button">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">12 Hours</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Severe Outage</span>
+</button>
+</div>
+<!-- Custom Hours Input Stepper -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Custom Backup Target</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Adjust precise hours</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center active:scale-95 transition-transform" id="btn-custom-minus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-semibold w-8 text-center text-on-surface" id="custom-hours-val">4h</span>
+<button class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center active:scale-95 transition-transform" id="btn-custom-plus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- STEP 3: Results & Telemetry -->
+<section class="px-margin-mobile py-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">3. Here's What Your Home Needs</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time load analysis based on your selection:</p>
+</div>
+<!-- Dark Charcoal Telemetry Console Card -->
+<div class="p-space-lg rounded-xl bg-primary text-on-primary flex flex-col gap-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">bolt</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed uppercase font-semibold tracking-wider">Live System Demand</span>
+</div>
+<div class="px-2 py-0.5 rounded bg-surface-container-highest/20 font-label-caps text-label-caps text-on-primary font-semibold">
+          Active Calibrated
+        </div>
+</div>
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-primary-container">Continuous Load</span>
+<span class="font-data-metric text-data-metric font-bold text-on-primary" id="metric-watts">545 W</span>
+<span class="font-label-caps text-label-caps text-on-primary-container uppercase mt-0.5">Peak Surge Ready</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-primary-container">Required Storage</span>
+<span class="font-data-metric text-data-metric font-bold text-secondary-fixed" id="metric-watthours">2,180 Wh</span>
+<span class="font-label-caps text-label-caps text-on-primary-container uppercase mt-0.5" id="metric-duration-note">For 4 Hours Backup</span>
+</div>
+</div>
+<!-- Realtime Energy Calibrated Bar -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<div class="flex items-center justify-between font-label-caps text-label-caps text-on-primary-container uppercase">
+<span>Wattqila Cell Efficiency</span>
+<span id="load-efficiency-pct">92% Net Delivered</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest/20 overflow-hidden flex">
+<div class="h-full bg-secondary-fixed transition-all duration-500" id="telemetry-bar-fill" style="width: 72%;"></div>
+</div>
+</div>
+<!-- Selected Items Pill Summary List -->
+<div class="pt-space-xs flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-primary-container uppercase">Included in Load Calculation:</span>
+<div class="flex flex-wrap gap-1.5" id="selected-summary-chips">
+<span class="text-label-caps font-label-caps px-2 py-1 rounded bg-surface-container-highest/15 text-on-primary">3x Ceiling Fan</span>
+<span class="text-label-caps font-label-caps px-2 py-1 rounded bg-surface-container-highest/15 text-on-primary">4x LED Bulb</span>
+<span class="text-label-caps font-label-caps px-2 py-1 rounded bg-surface-container-highest/15 text-on-primary">1x Wi-Fi Router</span>
+<span class="text-label-caps font-label-caps px-2 py-1 rounded bg-surface-container-highest/15 text-on-primary">1x Inverter Fridge</span>
+</div>
+</div>
+</div>
+<!-- Recommendations Stack -->
+<div class="flex flex-col gap-space-md" id="recommendation-stack">
+<!-- Primary Match: Ultra 2400 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col gap-space-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0">
+<span class="px-3 py-1 rounded-bl-lg bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps font-bold uppercase tracking-wider">Best Match</span>
+</div>
+<div class="flex items-start gap-space-md">
+<div class="w-20 h-20 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean industrial matte charcoal WATTQILA Ultra 2400 portable power station with neon lime accents, robust carry handles, LED display showing battery percentage, studio lighting on pristine soft neutral backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB61e1wn9CnAi12zo7pgbGeJDHzLvaH_uf-FRXA2-oU3zaC-JzGeRfl-T6LPoAoFFMF6XIRL2dOG4kOo0k7R-Yb3-SVCddtyCqvOaa7vxlgypSEAn_5d0M0q1XJIV4sWfMKb01seezdzDmG4YmCzY0g4sD5k_LXKYHsKiVBdSm15a85kAz8HKm1WW0ORA8lkTyOMU1gHHDK-snRvh_S4RlWVisLfmosdeQfYh3zazY"/>
+</div>
+<div class="flex flex-col min-w-0 pr-16">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">WATTQILA Ultra 2400</span>
+<span class="font-body-md text-body-md font-semibold text-secondary">PKR 460,000</span>
+<div class="mt-1 flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">battery_charging_full</span>
+<span>2,048 Wh LiFePO4 · 2400W AC</span>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">
+            Runs all selected appliances continuously for <strong class="font-semibold text-on-surface">~4.2 hours</strong> without interruption.
+          </span>
+</div>
+<div class="flex flex-col gap-2">
+<a class="h-12 w-full rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-2 active:scale-[0.99] transition-transform" href="#">
+<span>View Ultra 2400 Details</span>
+<span class="material-symbols-outlined text-[18px]">east</span>
+</a>
+<a class="h-11 w-full rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium flex items-center justify-center gap-2 transition-colors" href="https://wa.me/923001234567?text=Hi%20WATTQILA,%20I%20used%20the%20sizing%20calculator%20for%20Ultra%202400" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px] text-[#25D366]">chat</span>
+<span>WhatsApp Consultation</span>
+</a>
+</div>
+</div>
+<!-- Secondary Match: Max 1500 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col gap-space-md shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-20 h-20 rounded-lg bg-surface-container flex items-center justify-center shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Compact matte charcoal portable power station WATTQILA Max 1500 with integrated handle, neon lime port surrounds, digital telemetry screen, high-tech architectural clean studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbSdPu0wTW_2HlXtqaIyL8ew2frI69pCfmTcRjdSSE4459I7hUs2sVNUHfnZpXhcetCBBKHhZ3E7lD7PM7jZYYMwHJCOSGwF_7YSmGhvU8tl5uoB9YDYdjGUQEaJOVKH03r520G9qSjKHg0NX04TrVBDJ1sbJOtB1skYJimQ5HLCKku2Glvc6JGOBmbi7MCSOiDqnXVAHVemMbuHPOJxtfu2DWpELlntkgTNFlkJ4"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="inline-flex self-start px-2 py-0.5 rounded bg-surface-container-high font-label-caps text-label-caps text-on-surface font-semibold mb-1">
+                Budget Alternative
+              </div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">WATTQILA Max 1500</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface-variant">PKR 285,000</span>
+<div class="mt-1 flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">battery_std</span>
+<span>1,280 Wh LiFePO4 · 1500W AC</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[22px] shrink-0">info</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Runs core fans, Wi-Fi, and fridge for <strong class="font-semibold text-on-surface">~2.8 hours</strong> (prioritize essential loads).
+          </span>
+</div>
+<div class="flex flex-col gap-2">
+<a class="h-11 w-full rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-colors" href="#">
+<span>View Max 1500 Specs</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Transparent Disclaimer -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-outline shrink-0 mt-0.5">help_outline</span>
+<p class="font-body-sm text-body-sm">
+        Estimated backup time varies with appliance compressor cycles and fan speed. Wattqila uses pure sine wave inverters with ~90% true energy conversion.
+      </p>
+</div>
+</section>
+<!-- Final Call to Action -->
+<section class="px-margin-mobile py-space-lg">
+<div class="p-space-lg rounded-2xl bg-primary text-on-primary flex flex-col gap-space-md shadow-lg relative overflow-hidden">
+<!-- Subtle Decorative Accent Background -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-secondary-fixed/10 pointer-events-none blur-2xl"></div>
+<div class="flex flex-col gap-1.5 z-10">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-fixed/20 text-secondary-fixed self-start">
+<span class="material-symbols-outlined text-[14px]">support_agent</span>
+<span class="font-label-caps text-label-caps uppercase font-semibold">Free Expert Advice</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary">
+          Still Not Sure Which One to Choose?
+        </h3>
+<p class="font-body-md text-body-md text-on-primary-container">
+          Our team can help you find the right power station for your home.
+        </p>
+</div>
+<div class="z-10 flex flex-col gap-space-sm">
+<a class="h-12 w-full rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-2 active:scale-[0.99] transition-transform shadow-sm" href="https://wa.me/923001234567?text=Hello%20WATTQILA,%20I%20need%20expert%20guidance%20sizing%20my%20home%20backup" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Talk to Our Team on WhatsApp</span>
+</a>
+<!-- Reassurance Pill Tags -->
+<div class="flex flex-wrap items-center justify-center gap-2 pt-space-xs">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest/20 font-label-caps text-label-caps text-on-primary uppercase font-medium">Cash on Delivery</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest/20 font-label-caps text-label-caps text-on-primary uppercase font-medium">5-Year Official Warranty</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest/20 font-label-caps text-label-caps text-on-primary uppercase font-medium">Karachi Same-Day Dispatch</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // Calculator State
+    const state = {
+      hours: 4,
+      appliances: {
+        'fan-ceiling': { name: 'Ceiling Fan', qty: 3, watts: 75 },
+        'fan-dc': { name: 'DC Fan', qty: 0, watts: 35 },
+        'fan-pedestal': { name: 'Pedestal Fan', qty: 0, watts: 85 },
+        'light-led': { name: 'LED Bulb', qty: 4, watts: 12 },
+        'light-tube': { name: 'Tube Light', qty: 0, watts: 28 },
+        'fridge': { name: 'Refrigerator', qty: 1, watts: 160 },
+        'tv-led': { name: 'LED TV', qty: 0, watts: 95 },
+        'router-wifi': { name: 'Wi-Fi Router', qty: 1, watts: 15 },
+        'laptop': { name: 'Laptop Charger', qty: 0, watts: 65 },
+        'phone': { name: 'Mobile Phone', qty: 2, watts: 18 },
+        'water-pump': { name: 'Water Pump', qty: 0, watts: 450 },
+        'ac-inverter': { name: 'Inverter AC', qty: 0, watts: 1100 }
+      }
+    };
+
+    function updateCardUi(card, id) {
+      const item = state.appliances[id];
+      const qtyEl = card.querySelector('.qty-display');
+      if (qtyEl) qtyEl.textContent = item.qty;
+
+      if (item.qty > 0) {
+        card.classList.add('ring-2', 'ring-secondary-fixed');
+      } else {
+        card.classList.remove('ring-2', 'ring-secondary-fixed');
+      }
+    }
+
+    function calculateTelemetry() {
+      let totalWatts = 0;
+      let totalItems = 0;
+      const activeList = [];
+
+      for (const [key, item] of Object.entries(state.appliances)) {
+        if (item.qty > 0) {
+          totalWatts += (item.qty * item.watts);
+          totalItems += item.qty;
+          activeList.push(`${item.qty}x ${item.name}`);
+        }
+      }
+
+      const totalWh = Math.round(totalWatts * state.hours * 1.08); // Include inverter efficiency buffer
+
+      // Update Metric Displays
+      const wattsEl = document.getElementById('metric-watts');
+      const whEl = document.getElementById('metric-watthours');
+      const noteEl = document.getElementById('metric-duration-note');
+      const badgeEl = document.getElementById('total-selected-badge');
+      const summaryChipsEl = document.getElementById('selected-summary-chips');
+      const barFillEl = document.getElementById('telemetry-bar-fill');
+
+      if (wattsEl) wattsEl.textContent = totalWatts.toLocaleString() + ' W';
+      if (whEl) whEl.textContent = totalWh.toLocaleString() + ' Wh';
+      if (noteEl) noteEl.textContent = `FOR ${state.hours} HOURS BACKUP`;
+      if (badgeEl) badgeEl.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+
+      // Update Bar Fill percentage
+      if (barFillEl) {
+        const pct = Math.min(100, Math.max(15, Math.round((totalWh / 3000) * 100)));
+        barFillEl.style.width = pct + '%';
+      }
+
+      // Update Summary Chips
+      if (summaryChipsEl) {
+        if (activeList.length === 0) {
+          summaryChipsEl.innerHTML = '<span class="text-label-caps font-label-caps text-on-primary-container italic">No appliances selected. Tap [+] above to start.</span>';
+        } else {
+          summaryChipsEl.innerHTML = activeList.map(item => 
+            `<span class="text-label-caps font-label-caps px-2 py-1 rounded bg-surface-container-highest/15 text-on-primary">${item}</span>`
+          ).join('');
+        }
+      }
+    }
+
+    // Attach Stepper Listeners
+    document.querySelectorAll('.appliance-card').forEach(card => {
+      const id = card.dataset.id;
+      if (!id || !state.appliances[id]) return;
+
+      const decBtn = card.querySelector('.btn-dec');
+      const incBtn = card.querySelector('.btn-inc');
+
+      if (decBtn) {
+        decBtn.addEventListener('click', () => {
+          if (state.appliances[id].qty > 0) {
+            state.appliances[id].qty--;
+            updateCardUi(card, id);
+            calculateTelemetry();
+          }
+        });
+      }
+
+      if (incBtn) {
+        incBtn.addEventListener('click', () => {
+          state.appliances[id].qty++;
+          updateCardUi(card, id);
+          calculateTelemetry();
+        });
+      }
+
+      // Variant Buttons
+      card.querySelectorAll('.variant-btn').forEach(vBtn => {
+        vBtn.addEventListener('click', () => {
+          card.querySelectorAll('.variant-btn').forEach(b => {
+            b.classList.remove('active', 'bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          vBtn.classList.add('active', 'bg-primary', 'text-on-primary');
+          vBtn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+          const newWatts = parseInt(vBtn.dataset.watts, 10);
+          if (!isNaN(newWatts)) {
+            state.appliances[id].watts = newWatts;
+            const wattLabel = card.querySelector('.rated-wattage-label');
+            if (wattLabel) {
+              wattLabel.textContent = `${newWatts}W each`;
+            }
+            calculateTelemetry();
+          }
+        });
+      });
+
+      // Init UI state
+      updateCardUi(card, id);
+    });
+
+    // Duration Buttons
+    const hourButtons = document.querySelectorAll('.hour-btn');
+    hourButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.hours, 10);
+        if (isNaN(val)) return;
+
+        state.hours = val;
+        const customDisplay = document.getElementById('custom-hours-val');
+        if (customDisplay) customDisplay.textContent = `${val}h`;
+
+        hourButtons.forEach(b => {
+          b.classList.remove('active', 'bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          const title = b.querySelector('.font-headline-sm');
+          if (title) {
+            title.classList.remove('text-on-primary');
+            title.classList.add('text-on-surface');
+          }
+        });
+
+        btn.classList.add('active', 'bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+        const activeTitle = btn.querySelector('.font-headline-sm');
+        if (activeTitle) {
+          activeTitle.classList.remove('text-on-surface');
+          activeTitle.classList.add('text-on-primary');
+        }
+
+        calculateTelemetry();
+      });
+    });
+
+    // Custom Hours Buttons
+    const btnCustomMinus = document.getElementById('btn-custom-minus');
+    const btnCustomPlus = document.getElementById('btn-custom-plus');
+    const customHoursVal = document.getElementById('custom-hours-val');
+
+    if (btnCustomMinus) {
+      btnCustomMinus.addEventListener('click', () => {
+        if (state.hours > 1) {
+          state.hours--;
+          if (customHoursVal) customHoursVal.textContent = `${state.hours}h`;
+          calculateTelemetry();
+        }
+      });
+    }
+
+    if (btnCustomPlus) {
+      btnCustomPlus.addEventListener('click', () => {
+        if (state.hours < 24) {
+          state.hours++;
+          if (customHoursVal) customHoursVal.textContent = `${state.hours}h`;
+          calculateTelemetry();
+        }
+      });
+    }
+
+    // Category Filter Pills
+    const filterPills = document.querySelectorAll('.filter-pill');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+        filterPills.forEach(p => {
+          p.classList.remove('active', 'bg-primary', 'text-on-primary', 'font-semibold');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        pill.classList.add('active', 'bg-primary', 'text-on-primary', 'font-semibold');
+        pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+        document.querySelectorAll('.appliance-card').forEach(card => {
+          const cardCategories = (card.dataset.category || '').split(' ');
+          if (filter === 'all' || cardCategories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Initial calculation run
+    calculateTelemetry();
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="station-dashboard" href="#"><span class="material-symbols-outlined text-[22px]">bolt</span><span class="font-label-caps text-label-caps mt-0.5 tracking-wider uppercase">Station</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary font-semibold" data-path="power-calculator" href="#"><span class="material-symbols-outlined text-[22px]">calculate</span><span class="font-label-caps text-label-caps mt-0.5 tracking-wider uppercase">Calculate</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="catalog-products" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-caps text-label-caps mt-0.5 tracking-wider uppercase">Products</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="support-whatsapp" href="#"><span class="material-symbols-outlined text-[22px]">chat</span><span class="font-label-caps text-label-caps mt-0.5 tracking-wider uppercase">Support</span></a></div></nav></body></html>

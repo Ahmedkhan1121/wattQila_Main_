@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-on-surface": "#f0f1ee",
+          "tertiary-fixed-dim": "#c0c7d6",
+          "surface-variant": "#e2e3e0",
+          "on-primary-fixed-variant": "#454749",
+          "tertiary": "#000000",
+          "surface-container-high": "#e7e8e6",
+          "on-background": "#191c1b",
+          "on-secondary-fixed": "#151f00",
+          "on-tertiary": "#ffffff",
+          "background": "#f9faf7",
+          "tertiary-container": "#151c27",
+          "on-surface": "#191c1b",
+          "outline": "#75777a",
+          "on-tertiary-fixed": "#151c27",
+          "primary-container": "#1a1c1e",
+          "inverse-primary": "#c6c6c9",
+          "on-primary-fixed": "#1a1c1e",
+          "error": "#ba1a1a",
+          "inverse-surface": "#2e312f",
+          "primary": "#000000",
+          "on-error": "#ffffff",
+          "on-secondary-container": "#506b00",
+          "outline-variant": "#c5c6ca",
+          "surface-tint": "#5d5e61",
+          "on-tertiary-container": "#7d8492",
+          "on-secondary": "#ffffff",
+          "primary-fixed-dim": "#c6c6c9",
+          "tertiary-fixed": "#dce2f3",
+          "secondary-fixed": "#bcf511",
+          "on-primary-container": "#838486",
+          "surface-bright": "#f9faf7",
+          "error-container": "#ffdad6",
+          "on-secondary-fixed-variant": "#394d00",
+          "on-tertiary-fixed-variant": "#404754",
+          "secondary": "#4d6700",
+          "on-primary": "#ffffff",
+          "secondary-fixed-dim": "#a4d700",
+          "surface": "#f9faf7",
+          "primary-fixed": "#e2e2e5",
+          "surface-container-highest": "#e2e3e0",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#b9f208",
+          "on-error-container": "#93000a",
+          "surface-container": "#edeeeb",
+          "surface-container-low": "#f3f4f1",
+          "surface-dim": "#d9dad7",
+          "on-surface-variant": "#44474a"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-mobile": "1.25rem",
+          "space-sm": "0.75rem",
+          "gutter-mobile": "1rem",
+          "margin": "3rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem",
+          "space-md": "1rem",
+          "space-xl": "2.5rem",
+          "space-xs": "0.5rem"
+        },
+        "fontFamily": {
+          "display-hero": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "display-hero-mobile": [
+            "Inter"
+          ],
+          "headline-lg-mobile": [
+            "Inter"
+          ],
+          "data-metric": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "label-caps": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "display-hero": [
+            "64px",
+            {
+              "lineHeight": "72px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "22px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "44px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-hero-mobile": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "data-metric": [
+            "36px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-caps": [
+            "11px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest z-50 flex flex-col justify-between overflow-y-auto shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-space-xs"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAFPVh1TZ2wwzfcaEqpd9xZhP4FadqltKI89-vbGD6Sume0oQxFI8H_mfaodT7B8iEWBlqpJEwjsYlcc2FauuGtzS05PZf4Hy2bJdLgLGs4s14Q7CxSxqh_fDPCl-PC1o4CWutAJdyMmVkNmDs0VAn1SbqebnAxnWT05WkVOukvYkE7Ap2b5Al2byShhdswcsIx0h8Zflg6iBKatyUMwyI8UbPJpoXnDjmB_txxZcRXfaN8b4fuDxDpC0o"/><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-bold">WATTQILA</span><span class="font-label-caps text-label-caps text-on-surface-variant tracking-widest">ENTERPRISE OPS</span></div></div><span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-bold">ADMIN</span></div><nav class="px-space-xs py-space-sm space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><div class="space-y-1"><div class="px-space-xs py-1 font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Core</div><a aria-current="page" class="flex items-center justify-between px-space-xs py-2 rounded-lg transition-colors bg-primary-container text-on-primary-container font-semibold" data-path="dashboard-overview" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm text-body-sm">Dashboard Overview</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="live-analytics-and-reports" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">insights</span><span class="font-body-sm text-body-sm">Live Analytics &amp; Reports</span></div></a></div><div class="space-y-1"><div class="px-space-xs py-1 font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Commerce &amp; Logistics</div><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="orders-management" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-sm text-body-sm">Orders Management</span></div><span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">14</span></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="shipping-and-fleet-dispatch" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-sm text-body-sm">Shipping &amp; Fleet Dispatch</span></div><span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface">3</span></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="inventory-and-stock-hub" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-sm text-body-sm">Inventory &amp; Stock Hub</span></div><span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">2 Low</span></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="payment-verification-and-gateway" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">verified</span><span class="font-body-sm text-body-sm">Payment Verification</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="returns-and-warranty-rma" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">assignment_return</span><span class="font-body-sm text-body-sm">Returns &amp; Warranty RMA</span></div></a></div><div class="space-y-1"><div class="px-space-xs py-1 font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Catalog &amp; Brand</div><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="products-master" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">power</span><span class="font-body-sm text-body-sm">Products Master</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="categories-and-taxonomy" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">schema</span><span class="font-body-sm text-body-sm">Categories &amp; Taxonomy</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="brands-and-oem-partnerships" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">handshake</span><span class="font-body-sm text-body-sm">OEM Partnerships</span></div><span class="font-label-caps text-label-caps px-1 py-0.5 rounded bg-secondary-container text-on-secondary-fixed text-[10px]">EcoFlow</span></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="discounts-and-promotions" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">sell</span><span class="font-body-sm text-body-sm">Discounts &amp; Promos</span></div></a></div><div class="space-y-1"><div class="px-space-xs py-1 font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Relationships</div><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="customers-and-vip-accounts" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-sm text-body-sm">Customers &amp; VIPs</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="reviews-and-quality-moderation" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">rate_review</span><span class="font-body-sm text-body-sm">Reviews &amp; Moderation</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="support-desk-and-tickets" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">support_agent</span><span class="font-body-sm text-body-sm">Support Desk</span></div><span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-bold">5</span></a></div><div class="space-y-1"><div class="px-space-xs py-1 font-label-caps text-label-caps text-on-surface-variant tracking-widest uppercase">Enterprise</div><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="staff-and-role-permissions" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">badge</span><span class="font-body-sm text-body-sm">Staff &amp; Roles</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="storefront-cms-and-banners" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">view_quilt</span><span class="font-body-sm text-body-sm">Storefront CMS</span></div></a><a class="flex items-center justify-between px-space-xs py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="system-settings-and-audit-logs" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px]">tune</span><span class="font-body-sm text-body-sm">Settings &amp; Audit Logs</span></div></a></div></nav></div><div class="p-space-xs bg-surface-container-low"><div class="p-space-xs rounded-lg bg-surface-container-lowest flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Karachi Node Online</span></div><span class="font-label-caps text-label-caps text-on-surface-variant font-mono">v4.8</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md w-1/3"><div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface-variant w-full max-w-sm"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm flex-1 select-none">Search telemetry, SKU, orders...</span><kbd class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant/30 font-mono">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-2 px-space-xs py-1 rounded-full bg-surface-container-low text-on-surface"><span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span><span class="font-label-caps text-label-caps tracking-wider uppercase">Karachi Hub Sync: 12ms</span></div><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary-container"></span></button><button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">cached</span></button><div class="flex items-center gap-space-xs pl-space-xs"><div class="flex flex-col text-right"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Syed Talha</span><span class="font-label-caps text-label-caps text-on-surface-variant leading-tight">Super Admin / Owner</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 flex-1 w-full px-space-lg bg-surface"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Command & Metric Bar -->
+<section class="w-full pt-space-md pb-space-lg flex flex-col gap-space-md">
+<!-- Header Control Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Operations Command Center</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-caps text-label-caps tracking-wider text-secondary font-semibold">Karachi Distribution Hub</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Executive Telemetry &amp; Logistics Overview</h1>
+</div>
+<!-- Date Filters & Actions -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Today</button>
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Last 7 Days</button>
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-on-surface font-semibold shadow-sm">Month to Date (Nov 2024)</button>
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all">Custom</button>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-secondary-container hover:text-on-secondary-fixed transition-all font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]">sim_card_download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<!-- Live Ticker Ribbon -->
+<div class="w-full bg-surface-container px-space-md py-2.5 rounded-lg flex items-center justify-between overflow-x-auto shadow-sm">
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-primary text-on-primary font-mono tracking-wider">LIVE TELEMETRY</span>
+</div>
+<div class="flex items-center gap-space-lg text-on-surface-variant font-label-caps text-label-caps shrink-0">
+<div class="flex items-center gap-2">
+<span>Today's GMV:</span>
+<span class="text-on-surface font-mono font-bold">PKR 4,890,000</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span>Active Orders:</span>
+<span class="text-on-surface font-mono font-bold">14 Active</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span>Battery Reserves (Sindh Node):</span>
+<span class="text-secondary font-mono font-bold">88.4 kWh In Stock</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-2">
+<span>SLA Fulfillment Rate:</span>
+<span class="text-on-surface font-mono font-bold">99.4% (Excellence)</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-on-surface-variant font-mono text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span>KORANGI SEC-4</span>
+</div>
+</div>
+</section>
+<!-- 4 Primary Operational KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1: Revenue -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Gross Revenue (MTD)</span>
+<div class="font-data-metric text-data-metric text-on-surface mt-1 tracking-tight">PKR 34,820,000</div>
+</div>
+<div class="p-2 rounded-lg bg-secondary-container/30 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<div class="mt-space-md flex items-end justify-between">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+18.4%</span>
+<span class="text-on-surface-variant font-normal text-body-sm font-body-sm ml-1">vs Oct</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Avg Order Value: <strong class="text-on-surface font-mono">PKR 580,300</strong></span>
+</div>
+<!-- Sparkline mini visualization -->
+<svg class="w-24 h-10 text-secondary" fill="none" viewbox="0 0 100 40">
+<path d="M0 32 L15 28 L30 35 L45 20 L60 22 L75 10 L90 14 L100 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M0 32 L15 28 L30 35 L45 20 L60 22 L75 10 L90 14 L100 4 L100 40 L0 40 Z" fill="currentColor" fill-opacity="0.12"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2: Orders -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Monthly Throughput</span>
+<div class="font-data-metric text-data-metric text-on-surface mt-1 tracking-tight">142 Orders</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[22px]">local_shipping</span>
+</div>
+</div>
+<div class="mt-space-md flex flex-col gap-2">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden flex">
+<div class="bg-secondary-container h-full" style="width: 86%"></div>
+<div class="bg-primary h-full" style="width: 10%"></div>
+<div class="bg-error h-full" style="width: 4%"></div>
+</div>
+<div class="flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary-container"></span> 122 Fulfilled</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> 14 Pending</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-surface-tint"></span> 6 Dispatch</span>
+</div>
+</div>
+</div>
+<!-- Card 3: VIP Customers -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Accounts &amp; VIPs</span>
+<div class="font-data-metric text-data-metric text-on-surface mt-1 tracking-tight">89 Registered</div>
+</div>
+<div class="p-2 rounded-lg bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[22px]">corporate_fare</span>
+</div>
+</div>
+<div class="mt-space-md flex items-end justify-between">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+<span>+12</span>
+<span class="text-on-surface-variant font-normal text-body-sm font-body-sm ml-1">New accounts</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tier-1 B2B Ratio: <strong class="text-on-surface font-mono">64.0%</strong></span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-caps text-label-caps font-bold">DHA</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-label-caps text-label-caps font-bold">KEL</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-caps text-label-caps font-bold">+18</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Inventory Alert -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between border-l-4 border-error">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-caps text-label-caps tracking-widest text-error uppercase font-bold">Inventory Status</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<div class="font-data-metric text-data-metric text-on-surface mt-1 tracking-tight">2 Stock Alerts</div>
+</div>
+<div class="p-2 rounded-lg bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+</div>
+<div class="mt-space-sm flex flex-col gap-2">
+<div class="bg-surface-container-low p-2 rounded-lg flex items-center justify-between text-body-sm font-body-sm">
+<span class="font-medium truncate max-w-[130px]">DELTA 3800 Gen4</span>
+<span class="font-label-caps text-label-caps font-bold px-1.5 py-0.5 rounded bg-error-container text-on-error-container">3 left</span>
+</div>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="text-body-sm font-body-sm text-on-surface-variant">RIVER 2 Pro: <strong class="text-on-surface font-mono">4 units</strong></span>
+<button class="px-space-sm py-1 rounded bg-secondary-container hover:bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase font-bold tracking-wider transition-colors">
+            Reorder PO
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Mid Section - Analytics & Live Dispatch (65% / 35%) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md mb-space-xl">
+<!-- Left Column (65% / 8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Main Revenue Chart Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Power Capacity Sales Flow</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-bold font-mono">NOV 1 – 14</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">Gross Revenue vs Solar Expansion Packs</h2>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-primary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Delta Generators</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded bg-secondary-container"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Solar Arrays</span>
+</div>
+</div>
+</div>
+<!-- Inline SVG Architectural Bar/Telemetry Chart -->
+<div class="w-full h-64 relative flex items-end">
+<svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 700 240">
+<!-- Background Guides -->
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="40" y2="40"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="100" y2="100"></line>
+<line class="text-surface-container-high" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="160" y2="160"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1.5" x1="0" x2="700" y1="220" y2="220"></line>
+<!-- Day 1 - Fri -->
+<rect class="fill-primary" height="110" rx="3" width="34" x="30" y="110"></rect>
+<rect class="fill-secondary-container" height="26" rx="3" width="34" x="30" y="80"></rect>
+<!-- Day 2 - Sat -->
+<rect class="fill-primary" height="90" rx="3" width="34" x="110" y="130"></rect>
+<rect class="fill-secondary-container" height="21" rx="3" width="34" x="110" y="105"></rect>
+<!-- Day 3 - Sun -->
+<rect class="fill-primary" height="70" rx="3" width="34" x="190" y="150"></rect>
+<rect class="fill-secondary-container" height="12" rx="3" width="34" x="190" y="135"></rect>
+<!-- Day 4 - Mon -->
+<rect class="fill-primary" height="130" rx="3" width="34" x="270" y="90"></rect>
+<rect class="fill-secondary-container" height="26" rx="3" width="34" x="270" y="60"></rect>
+<!-- Day 5 - Tue (Peak 1) -->
+<rect class="fill-primary" height="175" rx="3" width="34" x="350" y="45"></rect>
+<rect class="fill-secondary-container" height="22" rx="3" width="34" x="350" y="20"></rect>
+<!-- Day 6 - Wed -->
+<rect class="fill-primary" height="120" rx="3" width="34" x="430" y="100"></rect>
+<rect class="fill-secondary-container" height="21" rx="3" width="34" x="430" y="75"></rect>
+<!-- Day 7 - Thu (Peak 2) -->
+<rect class="fill-primary" height="190" rx="3" width="34" x="510" y="30"></rect>
+<rect class="fill-secondary-container" height="18" rx="3" width="34" x="510" y="8"></rect>
+<!-- Day 8 - Today -->
+<rect class="fill-primary" height="135" rx="3" width="34" x="590" y="85"></rect>
+<rect class="fill-secondary-container" height="26" rx="3" width="34" x="590" y="55"></rect>
+<!-- Trend overlay spline -->
+<path class="text-secondary" d="M47 90 Q 207 140, 367 35 T 607 70" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Axis Labels -->
+<div class="flex items-center justify-between text-on-surface-variant font-label-caps text-label-caps px-4 pt-space-xs mt-1">
+<span>Nov 07 (Fri)</span>
+<span>Nov 08 (Sat)</span>
+<span>Nov 09 (Sun)</span>
+<span>Nov 10 (Mon)</span>
+<span class="text-on-surface font-bold">Nov 11 (Tue)</span>
+<span>Nov 12 (Wed)</span>
+<span class="text-on-surface font-bold">Nov 13 (Thu)</span>
+<span class="text-secondary font-bold">Today (Nov 14)</span>
+</div>
+<!-- Capacity Series Breakdown Pills -->
+<div class="grid grid-cols-3 gap-space-sm pt-space-md mt-space-md border-t-0 bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between px-2">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">DELTA Flagship Units</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">62% Vol</span>
+</div>
+<span class="font-mono text-label-md text-label-md text-on-surface-variant">21.5 M PKR</span>
+</div>
+<div class="flex items-center justify-between px-2">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">RIVER Mobile Series</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">24% Vol</span>
+</div>
+<span class="font-mono text-label-md text-label-md text-on-surface-variant">8.3 M PKR</span>
+</div>
+<div class="flex items-center justify-between px-2">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">Rigid Bifacial Panels</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">14% Vol</span>
+</div>
+<span class="font-mono text-label-md text-label-md text-on-surface-variant">4.9 M PKR</span>
+</div>
+</div>
+</div>
+<!-- Real-Time Dispatch Fleet Telemetry Map Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">explore</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Active Fleet Deployment Telemetry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 Specialized White-Glove transit vans with battery stabilizing cages deployed.</p>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-mono font-bold tracking-wider">
+            3 ACTIVE VANS
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Van 1 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-mono font-bold text-on-surface font-label-md text-label-md">KHI-7892</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-bold">ON ROUTE</span>
+</div>
+<div class="mt-2">
+<div class="font-body-sm text-body-sm text-on-surface font-medium truncate">DHA Phase 6, Karachi</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">ETA: 18 mins • High-Load Secure</div>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary-container h-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- Van 2 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-mono font-bold text-on-surface font-label-md text-label-md">KHI-3310</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-bold">DISPATCHING</span>
+</div>
+<div class="mt-2">
+<div class="font-body-sm text-body-sm text-on-surface font-medium truncate">Clifton Block 4, Karachi</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">ETA: 35 mins • VIP Commercial</div>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary-container h-full" style="width: 32%"></div>
+</div>
+</div>
+<!-- Van 3 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-mono font-bold text-on-surface font-label-md text-label-md">LHE-9921</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-bold">ARRIVED</span>
+</div>
+<div class="mt-2">
+<div class="font-body-sm text-body-sm text-on-surface font-medium truncate">Gulberg III, Lahore</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Unloading • Handover in Progress</div>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (35% / 4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Best Selling Systems Leaderboard -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase">Catalog Telemetry</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Hardware Leaderboard</h3>
+</div>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Rank 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-mono text-[11px] flex items-center justify-center font-bold">1</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block leading-snug">EcoFlow DELTA 3800 Gen4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">28 units sold • PKR 24.92M</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono font-bold">3 Left</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full" style="width: 92%"></div>
+</div>
+</div>
+<!-- Rank 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface font-mono text-[11px] flex items-center justify-center font-bold">2</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block leading-snug">EcoFlow DELTA Max 2016Wh</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 units sold • PKR 8.19M</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono">9 Left</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 58%"></div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface font-mono text-[11px] flex items-center justify-center font-bold">3</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block leading-snug">400W Rigid Bifacial Array</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">19 units sold • PKR 5.60M</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono">15 Left</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 44%"></div>
+</div>
+</div>
+<!-- Rank 4 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface font-mono text-[11px] flex items-center justify-center font-bold">4</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block leading-snug">EcoFlow RIVER 2 Pro 768Wh</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 units sold • PKR 2.58M</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono font-bold">4 Left</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 38%"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md font-semibold text-center">
+          Open Full Stock Catalog (42 Items)
+        </button>
+</div>
+<!-- Quick Operational Action Shortcuts -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<span class="font-label-caps text-label-caps tracking-widest text-on-surface-variant uppercase mb-space-sm block">Quick Dispatch Dispatchers</span>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="p-space-sm bg-surface-container-low hover:bg-secondary-container hover:text-on-secondary-fixed rounded-lg text-left transition-all flex flex-col justify-between h-24 group">
+<span class="material-symbols-outlined text-[20px] text-on-surface group-hover:text-on-secondary-fixed">add_circle</span>
+<span class="font-label-md text-label-md font-semibold block leading-tight">+ Add Hardware SKU</span>
+</button>
+<button class="p-space-sm bg-surface-container-low hover:bg-secondary-container hover:text-on-secondary-fixed rounded-lg text-left transition-all flex flex-col justify-between h-24 group">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-[20px] text-on-surface group-hover:text-on-secondary-fixed">fact_check</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.2 rounded-full bg-secondary-container text-on-secondary-fixed font-bold">4</span>
+</div>
+<span class="font-label-md text-label-md font-semibold block leading-tight">Verify Wire (IBAN)</span>
+</button>
+<button class="p-space-sm bg-surface-container-low hover:bg-secondary-container hover:text-on-secondary-fixed rounded-lg text-left transition-all flex flex-col justify-between h-24 group">
+<span class="material-symbols-outlined text-[20px] text-on-surface group-hover:text-on-secondary-fixed">confirmation_number</span>
+<span class="font-label-md text-label-md font-semibold block leading-tight">Create B2B Voucher</span>
+</button>
+<button class="p-space-sm bg-primary text-on-primary hover:bg-secondary-container hover:text-on-secondary-fixed rounded-lg text-left transition-all flex flex-col justify-between h-24 group">
+<span class="material-symbols-outlined text-[20px]">electric_bolt</span>
+<span class="font-label-md text-label-md font-semibold block leading-tight">Dispatch White-Glove</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Recent Operations & Immediate Fulfillment Table -->
+<section class="w-full bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Header with Operational Tabs -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Recent Operations &amp; Dispatch Log</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live feed of orders processed across the Karachi, Lahore, and Islamabad supply rings.</p>
+</div>
+<!-- Table Filter Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-sm py-1 rounded font-label-caps text-label-caps uppercase font-bold bg-surface-container-lowest text-on-surface shadow-sm">All Recent (14)</button>
+<button class="px-space-sm py-1 rounded font-label-caps text-label-caps uppercase font-semibold text-on-surface-variant hover:text-on-surface">Pending Verification (4)</button>
+<button class="px-space-sm py-1 rounded font-label-caps text-label-caps uppercase font-semibold text-on-surface-variant hover:text-on-surface">Dispatched (3)</button>
+<button class="px-space-sm py-1 rounded font-label-caps text-label-caps uppercase font-semibold text-error hover:text-on-surface">Payment Flagged (1)</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-space-sm px-space-md rounded-l-lg">Order ID &amp; Time</th>
+<th class="py-space-sm px-space-md">Customer / Tier</th>
+<th class="py-space-sm px-space-md">Hardware Payload &amp; Specs</th>
+<th class="py-space-sm px-space-md">Settlement Channel</th>
+<th class="py-space-sm px-space-md">Total (PKR)</th>
+<th class="py-space-sm px-space-md">Fulfillment Stage</th>
+<th class="py-space-sm px-space-md text-right rounded-r-lg">Quick Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent font-body-sm text-body-sm">
+<!-- Row 1: Out for Delivery -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md">
+<span class="font-mono font-bold text-on-surface block font-label-md text-label-md">#WQ-88204</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">12 mins ago</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface block">Tariq Mansoor</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed font-bold font-mono">VIP</span>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm">DHA Phase 6, Karachi</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface font-medium block">DELTA 3800 Gen4 + 400W Array</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">Qty: 1 Unit • Serial: WT-7781</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">account_balance</span>
+<span class="font-mono font-medium text-on-surface">Meezan IBAN Wire</span>
+</div>
+<span class="text-secondary font-label-caps text-label-caps font-bold">SLIP VERIFIED</span>
+</td>
+<td class="py-space-md px-space-md font-mono font-bold text-on-surface">
+              899,000
+            </td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                Out for Delivery
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Print Waybill">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Telemetry Logs">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Inspected & Packed -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md">
+<span class="font-mono font-bold text-on-surface block font-label-md text-label-md">#WQ-88203</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">45 mins ago</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-medium text-on-surface block">Engr. Bilal Zubair</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Gulshan-e-Iqbal, KHI</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface font-medium block">DELTA 2 Max (2048Wh)</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">Qty: 1 Unit • LiFePO4 Core</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">credit_card</span>
+<span class="font-mono font-medium text-on-surface">Visa Card •• 4912</span>
+</div>
+<span class="text-on-surface-variant font-label-caps text-label-caps">AUTH 2DS PASS</span>
+</td>
+<td class="py-space-md px-space-md font-mono font-bold text-on-surface">
+              540,000
+            </td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-caps text-label-caps font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Inspected &amp; Packed
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-space-xs py-1 rounded bg-primary text-on-primary font-label-caps text-label-caps font-bold uppercase">
+                  Dispatch
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Pending Bank Transfer Review -->
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-surface-container-low/30">
+<td class="py-space-md px-space-md">
+<span class="font-mono font-bold text-on-surface block font-label-md text-label-md">#WQ-88202</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">1 hr ago</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-medium text-on-surface block">Dr. Ayesha Siddiqui</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Clifton Block 2, Karachi</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface font-medium block">EcoFlow RIVER 2 Pro (768Wh)</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">Qty: 1 Unit • Fast Charge 70m</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error">receipt_long</span>
+<span class="font-mono font-medium text-on-surface">Meezan IBAN Attached</span>
+</div>
+<span class="text-error font-label-caps text-label-caps font-bold">SLIP AWAITING AUDIT</span>
+</td>
+<td class="py-space-md px-space-md font-mono font-bold text-on-surface">
+              215,000
+            </td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Pending Wire Audit
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="px-space-xs py-1 rounded bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps font-bold uppercase">
+                  Verify Wire
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Commercial B2B -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md">
+<span class="font-mono font-bold text-on-surface block font-label-md text-label-md">#WQ-88201</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">2 hrs ago</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="font-medium text-on-surface block truncate max-w-[170px]">K-Electric Substation #4</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-primary text-on-primary font-bold font-mono">B2B</span>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Korangi Industrial Area</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface font-medium block">2x DELTA Pro 3600W Commercial</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">7.2kWh Integrated Rig</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span class="font-mono font-medium text-on-surface">Habib Bank Corporate</span>
+</div>
+<span class="text-secondary font-label-caps text-label-caps font-bold">100% ADVANCE PAID</span>
+</td>
+<td class="py-space-md px-space-md font-mono font-bold text-on-surface">
+              1,960,000
+            </td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-caps text-label-caps font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+                Payment Verified
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Print Packing List">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: COD -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md">
+<span class="font-mono font-bold text-on-surface block font-label-md text-label-md">#WQ-88199</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps">3 hrs ago</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-medium text-on-surface block">Farhan Merchant</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">PECHS Block 6, Karachi</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface font-medium block">220W Bifacial Foldable Solar Panel</span>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">Qty: 1 Unit • IP68 Waterproof</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">local_atm</span>
+<span class="font-mono font-medium text-on-surface">Cash on Delivery (COD)</span>
+</div>
+<span class="text-on-surface-variant font-label-caps text-label-caps font-mono">TCS COURIER LINK</span>
+</td>
+<td class="py-space-md px-space-md font-mono font-bold text-on-surface">
+              115,000
+            </td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-fixed font-label-caps text-label-caps font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Dispatched - Courier
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface" title="Track Tracking Number">
+<span class="material-symbols-outlined text-[18px]">share_location</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="flex items-center justify-between pt-space-xs text-on-surface-variant font-label-caps text-label-caps">
+<div class="flex items-center gap-2">
+<span>SHOWING 5 OF 142 ENTRIES</span>
+<span>•</span>
+<span>ENCRYPTED LOG: SECURE HASH 9F2A-01</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">Previous</button>
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-bold">1</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">Next</button>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low py-space-sm px-space-lg"><div class="flex items-center justify-between text-on-surface-variant font-label-caps text-label-caps tracking-wider"><div class="flex items-center gap-space-sm"><span>SYSTEM STATUS: <strong class="text-secondary font-semibold">OPERATIONAL 99.98%</strong></span><span>•</span><span>KARACHI KORANGI DC</span><span>•</span><span>DB V4.8 REPLICA 01</span></div><div class="flex items-center gap-space-sm font-mono"><span>ENCRYPTION: AES-256</span><span>•</span><span>WATTQILA ENTERPRISE PORTAL</span></div></div></footer></div></body></html>

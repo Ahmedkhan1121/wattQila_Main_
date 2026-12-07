@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WATTQILA — Original vs. Optimized Image Contact Sheet</title>
+  <style>
+    :root {
+      --bg: #0f1112;
+      --card-bg: #181b1d;
+      --border: #282c30;
+      --accent: #b7f000;
+      --accent-muted: rgba(183, 240, 0, 0.12);
+      --text: #f0f2f5;
+      --text-muted: #9aa1a9;
+      --badge-orig: #ff6b6b;
+      --badge-opt: #20c997;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 20px 80px;
+    }
+    .header {
+      max-width: 1400px;
+      margin: 0 auto 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    .badge-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--accent-muted);
+      color: var(--accent);
+      border: 1px solid rgba(183, 240, 0, 0.3);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 900px;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .model-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    .model-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+    .model-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .model-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+    }
+    .meta-tag {
+      background: rgba(255,255,255,0.06);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .image-card {
+      background: #111315;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .type-orig { color: #ff9999; }
+    .type-opt { color: var(--accent); }
+    .img-wrap {
+      background: #ffffff;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .card-meta {
+      padding: 14px 16px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #15171a;
+      flex-grow: 1;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .meta-label { color: var(--text-muted); }
+    .meta-val { font-weight: 600; color: #e4e6eb; font-family: monospace; }
+    .mapping-box {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: rgba(183, 240, 0, 0.04);
+      border: 1px dashed rgba(183, 240, 0, 0.3);
+      border-radius: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mapping-title {
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 11px;
+    }
+    .mapping-list {
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .mapping-badge {
+      background: #202428;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #33383e;
+      color: #fff;
+      font-size: 11px;
+    }
+    .hardware-check {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #7ce38b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge-pill">WATTQILA Official Imagery Register</div>
+    <h1>Original vs. Optimized Technical Image Contact Sheet</h1>
+    <p class="subtitle">
+      Strict Non-Generative Preservation Audit: 100% genuine EcoFlow factory photography.
+      Original files are preserved untouched in <code>originals/</code>. High-density 1600&times;1600 e-commerce assets are compiled in <code>optimized/</code> with Lanczos resampling, subtle unsharp edge masking, and native tonal calibration. No AI redrawing or alterations.
+    </p>
+  </div>
+
+  <div class="container">
+
+    <!-- 1. RIVER 3 (300W) -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">1. EcoFlow RIVER 3 (300W / 245Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow RIVER 3 UPS</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 1)</span>
+          <span class="meta-tag">Pure Sine Wave 300W &bull; 600W X-Boost</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Raw JPEG</span></div>
+          <div class="img-wrap"><img src="river-3-300w/originals/ecoflow-river-3-raw.jpeg" alt="Original" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-river-3-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">1600 &times; 1600 px (146 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Front Perspective UK/Pak Socket</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="river-3-300w/optimized/main.webp" alt="Optimized Main" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (116 KB) | Lanczos + USM</span></div>
+            <div class="meta-row"><span class="meta-label">Tonal Calibration:</span><span class="meta-val">EV Normalization (1.03x)</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">HARDWARE TELEMETRY</span><span>Display View</span></div>
+          <div class="img-wrap"><img src="river-3-300w/optimized/display.webp" alt="Display" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/display.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Resolution:</span><span class="meta-val">1600 &times; 1600 px (34 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Front LED Telemetry Readout</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/river-3)</span>
+          <span class="mapping-badge">Cart Drawer Thumbnail</span>
+          <span class="mapping-badge">Checkout Summary Item</span>
+          <span class="mapping-badge">Calculator Recommendation (&lt;300W load)</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: 1x Pure Sine AC, 2x USB-A, 1x USB-C 100W, LED multi-segment telemetry display.</div>
+      </div>
+    </div>
+
+    <!-- 2. RIVER 3 PLUS -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">2. EcoFlow RIVER 3 Plus (600W / 286Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow RIVER 3 Plus</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Modular Lineup</span>
+          <span class="meta-tag">600W AC / 1200W X-Boost</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Master CDN Asset</span></div>
+          <div class="img-wrap"><img src="river-3-plus/originals/ecoflow-river-3-plus-transparent-raw.png" alt="Original River 3 Plus" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-river-3-plus-transparent-raw.png</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">1200 &times; 1200 px (104 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Alpha Channel:</span><span class="meta-val">Transparent RGBA</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="river-3-plus/optimized/main.webp" alt="Optimized River 3 Plus" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (38 KB) | Centered + USM</span></div>
+            <div class="meta-row"><span class="meta-label">Alpha Preservation:</span><span class="meta-val">True Lossless Alpha</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/river-3-plus)</span>
+          <span class="mapping-badge">EB600 Modular Expansion Base Base-plate</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: 3x AC Outlets, fast-dock bottom expansion contacts, top wireless charging surface.</div>
+      </div>
+    </div>
+
+    <!-- 3. RIVER 3 MAX PLUS -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">3. EcoFlow RIVER 3 Max Plus (600W / 858Wh Stacked)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow RIVER 3 Max Plus</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 2)</span>
+          <span class="meta-tag">Dual-Tier Modular Chassis</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Direct Hardware Photo</span></div>
+          <div class="img-wrap"><img src="river-3-max-plus/originals/ecoflow-river-3-max-plus-raw.jpeg" alt="Original River 3 Max Plus" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-river-3-max-plus-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">720 &times; 720 px (18 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Modular Docked RIVER 3 Plus + EB600</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="river-3-max-plus/optimized/main.webp" alt="Optimized River 3 Max Plus" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (62 KB) | Resampled + Sharpened</span></div>
+            <div class="meta-row"><span class="meta-label">Tonal Curve:</span><span class="meta-val">Subtle Contrast 1.03x</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/river-3-max-plus)</span>
+          <span class="mapping-badge">Calculator Recommendation (Overnight CPAP / Home Office Backup)</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: River 3 Plus top unit seamlessly mounted to EB600 battery base.</div>
+      </div>
+    </div>
+
+    <!-- 4. DELTA 3 CLASSIC -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">4. EcoFlow DELTA 3 Classic (1,800W / 1,024Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow Delta 3 Classic</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 8)</span>
+          <span class="meta-tag">Light Silver Chassis &bull; 4000 Cycles</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Factory Photo</span></div>
+          <div class="img-wrap"><img src="delta-3-classic/originals/ecoflow-delta-3-classic-raw.jpeg" alt="Original Delta 3 Classic" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-delta-3-classic-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">1066 &times; 1066 px (61 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Perspective Silver Upper Body</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="delta-3-classic/optimized/main.webp" alt="Optimized Delta 3 Classic" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (85 KB) | USM Enhanced</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">FRONT ARCHITECTURE</span><span>Store Master Asset</span></div>
+          <div class="img-wrap"><img src="delta-3-classic/optimized/front.webp" alt="Delta 3 Classic Front" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/front.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas:</span><span class="meta-val">1600 &times; 1600 px (273 KB)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/delta-3-classic)</span>
+          <span class="mapping-badge">Value 1800W Sizing Recommendation</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: Distinct silver top plate, 2x AC UK/Pak universal sockets, front telemetry.</div>
+      </div>
+    </div>
+
+    <!-- 5. DELTA 3 (1800W) -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">5. EcoFlow DELTA 3 (1800W / 1,024Wh) / DELTA 3 Plus</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow DELTA 3 (UPS) / DELTA 3 Plus (UPS)</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 9 / 12)</span>
+          <span class="meta-tag">Dark Slate &bull; 4000 Cycles</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Pak Socket Studio Photo</span></div>
+          <div class="img-wrap"><img src="delta-3-1800w/originals/ecoflow-delta-3-1800w-raw.jpeg" alt="Original Delta 3 1800W" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-delta-3-1800w-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">1280 &times; 1280 px (157 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">4x Universal Sockets Front-Quarter</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="delta-3-1800w/optimized/main.webp" alt="Optimized Delta 3 1800W" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (184 KB) | USM + Tonal Polish</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">FRONT VIEW</span><span>Official Master Asset</span></div>
+          <div class="img-wrap"><img src="delta-3-1800w/optimized/front.webp" alt="Delta 3 Front" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/front.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas:</span><span class="meta-val">1600 &times; 1600 px (63 KB)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Homepage Featured Card</span>
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery</span>
+          <span class="mapping-badge">Calculator Recommendation (Medium Home Backup)</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: 4x AC Outlets, Dual 100W USB-C, Dark slate handle aesthetic.</div>
+      </div>
+    </div>
+
+    <!-- 6. DELTA 3 MAX -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">6. EcoFlow DELTA 3 Max (2,400W / 2,048Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow Delta 3 Max</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 9)</span>
+          <span class="meta-tag">2400W Continuous / 3400W X-Boost</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Genuine Hardware Photo</span></div>
+          <div class="img-wrap"><img src="delta-3-max/originals/ecoflow-delta-3-max-raw.jpeg" alt="Original Delta 3 Max" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-delta-3-max-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">450 &times; 450 px (19 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">ECOFLOW MAX Badge Side-Quarter</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="delta-3-max/optimized/main.webp" alt="Optimized Delta 3 Max" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (66 KB) | Enhanced</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">LIFESTYLE BACKUP</span><span>Kitchen Heavy Load</span></div>
+          <div class="img-wrap" style="background: #111;"><img src="delta-3-max/optimized/lifestyle-kitchen.webp" alt="Lifestyle Kitchen" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/lifestyle-kitchen.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Resolution:</span><span class="meta-val">2400 &times; 1100 px (297 KB)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Homepage Hero &amp; Bestseller Spotlight</span>
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Gallery + Interactive Sizing Recommendation</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: Official &quot;ECOFLOW MAX&quot; side badge, 4x UK/Pak AC Outlets, heavy inverter chassis.</div>
+      </div>
+    </div>
+
+    <!-- 7. DELTA 3 2000 AIR -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">7. EcoFlow DELTA 3 Air 2000 (1,000W / 1,920Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Delta 3 Air 2000</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 5)</span>
+          <span class="meta-tag">Vertical Tower Slimline Form Factor</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Hardware Photo</span></div>
+          <div class="img-wrap"><img src="delta-3-2000-air/originals/ecoflow-delta-3-2000-air-raw.jpeg" alt="Original Delta 3 2000 Air" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-delta-3-2000-air-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">720 &times; 720 px (17 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Slimline Tower Profile</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="delta-3-2000-air/optimized/main.webp" alt="Optimized Delta 3 2000 Air" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (48 KB) | Enhanced</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/delta-3-2000-air)</span>
+          <span class="mapping-badge">Apartment Long-Runtime Sizing Recommendation</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: Vertical tower orientation, top status strip, dual bottom AC sockets.</div>
+      </div>
+    </div>
+
+    <!-- 8. DELTA 3 ULTRA -->
+    <div class="model-section">
+      <div class="model-header">
+        <div>
+          <div class="model-title">8. EcoFlow DELTA 3 Ultra (3,600W / 3,072Wh)</div>
+          <div style="font-size: 12px; color: #888; margin-top: 2px;">Official SKU: Ecoflow Delta 3 Ultra</div>
+        </div>
+        <div class="model-meta">
+          <span class="meta-tag">Official Lineup (Row 10)</span>
+          <span class="meta-tag">Surge 7,200W &bull; 30A RV Port &bull; Wheeled Platform</span>
+        </div>
+      </div>
+      <div class="comparison-grid">
+        <div class="image-card">
+          <div class="card-top"><span class="type-orig">ORIGINAL UNTOUCHED</span><span>Heavy Mobile Unit Photo</span></div>
+          <div class="img-wrap"><img src="delta-3-ultra/originals/ecoflow-delta-3-ultra-raw.jpeg" alt="Original Delta 3 Ultra" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">File:</span><span class="meta-val">ecoflow-delta-3-ultra-raw.jpeg</span></div>
+            <div class="meta-row"><span class="meta-label">Original Canvas:</span><span class="meta-val">1240 &times; 1240 px (55 KB)</span></div>
+            <div class="meta-row"><span class="meta-label">Hardware View:</span><span class="meta-val">Wheeled Chassis + Luggage Handle</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">OPTIMIZED E-COMMERCE</span><span>WebP (Q95)</span></div>
+          <div class="img-wrap"><img src="delta-3-ultra/optimized/main.webp" alt="Optimized Delta 3 Ultra" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/main.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas & Filter:</span><span class="meta-val">1600 &times; 1600 px (116 KB) | Enhanced</span></div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="card-top"><span class="type-opt">FRONT ARCHITECTURE</span><span>Front Asset</span></div>
+          <div class="img-wrap"><img src="delta-3-ultra/optimized/front.webp" alt="Delta 3 Ultra Front" /></div>
+          <div class="card-meta">
+            <div class="meta-row"><span class="meta-label">Target File:</span><span class="meta-val">optimized/front.webp</span></div>
+            <div class="meta-row"><span class="meta-label">Canvas:</span><span class="meta-val">1600 &times; 1600 px (158 KB)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mapping-box">
+        <div class="mapping-title">Site UI Placement Mapping</div>
+        <div class="mapping-list">
+          <span class="mapping-badge">Listing Card (/power-stations)</span>
+          <span class="mapping-badge">PDP Main Gallery (/power-stations/delta-3-ultra)</span>
+          <span class="mapping-badge">Whole-House &amp; Heavy 1.5-Ton AC Recommendation</span>
+        </div>
+        <div class="hardware-check">&#x2714; Confirmed Hardware: Mobile suitcase handle &amp; wheels, &quot;ECOFLOW ULTRA&quot; side badge, 30A high-amp output. (100% distinct from stationary DELTA Pro Ultra cabinet).</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

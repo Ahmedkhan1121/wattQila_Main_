@@ -1,0 +1,387 @@
+import { PRODUCTS } from "@/data/products";
+import { formatPKR } from "@/lib/format";
+import { mutateJson, readJson } from "@/lib/jsonStore";
+import { Product, ProductRecord, ProductStatus } from "@/types";
+import { isPostgresConfigured, isProductionRuntime, isUniqueViolation, query as pgQuery } from "@/lib/postgres";
+
+/**
+ * Product catalogue repository.
+ *
+ * The storefront and the admin master both read from `data/products.json`.
+ * On first use the file is seeded from the curated static catalogue so no
+ * existing product data is lost. The database phase only needs to replace the
+ * file access below; all callers keep the same API.
+ */
+
+const PRODUCTS_FILE = "products.json";
+
+export function formatPrice(price: number): string {
+  return formatPKR(price);
+}
+
+/** Converts a legacy storefront product into the persisted admin record. */
+export function toRecord(product: Product): ProductRecord {
+  return {
+    ...product,
+    images: [product.image, product.heroImage].filter(Boolean) as string[],
+    warranty: "Official Hardware Warranty",
+    companyName: product.name.startsWith("EcoFlow") ? "EcoFlow" : "WATTQILA",
+    productType: product.series,
+    productName: product.name,
+    continuousOutput: product.acContinuousW,
+    surgeCapacity: product.surgeW,
+    totalOutlets: product.portsCount,
+    unitWeight: product.weightKg,
+    description: product.tagline,
+    status: "Published",
+    updatedAt: new Date(0).toISOString(),
+  };
+}
+
+/** Converts a persisted record back into the storefront view model. */
+export function toProduct(record: ProductRecord): Product {
+  const images = record.images?.length ? record.images : [record.image];
+  return {
+    ...record,
+    name: record.productName || record.name,
+    series: record.productType || record.series,
+    tagline: record.description || record.tagline,
+    image: images[0] || record.image,
+    heroImage: images[1] || record.heroImage,
+    price: Number(record.price) || 0,
+    formattedPrice: formatPrice(Number(record.price) || 0),
+    capacityWh: Number(record.capacityWh) || 0,
+    acContinuousW: Number(record.continuousOutput) || 0,
+    surgeW: Number(record.surgeCapacity) || 0,
+    weightKg: Number(record.unitWeight) || 0,
+    portsCount: Number(record.totalOutlets) || 0,
+  };
+}
+
+export interface ProductInput {
+  productName: string;
+  slug: string;
+  price: number;
+  description: string;
+  images: string[];
+  warranty: string;
+  companyName: string;
+  productType: string;
+  continuousOutput: number;
+  surgeCapacity: number;
+  totalOutlets: number;
+  unitWeight: number;
+  capacityWh: number;
+  badge?: string;
+  batteryChemistry?: string;
+  cycleLife?: string;
+  upsLatency?: string;
+  dimensions?: string;
+  expandable?: boolean;
+  maxExpandableWh?: number;
+  tagline?: string;
+  features?: string[];
+  recommendedUse?: string[];
+  status?: ProductStatus;
+}
+
+function isProductRecord(value: unknown): value is ProductRecord {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      typeof (value as ProductRecord).id === "string" &&
+      typeof (value as ProductRecord).productName === "string"
+  );
+}
+
+export async function getProductRecords(): Promise<ProductRecord[]> {
+  if (isPostgresConfigured()) {
+    let result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products ORDER BY updated_at DESC");
+    if (result.rows.length === 0) {
+      // Bootstrap only the curated static catalogue. Runtime JSON records are
+      // imported explicitly with `npm run db:import-json` to avoid importing QA data by accident.
+      for (const product of PRODUCTS.map(toRecord)) {
+        await pgQuery(
+          `INSERT INTO products (id,slug,product_name,status,price,updated_at,data)
+           VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT DO NOTHING`,
+          [product.id, product.slug, product.productName, product.status, product.price, product.updatedAt, JSON.stringify(product)]
+        );
+      }
+      result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products ORDER BY updated_at DESC");
+    }
+    return result.rows.map(({ data }) => data);
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  // Read first: prerendering many pages concurrently must not rewrite the
+  // catalogue file on every read. Only an empty/missing file triggers a seed.
+  const stored = await readJson<ProductRecord[]>(PRODUCTS_FILE, []);
+  const valid = stored.filter(isProductRecord);
+  if (valid.length > 0) return valid;
+
+  return mutateJson<ProductRecord[]>(PRODUCTS_FILE, [], (current) => {
+    const existing = current.filter(isProductRecord);
+    return existing.length > 0 ? existing : PRODUCTS.map(toRecord);
+  });
+}
+
+/** Storefront-visible products only. Pending drafts stay hidden until published. */
+export async function listProducts(): Promise<ProductRecord[]> {
+  const records = await getProductRecords();
+  return records.filter((record) => record.status === "Published");
+}
+
+/** Every product, including archived ones, for the admin master. */
+export async function listAllProducts(): Promise<ProductRecord[]> {
+  return getProductRecords();
+}
+
+export async function getProductRecordById(id: string): Promise<ProductRecord | null> {
+  if (isPostgresConfigured()) {
+    const result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products WHERE id=$1 LIMIT 1", [id]);
+    return result.rows[0]?.data ?? null;
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const records = await getProductRecords();
+  return records.find((record) => record.id === id) ?? null;
+}
+
+export async function getProductById(id: string): Promise<Product | null> {
+  const record = await getProductRecordById(id);
+  return record ? toProduct(record) : null;
+}
+
+export async function getProductRecordBySlug(
+  slug: string
+): Promise<ProductRecord | null> {
+  if (isPostgresConfigured()) {
+    const result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products WHERE slug=$1 OR id=$1 LIMIT 1", [slug]);
+    return result.rows[0]?.data ?? null;
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const records = await getProductRecords();
+  return records.find((item) => item.slug === slug || item.id === slug) ?? null;
+}
+
+/** Public product lookup. Pending drafts and archived items never render on the storefront. */
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  const record = await getProductRecordBySlug(slug);
+  return record?.status === "Published" ? toProduct(record) : null;
+}
+
+function applyInput(
+  input: ProductInput,
+  existing?: ProductRecord,
+  id?: string
+): ProductRecord {
+  const images = input.images.filter(Boolean);
+  const base: ProductRecord = existing ?? toRecord(PRODUCTS[0]);
+  const now = new Date().toISOString();
+
+  return {
+    ...base,
+    id: existing?.id ?? id ?? `prd_${Date.now().toString(36)}`,
+    productName: input.productName,
+    name: input.productName,
+    slug: input.slug,
+    price: Number(input.price) || 0,
+    formattedPrice: formatPrice(Number(input.price) || 0),
+    description: input.description,
+    tagline: input.tagline || input.description,
+    images,
+    image: images[0] || base.image,
+    heroImage: images[1] || base.heroImage,
+    warranty: input.warranty,
+    companyName: input.companyName,
+    productType: input.productType,
+    series: input.productType,
+    continuousOutput: Number(input.continuousOutput) || 0,
+    surgeCapacity: Number(input.surgeCapacity) || 0,
+    totalOutlets: Number(input.totalOutlets) || 0,
+    unitWeight: Number(input.unitWeight) || 0,
+    capacityWh: Number(input.capacityWh) || 0,
+    acContinuousW: Number(input.continuousOutput) || 0,
+    surgeW: Number(input.surgeCapacity) || 0,
+    weightKg: Number(input.unitWeight) || 0,
+    portsCount: Number(input.totalOutlets) || 0,
+    badge: input.badge ?? base.badge,
+    batteryChemistry: input.batteryChemistry ?? base.batteryChemistry,
+    cycleLife: input.cycleLife ?? base.cycleLife,
+    upsLatency: input.upsLatency ?? base.upsLatency,
+    dimensions: input.dimensions ?? base.dimensions,
+    expandable: input.expandable ?? base.expandable,
+    maxExpandableWh: input.maxExpandableWh ?? base.maxExpandableWh,
+    features: input.features ?? base.features,
+    recommendedUse: input.recommendedUse ?? base.recommendedUse,
+    status: input.status ?? existing?.status ?? "Pending",
+    updatedAt: now,
+  };
+}
+
+function slugOrNameConflict(records: ProductRecord[], input: ProductInput): boolean {
+  return records.some(
+    (record) =>
+      record.slug === input.slug ||
+      record.id === input.slug ||
+      record.productName.toLowerCase() === input.productName.toLowerCase()
+  );
+}
+
+export async function createProduct(
+  input: ProductInput
+): Promise<{ record: ProductRecord | null; conflict: boolean }> {
+  if (isPostgresConfigured()) {
+    const current = await getProductRecords();
+    if (slugOrNameConflict(current, input)) return { record: null, conflict: true };
+    const record = applyInput(input, undefined, `prd_${Date.now().toString(36)}`);
+    try {
+      await pgQuery(
+        `INSERT INTO products (id,slug,product_name,status,price,updated_at,data) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
+        [record.id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
+      );
+      return { record, conflict: false };
+    } catch (error) {
+      if (isUniqueViolation(error)) return { record: null, conflict: true };
+      throw error;
+    }
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const current = await getProductRecords();
+  if (slugOrNameConflict(current, input)) return { record: null, conflict: true };
+
+  const records = await mutateJson<ProductRecord[]>(PRODUCTS_FILE, [], (items) => {
+    const safeItems = items.length ? items : current;
+    const record = applyInput(input, undefined, `prd_${Date.now().toString(36)}`);
+    return [...safeItems, record];
+  });
+  return {
+    record: records.find((record) => record.slug === input.slug) ?? null,
+    conflict: false,
+  };
+}
+
+/**
+ * Updates an existing product. Returns `{ changed: false }` when the slug or
+ * name would collide with another record so callers can report a clean 409.
+ */
+export async function updateProduct(
+  id: string,
+  input: Partial<ProductInput>
+): Promise<{ record: ProductRecord | null; conflict: boolean }> {
+  if (isPostgresConfigured()) {
+    const records = await getProductRecords();
+    const existing = records.find((record) => record.id === id);
+    if (!existing) return { record: null, conflict: false };
+    const conflict = records.some((record) => record.id !== id && (
+      record.slug === (input.slug ?? existing.slug) ||
+      record.productName.toLowerCase() === (input.productName ?? existing.productName).toLowerCase()
+    ));
+    if (conflict) return { record: null, conflict: true };
+    const merged: ProductInput = {
+      productName: input.productName ?? existing.productName,
+      slug: input.slug ?? existing.slug,
+      price: input.price ?? existing.price,
+      description: input.description ?? existing.description,
+      images: input.images ?? existing.images,
+      warranty: input.warranty ?? existing.warranty,
+      companyName: input.companyName ?? existing.companyName,
+      productType: input.productType ?? existing.productType,
+      continuousOutput: input.continuousOutput ?? existing.continuousOutput,
+      surgeCapacity: input.surgeCapacity ?? existing.surgeCapacity,
+      totalOutlets: input.totalOutlets ?? existing.totalOutlets,
+      unitWeight: input.unitWeight ?? existing.unitWeight,
+      capacityWh: input.capacityWh ?? existing.capacityWh,
+      badge: input.badge ?? existing.badge,
+      batteryChemistry: input.batteryChemistry ?? existing.batteryChemistry,
+      cycleLife: input.cycleLife ?? existing.cycleLife,
+      upsLatency: input.upsLatency ?? existing.upsLatency,
+      dimensions: input.dimensions ?? existing.dimensions,
+      expandable: input.expandable ?? existing.expandable,
+      maxExpandableWh: input.maxExpandableWh ?? existing.maxExpandableWh,
+      tagline: input.tagline ?? existing.tagline,
+      features: input.features ?? existing.features,
+      recommendedUse: input.recommendedUse ?? existing.recommendedUse,
+      status: input.status ?? existing.status,
+    };
+    const record = applyInput(merged, existing, id);
+    try {
+      await pgQuery(
+        `UPDATE products SET slug=$2,product_name=$3,status=$4,price=$5,updated_at=$6,data=$7::jsonb WHERE id=$1`,
+        [id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
+      );
+      return { record, conflict: false };
+    } catch (error) {
+      if (isUniqueViolation(error)) return { record: null, conflict: true };
+      throw error;
+    }
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const records = await getProductRecords();
+  const existing = records.find((record) => record.id === id);
+  if (!existing) return { record: null, conflict: false };
+
+  const conflict = records.some(
+    (record) =>
+      record.id !== id &&
+      (record.slug === (input.slug ?? existing.slug) ||
+        record.productName.toLowerCase() ===
+          (input.productName ?? existing.productName).toLowerCase())
+  );
+  if (conflict) return { record: null, conflict: true };
+
+  const merged: ProductInput = {
+    productName: input.productName ?? existing.productName,
+    slug: input.slug ?? existing.slug,
+    price: input.price ?? existing.price,
+    description: input.description ?? existing.description,
+    images: input.images ?? existing.images,
+    warranty: input.warranty ?? existing.warranty,
+    companyName: input.companyName ?? existing.companyName,
+    productType: input.productType ?? existing.productType,
+    continuousOutput: input.continuousOutput ?? existing.continuousOutput,
+    surgeCapacity: input.surgeCapacity ?? existing.surgeCapacity,
+    totalOutlets: input.totalOutlets ?? existing.totalOutlets,
+    unitWeight: input.unitWeight ?? existing.unitWeight,
+    capacityWh: input.capacityWh ?? existing.capacityWh,
+    badge: input.badge ?? existing.badge,
+    batteryChemistry: input.batteryChemistry ?? existing.batteryChemistry,
+    cycleLife: input.cycleLife ?? existing.cycleLife,
+    upsLatency: input.upsLatency ?? existing.upsLatency,
+    dimensions: input.dimensions ?? existing.dimensions,
+    expandable: input.expandable ?? existing.expandable,
+    maxExpandableWh: input.maxExpandableWh ?? existing.maxExpandableWh,
+    tagline: input.tagline ?? existing.tagline,
+    features: input.features ?? existing.features,
+    recommendedUse: input.recommendedUse ?? existing.recommendedUse,
+    status: input.status ?? existing.status,
+  };
+
+  const updated = await mutateJson<ProductRecord[]>(PRODUCTS_FILE, [], (current) =>
+    current.map((record) => (record.id === id ? applyInput(merged, record, id) : record))
+  );
+  return { record: updated.find((record) => record.id === id) ?? null, conflict: false };
+}
+
+export async function deleteProduct(id: string): Promise<boolean> {
+  if (isPostgresConfigured()) {
+    const result = await pgQuery("DELETE FROM products WHERE id=$1", [id]);
+    return (result.rowCount || 0) > 0;
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const current = await getProductRecords();
+  if (!current.some((record) => record.id === id)) return false;
+  await mutateJson<ProductRecord[]>(PRODUCTS_FILE, [], (items) =>
+    items.filter((record) => record.id !== id)
+  );
+  return true;
+}
+
+/** Exposed for scripts that need a deterministic seed file. */
+export async function seedProducts(): Promise<number> {
+  const records = await getProductRecords();
+  return records.length;
+}
+
+/** Re-exported for routes that only need raw reads. */
+export async function peekProductsFile(): Promise<ProductRecord[]> {
+  return readJson<ProductRecord[]>(PRODUCTS_FILE, []);
+}

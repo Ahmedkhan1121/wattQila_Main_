@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-surface" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#c6c6c9", "surface-container": "#edeeeb", "on-secondary-fixed-variant": "#394d00", "on-primary-fixed-variant": "#454749", "tertiary-fixed-dim": "#c0c7d6", "secondary": "#4d6700", "primary": "#000000", "inverse-on-surface": "#f0f1ee", "surface": "#f9faf7", "on-tertiary": "#ffffff", "surface-container-low": "#f3f4f1", "surface-variant": "#e2e3e0", "surface-tint": "#5d5e61", "on-error-container": "#93000a", "on-error": "#ffffff", "tertiary-fixed": "#dce2f3", "on-secondary": "#ffffff", "on-primary-container": "#838486", "secondary-fixed-dim": "#a4d700", "background": "#f9faf7", "on-background": "#191c1b", "inverse-surface": "#2e312f", "inverse-primary": "#c6c6c9", "tertiary": "#000000", "on-surface-variant": "#44474a", "outline": "#75777a", "tertiary-container": "#151c27", "on-tertiary-fixed": "#151c27", "outline-variant": "#c5c6ca", "secondary-fixed": "#bcf511", "on-primary-fixed": "#1a1c1e", "secondary-container": "#b9f208", "on-secondary-fixed": "#151f00", "primary-fixed": "#e2e2e5", "surface-bright": "#f9faf7", "on-primary": "#ffffff", "on-secondary-container": "#506b00", "surface-container-high": "#e7e8e6", "on-surface": "#191c1b", "error": "#ba1a1a", "on-tertiary-container": "#7d8492", "primary-container": "#1a1c1e", "surface-container-highest": "#e2e3e0", "error-container": "#ffdad6", "on-tertiary-fixed-variant": "#404754", "surface-dim": "#d9dad7" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "margin-mobile": "1.25rem", "gutter-mobile": "1rem", "margin": "3rem", "space-sm": "0.75rem", "gutter": "1.5rem", "space-md": "1rem" }, fontFamily: { "display-hero-mobile": ["Inter"], "data-metric": ["Inter"], "label-md": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-sm": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-caps": ["Inter"], "display-hero": ["Inter"] }, fontSize: { "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "data-metric": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="min-h-full bg-surface text-on-surface font-body-md text-body-md antialiased"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex items-center gap-space-xs"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><div class="flex flex-col"><span class="font-label-caps text-label-caps tracking-widest text-on-surface uppercase leading-none">WATTQILA</span><span class="font-label-caps text-label-caps text-on-surface-variant text-[10px] leading-tight">Support</span></div></div></div><div class="flex items-center gap-space-xs"><button aria-label="Shop Products" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">shopping_bag</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full min-h-screen pt-16 pb-24 bg-surface flex flex-col"><div class="flex flex-col w-full">
+<!-- SECTION 1: HERO -->
+<section class="px-margin-mobile pt-space-md pb-space-lg flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface-container">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider">CONTACT WATTQILA</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-semibold tracking-tight">
+        We're Here to Help.
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Have a question about a power station? Need help choosing the right one? Talk to our team. We'll be happy to help.
+      </p>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-sm hover:brightness-105 active:scale-[0.99] transition-all" href="https://wa.me/92300928874" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Chat With Us on WhatsApp</span>
+</a>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs hover:bg-surface-container-highest active:scale-[0.99] transition-all" data-path="products" href="#">
+<span class="material-symbols-outlined text-[20px]">battery_charging_full</span>
+<span>Explore Power Stations</span>
+</a>
+</div>
+</section>
+<!-- SECTION 2: CONTACT OPTIONS -->
+<section class="px-margin-mobile py-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Get in Touch</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Choose the easiest way to reach us.</p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- WhatsApp Card (Featured) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary-fixed"></div>
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px] text-secondary">chat</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">WhatsApp</span>
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">Fastest Reply</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Have a question? Send us a message and our team will help you.
+        </p>
+<div class="p-space-xs rounded-lg bg-surface-container-low flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">phone_iphone</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">+92 300 WATTQILA (928874)</span>
+</div>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center gap-2 font-medium hover:brightness-105 active:scale-[0.99] transition-all" href="https://wa.me/92300928874">
+<span>Message Us</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Call Us Card -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px]">call</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Call Us</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Mon to Sat 9am to 7pm</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Prefer talking? Give us a call for product information and assistance.
+        </p>
+<div class="p-space-xs rounded-lg bg-surface-container-low flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">call</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">+92 21 3500 9288</span>
+</div>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 font-medium hover:bg-primary-container active:scale-[0.99] transition-all" href="tel:+922135009288">
+<span>Call WATTQILA</span>
+<span class="material-symbols-outlined text-[18px]">phone</span>
+</a>
+</div>
+<!-- Email Us Card -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Email Us</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Formal &amp; Bulk Inquiries</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Have a detailed question? Send us an email and we'll get back to you.
+        </p>
+<div class="p-space-xs rounded-lg bg-surface-container-low flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">alternate_email</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">ops@wattqila.com</span>
+</div>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 font-medium hover:bg-surface-container-highest active:scale-[0.99] transition-all" href="mailto:ops@wattqila.com">
+<span>Send an Email</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</a>
+</div>
+</div>
+</section>
+<!-- SECTION 3: SIZING HELPER CALLOUT -->
+<section class="px-margin-mobile py-space-sm">
+<div class="p-space-lg rounded-xl bg-primary-container text-on-primary flex flex-col gap-space-md shadow-md">
+<div class="inline-flex items-center gap-2 self-start px-2.5 py-1 rounded-full bg-surface-container-highest/20">
+<span class="material-symbols-outlined text-secondary-fixed text-[16px]">bolt</span>
+<span class="font-label-caps text-label-caps text-secondary-fixed uppercase tracking-wider">Free Energy Sizing</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-surface-container-lowest leading-tight">
+          Not Sure Which Power Station Is Right for You?
+        </h3>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+          Tell us which appliances you want to run and how long you need backup. We'll help you understand which options may suit your needs.
+        </p>
+</div>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs hover:brightness-105 active:scale-[0.99] transition-all" data-path="calculate" href="#">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+<span>Find My Power Station</span>
+</a>
+</div>
+</section>
+<!-- SECTION 4: SEND US A MESSAGE FORM -->
+<section class="px-margin-mobile py-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">How Can We Help?</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Send us your question. Our team will be happy to assist.</p>
+</div>
+<form class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md" id="contactForm" novalidate="">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="fullName">Full Name *</label>
+<input class="w-full min-h-[48px] px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="fullName" placeholder="e.g. Tariq Khan" required="" type="text"/>
+<span class="hidden font-body-sm text-body-sm text-error" id="nameError">Please enter your full name.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="phone">Phone Number (0300...) *</label>
+<input class="w-full min-h-[48px] px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="phone" placeholder="0300 1234567" required="" type="tel"/>
+<span class="hidden font-body-sm text-body-sm text-error" id="phoneError">Please enter a valid Pakistani contact number.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="email">Email Address <span class="text-on-surface-variant font-normal">(optional)</span></label>
+<input class="w-full min-h-[48px] px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="email" placeholder="name@domain.com" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="subject">Subject *</label>
+<div class="relative w-full">
+<select class="w-full min-h-[48px] px-space-md pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:bg-surface-container transition-colors" id="subject" required="">
+<option disabled="" selected="" value="">Select a subject...</option>
+<option value="product">Product Information</option>
+<option value="choosing">Help Choosing a Power Station</option>
+<option value="solar">Solar Products</option>
+<option value="order">Order or Delivery</option>
+<option value="warranty">Warranty and Support</option>
+<option value="other">Other Questions</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+<span class="hidden font-body-sm text-body-sm text-error" id="subjectError">Please choose a subject.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-medium text-on-surface" for="message">Your Message *</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors resize-none" id="message" placeholder="Tell us what you need help with..." required="" rows="4"></textarea>
+<span class="hidden font-body-sm text-body-sm text-error" id="messageError">Please type your message.</span>
+</div>
+<button class="min-h-[48px] w-full px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md font-medium flex items-center justify-center gap-space-xs hover:bg-primary-container active:scale-[0.99] transition-all" id="submitBtn" type="submit">
+<span>Send Message</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+<div class="hidden p-space-md rounded-lg bg-surface-container flex items-start gap-space-xs" id="formSuccess">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Thank you for contacting WATTQILA.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">We've received your message. Our Karachi team will reply shortly.</span>
+</div>
+</div>
+</form>
+</section>
+<!-- SECTION 5: VISIT US -->
+<section class="px-margin-mobile py-space-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Find WATTQILA</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We'd be happy to help you with your power needs.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Experience &amp; Support Centre</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Plot 44-C, Khayaban-e-Ittehad, Phase 6, DHA Karachi, Pakistan
+            </p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Operating Hours</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+              Monday to Saturday: 9:00 AM - 7:00 PM PKT
+            </p>
+</div>
+</div>
+</div>
+<div class="w-full h-44 rounded-lg bg-cover bg-center overflow-hidden relative shadow-inner" data-location="Plot 44-C Khayaban-e-Ittehad DHA Karachi Pakistan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSDnxqIHT2pCVXSHMjD_Tesx3nxVZKPVtKCotLSwxIYkFLqfWbfOqwAg-eCp8iW_Lo8QVU3Dun65kHNIJ3kNJsP-fitgqLuQcWMCZU8sDSVgg1crQGiNT6O6_aXMKjG8ype37LyOLicTqHNFAxNAoiBvytfuZ5lAevB_43vpgvROEfeTHcPBhcZDtKZNcxlvDev2qACHM6TRAGMe7pATbSt-gmoCemKF3rFuE6mn0')">
+<div class="absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-2 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-caps text-label-caps text-on-surface font-semibold uppercase">DHA Karachi Phase 6</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: COMMON QUESTIONS (FAQ) -->
+<section class="px-margin-mobile py-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Before You Contact Us</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quick answers to frequently asked questions.</p>
+</div>
+<div class="flex flex-col gap-space-xs" id="faqAccordion">
+<!-- FAQ Item 1 -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden faq-item">
+<button class="w-full min-h-[48px] p-space-md text-left flex items-center justify-between gap-space-xs font-label-md text-label-md font-semibold text-on-surface faq-trigger" type="button">
+<span class="min-w-0">Which power station should I buy?</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 faq-icon transition-transform">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm leading-relaxed faq-content">
+          It depends on which appliances you want to run and how long you need backup. Use our Power Calculator or contact our team for help.
+        </div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden faq-item">
+<button class="w-full min-h-[48px] p-space-md text-left flex items-center justify-between gap-space-xs font-label-md text-label-md font-semibold text-on-surface faq-trigger" type="button">
+<span class="min-w-0">Can a power station run my refrigerator?</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 faq-icon transition-transform">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm leading-relaxed faq-content">
+          Some models can run refrigerators, but it depends on the refrigerator's power needs and the power station's capacity. Check the product details or ask our team.
+        </div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden faq-item">
+<button class="w-full min-h-[48px] p-space-md text-left flex items-center justify-between gap-space-xs font-label-md text-label-md font-semibold text-on-surface faq-trigger" type="button">
+<span class="min-w-0">Can I charge a power station using solar panels?</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 faq-icon transition-transform">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm leading-relaxed faq-content">
+          Yes, compatible power stations can be charged using suitable solar panels. Check the product details for compatibility.
+        </div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden faq-item">
+<button class="w-full min-h-[48px] p-space-md text-left flex items-center justify-between gap-space-xs font-label-md text-label-md font-semibold text-on-surface faq-trigger" type="button">
+<span class="min-w-0">How can I place an order?</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 faq-icon transition-transform">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm leading-relaxed faq-content">
+          Explore our power stations, choose a product, and follow the order steps. You can also contact our team for help.
+        </div>
+</div>
+<!-- FAQ Item 5 -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden faq-item">
+<button class="w-full min-h-[48px] p-space-md text-left flex items-center justify-between gap-space-xs font-label-md text-label-md font-semibold text-on-surface faq-trigger" type="button">
+<span class="min-w-0">How can I ask about warranty and delivery?</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0 faq-icon transition-transform">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm leading-relaxed faq-content">
+          Contact our team for the latest information about warranty and delivery.
+        </div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: FINAL CTA BANNER -->
+<section class="px-margin-mobile pt-space-xs pb-space-xl">
+<div class="p-space-lg rounded-xl bg-primary text-on-primary flex flex-col gap-space-md shadow-lg text-center items-center">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed/20 flex items-center justify-center text-secondary-fixed">
+<span class="material-symbols-outlined text-[28px]">electric_bolt</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-primary">
+          Let's Find the Right Power for You.
+        </h3>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+          Tell us what you need to keep running. We'll help you explore your options.
+        </p>
+</div>
+<a class="min-h-[48px] w-full px-space-md rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs hover:brightness-105 active:scale-[0.99] transition-all" href="https://wa.me/92300928874">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Talk to Our Team on WhatsApp</span>
+</a>
+<div class="flex items-center justify-center flex-wrap gap-x-space-md gap-y-1 pt-space-xs">
+<div class="flex items-center gap-1.5 text-on-primary-container">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">verified</span>
+<span class="font-label-caps text-label-caps uppercase">Official Pakistan Warranty</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-primary-container">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">local_shipping</span>
+<span class="font-label-caps text-label-caps uppercase">Doorstep Delivery in Karachi</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // Accordion Logic
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
+    faqTriggers.forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const isHidden = content.classList.contains('hidden');
+
+        // Close all other accordions for neatness
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+        if (isHidden) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Form Handling
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('fullName');
+    const phoneInput = document.getElementById('phone');
+    const subjectSelect = document.getElementById('subject');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const phoneError = document.getElementById('phoneError');
+    const subjectError = document.getElementById('subjectError');
+    const messageError = document.getElementById('messageError');
+    const successBox = document.getElementById('formSuccess');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        // Reset errors
+        nameError.classList.add('hidden');
+        phoneError.classList.add('hidden');
+        subjectError.classList.add('hidden');
+        messageError.classList.add('hidden');
+
+        if (!nameInput.value.trim()) {
+          nameError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!phoneInput.value.trim() || phoneInput.value.trim().length < 8) {
+          phoneError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!subjectSelect.value) {
+          subjectError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (!messageInput.value.trim()) {
+          messageError.classList.remove('hidden');
+          valid = false;
+        }
+
+        if (valid) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50');
+          submitBtn.innerHTML = '<span>Sending...</span>';
+
+          setTimeout(() => {
+            submitBtn.classList.add('hidden');
+            successBox.classList.remove('hidden');
+            form.reset();
+          }, 600);
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="station" href="#"><span class="material-symbols-outlined text-[22px]">battery_charging_full</span><span class="font-label-caps text-label-caps">Station</span></a><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="calculate" href="#"><span class="material-symbols-outlined text-[22px]">calculate</span><span class="font-label-caps text-label-caps">Calculate</span></a><a class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">solar_power</span><span class="font-label-caps text-label-caps">Products</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] min-h-[44px] gap-0.5 transition-colors text-primary font-semibold" data-path="support" href="#"><span class="material-symbols-outlined text-[22px]">support_agent</span><span class="font-label-caps text-label-caps">Support</span></a></div></nav></body></html>

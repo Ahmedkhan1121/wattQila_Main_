@@ -1,0 +1,426 @@
+<!DOCTYPE html><html class="h-full bg-background" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-tint": "#5d5e61", "secondary-fixed": "#bcf511", "primary": "#000000", "surface-container": "#edeeeb", "on-error-container": "#93000a", "tertiary": "#000000", "inverse-surface": "#2e312f", "outline": "#75777a", "outline-variant": "#c5c6ca", "on-secondary-fixed": "#151f00", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "background": "#f9faf7", "on-primary-fixed-variant": "#454749", "surface": "#f9faf7", "primary-container": "#1a1c1e", "tertiary-container": "#151c27", "surface-dim": "#d9dad7", "on-secondary-fixed-variant": "#394d00", "error": "#ba1a1a", "secondary-container": "#b9f208", "tertiary-fixed-dim": "#c0c7d6", "inverse-primary": "#c6c6c9", "on-surface": "#191c1b", "surface-container-high": "#e7e8e6", "on-error": "#ffffff", "on-primary-fixed": "#1a1c1e", "on-primary-container": "#838486", "on-secondary-container": "#506b00", "on-secondary": "#ffffff", "tertiary-fixed": "#dce2f3", "secondary": "#4d6700", "primary-fixed-dim": "#c6c6c9", "surface-bright": "#f9faf7", "inverse-on-surface": "#f0f1ee", "on-tertiary-container": "#7d8492", "on-primary": "#ffffff", "primary-fixed": "#e2e2e5", "on-tertiary": "#ffffff", "surface-container-highest": "#e2e3e0", "on-tertiary-fixed": "#151c27", "surface-container-low": "#f3f4f1", "surface-variant": "#e2e3e0", "secondary-fixed-dim": "#a4d700", "on-surface-variant": "#44474a", "on-tertiary-fixed-variant": "#404754", "on-background": "#191c1b" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1.25rem", "space-md": "1rem", "gutter-mobile": "1rem", "space-xs": "0.5rem", "space-lg": "1.5rem", "margin": "3rem", "space-xl": "2.5rem", "gutter": "1.5rem", "space-sm": "0.75rem" }, fontFamily: { "label-caps": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "display-hero": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "data-metric": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "display-hero-mobile": ["Inter"] }, fontSize: { "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "data-metric": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Open Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex items-center gap-space-xs"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwQ1_1mwa0j_4-wAETRw4UyViF0_GJQWmbni_HCqt90lIZhjy0MlWPrQgL70pMdDx0fbol79iD0Nnl6F-unDM-ENFkqtaEMXPRhFyEdXvALZing95yxWnQRuXOKRyrymLy4Q8lVEr29SMZLDMMW9HEbwZDz4iGJPwEkNU8znz27_Lok5L0MGwZeICqFlc8S2u1ZXEq744ibyOL17AuvvKKexiZ2Re32JhhZGdRfvKZxDaVTy9Q7UWVah9CjPlfrTqIUg"><span class="font-label-caps text-label-caps tracking-widest text-on-surface uppercase font-bold">WATTQILA</span></div></div><div class="flex items-center gap-space-sm"><a class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps hover:bg-secondary-fixed-dim transition-colors" data-path="shop" href="#"><span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed"></span><span class="">SHOP</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-background min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Breadcrumb & Title Section -->
+<section class="px-margin-mobile pt-space-md pb-space-sm flex flex-col">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-on-surface-variant font-label-caps text-label-caps mb-space-xs">
+<a class="hover:text-primary transition-colors" href="#">HOME</a>
+<span class="material-symbols-outlined text-[13px] opacity-60">chevron_right</span>
+<span class="text-primary font-bold">POWER STATIONS</span>
+</nav>
+<div class="flex items-baseline justify-between gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Portable Power Stations</h1>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+      Find reliable backup power engineered for your home, work, and off-grid load-shedding resilience.
+    </p>
+</section>
+<!-- Horizontal Filter Pills (Ergonomic Touch Scroll) -->
+<div class="w-full overflow-x-auto no-scrollbar py-space-xs px-margin-mobile flex items-center gap-space-xs">
+<button class="shrink-0 h-10 px-4 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-on-secondary-fixed"></span>
+      ALL STATIONS
+    </button>
+<button class="shrink-0 h-10 px-4 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1.5 active:bg-surface-container-high transition-colors">
+      HOME BACKUP
+    </button>
+<button class="shrink-0 h-10 px-4 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1.5 active:bg-surface-container-high transition-colors">
+      PORTABLE 600W
+    </button>
+<button class="shrink-0 h-10 px-4 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1.5 active:bg-surface-container-high transition-colors">
+      HEAVY DUTY 2400W
+    </button>
+</div>
+<!-- Sizing Calculator Mobile Banner -->
+<div class="px-margin-mobile mt-space-sm">
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden flex flex-col gap-space-xs">
+<div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-secondary-fixed/20 pointer-events-none blur-xl"></div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[14px]">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+</span>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider">LOAD CALCULATOR</span>
+</div>
+<p class="font-headline-sm text-[17px] leading-tight text-on-surface">Calculate your appliances for load-shedding</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Match your continuous wattage needs to eliminate power cuts.</p>
+<div class="pt-1">
+<button class="inline-flex items-center gap-2 font-label-caps text-label-caps text-on-surface font-bold group" type="button"><span class="">Find My Power Station</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span></button>
+</div>
+</div>
+</div>
+<!-- Filter & Sort Bar -->
+<div class="px-margin-mobile mt-space-md mb-space-xs flex items-center justify-between gap-space-xs">
+<button class="h-10 px-3.5 rounded-lg bg-surface-container flex items-center gap-2 text-on-surface active:bg-surface-container-high transition-colors" id="toggleFilterBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span class="font-label-caps text-label-caps">FILTERS</span>
+<span class="w-4 h-4 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold flex items-center justify-center">3</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="relative">
+<select class="appearance-none h-10 pl-3 pr-8 rounded-lg bg-surface-container font-label-caps text-label-caps text-on-surface focus:outline-none cursor-pointer">
+<option>SORT: FEATURED</option>
+<option>PRICE: LOW TO HIGH</option>
+<option>PRICE: HIGH TO LOW</option>
+<option>CAPACITY: HIGH TO LOW</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">expand_more</span>
+</div>
+<div class="h-10 px-2 rounded-lg bg-surface-container flex items-center">
+<button class="w-7 h-7 rounded flex items-center justify-center text-primary bg-surface-container-lowest shadow-sm" title="List View">
+<span class="material-symbols-outlined text-[18px]">view_agenda</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile text-on-surface-variant font-label-caps text-[11px] mb-space-xs">
+    SHOWING 3 STATIONS
+  </div>
+<!-- Collapsible Filter Drawer (Simulated) -->
+<div class="hidden px-margin-mobile mb-space-md" id="filterDrawer">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2">
+<span class="font-label-caps text-label-caps text-on-surface font-bold tracking-wider">ACTIVE CRITERIA</span>
+<button class="font-label-caps text-label-caps text-secondary" id="resetFiltersBtn">RESET ALL</button>
+</div>
+<!-- Capacity Chips -->
+<div class="flex flex-col gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Capacity (Wh)</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps flex items-center gap-1 cursor-pointer">
+            512 Wh <span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps flex items-center gap-1 cursor-pointer">
+            1,200 Wh <span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps cursor-pointer">
+            2,048 Wh
+          </span>
+</div>
+</div>
+<!-- Use Case Chips -->
+<div class="flex flex-col gap-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Primary Scenario</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps flex items-center gap-1 cursor-pointer">
+            Load-Shedding <span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps cursor-pointer">
+            Outdoor &amp; RV
+          </span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps cursor-pointer">
+            Home Office
+          </span>
+</div>
+</div>
+<!-- Price range display -->
+<div class="flex items-center justify-between pt-1 text-on-surface-variant font-label-caps text-[12px]">
+<span class="">RANGE: PKR 145K - 460K</span>
+<button class="px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label-caps text-label-caps" id="applyFiltersBtn">APPLY</button>
+</div>
+</div>
+</div>
+<!-- Product Listing Vertical Stack -->
+<div class="px-margin-mobile flex flex-col gap-space-lg">
+<!-- Card 1: WATTQILA Core 600 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col relative transition-transform active:scale-[0.99]">
+<div class="relative w-full h-56 bg-surface-container-low flex items-center justify-center p-space-md overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="High-end studio product photograph of WATTQILA Core 600 compact portable power station, matte deep charcoal finish with sleek kinetic lime accents, digital OLED telemetry display screen, clean geometric industrial edges on pure architectural white studio setting, dramatic studio side-lighting, 8k crisp details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdWUSU2Ug66PMmrYTD3rWVG14E0YzdVnVCwqK0juRLeMHCqkMGeo096862gOegNT2OM6ICgVdbgB5hK5EpsQ4SYsxuAGROH6_hbal4D6N-sRBGsFlKvFTQS8MYEfvYfhFHBkh5gVCtHiMZrkzJtT63e9je7frGByT3_GBi1ktGb_J28E08rBQ71DRvYEC2s85UBJnS0aEkdxRvLtFx1BxrdUuu8PYkTKy6qwjWQPJWI0GOXOUyxl-E">
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest/90 text-on-surface font-label-caps text-label-caps">COMPACT AND PORTABLE</span>
+</div>
+<div class="absolute top-3 right-3">
+<button aria-label="Add to wishlist" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider">SMART UPS SERIES</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight mt-0.5">WATTQILA Core 600</h2>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase block">Est. MSRP</span>
+<span class="font-headline-sm text-[20px] font-bold text-on-surface">PKR 145,000</span>
+</div>
+</div>
+<!-- Spec Badges Row -->
+<div class="grid grid-cols-4 gap-1.5 py-1">
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">CAPACITY</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">512 Wh</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">OUTPUT</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">600W AC</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">UPS SPEED</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">&lt;10ms</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">PORTS</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">8 Outlets</span>
+</div>
+</div>
+<!-- Key Feature Highlights -->
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/50 p-2.5 rounded-lg"><div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Whisper-quiet operation (&lt;28dB) for bedroom and office use</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Charges via wall socket in 1.2 hours or with solar panels</span>
+</div></div>
+<!-- Action / Compare Row -->
+<div class="pt-2 flex flex-col gap-space-xs">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ADD TO COMPARISON</span>
+</label>
+<a class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow hover:bg-neutral-800 transition-colors" href="#"><span class="">View Product</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+</div>
+</article>
+<!-- Card 2: WATTQILA Max 1500 (Highlighted) -->
+<article class="bg-surface-container-lowest rounded-xl shadow-lg overflow-hidden flex flex-col relative transition-transform active:scale-[0.99]">
+<div class="relative w-full h-56 bg-surface-container-low flex items-center justify-center p-space-md overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="High-performance studio render of WATTQILA Max 1500 portable generator power system, matte gunmetal finish with illuminated neon lime status indicators, reinforced carrying handles, dual high-watt AC outlets, minimal clean industrial design on soft gradient studio floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoJXRjwQ2EHVUPgu1E2FCY0wVV0XE32yRjJt85kHHfCPU_eQSbrXXYOoEyYtmDjwKwXxJNefcDjpQYTaqa3x7A628ObJiiEJDRn4mw7JVGlvNv0GPsVvXSjSjudCMfLY4ih7oaOzImCbQWyz-uYLCXPZBaQ79iXOOiM7dFofhdAI_Lq0d73dZ9qnkJ1DXC_11bil6tj6GTGRzInWIKcNHK1FnXO68tMggS1AnX6ygMarUZzflNjYCR">
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps font-bold shadow-sm flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">bolt</span> MOST POPULAR FOR HOMES</span>
+</div>
+<div class="absolute top-3 right-3">
+<button aria-label="Add to wishlist" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider">ALL-ROUND RESILIENCE</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight mt-0.5">WATTQILA Max 1500</h2>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase block">Est. MSRP</span>
+<span class="font-headline-sm text-[20px] font-bold text-on-surface">PKR 285,000</span>
+</div>
+</div>
+<!-- Spec Badges Row -->
+<div class="grid grid-cols-3 gap-1.5 py-1">
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">CAPACITY</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">1,200 Wh</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">CONTINUOUS</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">1,500W AC</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">COMPATIBILITY</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Fridge Ready</span>
+</div>
+</div>
+<!-- Key Feature Highlights -->
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/50 p-2.5 rounded-lg"><div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Runs full-size inverter refrigerators, fans, and TV during power cuts</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Fast solar charging with up to 500W input</span>
+</div></div>
+<!-- Action / Compare Row -->
+<div class="pt-2 flex flex-col gap-space-xs">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ADD TO COMPARISON</span>
+</label>
+<a class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow hover:bg-neutral-800 transition-colors" href="#"><span class="">View Product</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+</div>
+</article>
+<!-- Card 3: WATTQILA Ultra 2400 -->
+<article class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden flex flex-col relative transition-transform active:scale-[0.99]">
+<div class="relative w-full h-56 bg-surface-container-low flex items-center justify-center p-space-md overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="Heavy duty flagship WATTQILA Ultra 2400 high-capacity energy storage power station, ruggedized dark slate chassis, integrated precision wheels, anodized aluminum handles, vibrant lime status screen showing high wattage metrics, shot in industrial clean architectural lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDsZck25RFBL0IIu4OJNeuydcHGscHPacd-6deilEi-CjmnBH6ElOakm7W6Q83tuaB8jh9iqIWslVg6ymbcIW0q614q1S1oQOWeG1HhDw3iGIpRUxuQyy3NJWEJIxMLlZEMAUDuceT5aezyXc1y4DX86MpB5Fmd1PDBGsTDiIg0jq7xLspvjcXfhLFmhiPh1vCDWnig0QNAXQeGijbRz-DltrH_cOxPYeB55YmNk4oHJ3zgVl3otoa">
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface font-label-caps text-label-caps font-bold">HEAVY-DUTY BACKUP</span>
+</div>
+<div class="absolute top-3 right-3">
+<button aria-label="Add to wishlist" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider">HEAVY DUTY STORAGE</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight mt-0.5">WATTQILA Ultra 2400</h2>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase block">Est. MSRP</span>
+<span class="font-headline-sm text-[20px] font-bold text-on-surface">PKR 460,000</span>
+</div>
+</div>
+<!-- Spec Badges Row -->
+<div class="grid grid-cols-3 gap-1.5 py-1">
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">CAPACITY</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">2,048 Wh</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SURGE RATED</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">2,400W AC</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2 text-center flex flex-col justify-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SPECIAL PORT</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">30A RV Outlet</span>
+</div>
+</div>
+<!-- Key Feature Highlights -->
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/50 p-2.5 rounded-lg"><div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Powers 1.5-ton inverter ACs, water pumps, and heavy tools</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Expandable battery capacity up to 8.1kWh</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span>
+<span class="">Dual fast charging to 80% in 65 minutes</span>
+</div></div>
+<!-- Action / Compare Row -->
+<div class="pt-2 flex flex-col gap-space-xs">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ADD TO COMPARISON</span>
+</label>
+<a class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow hover:bg-neutral-800 transition-colors" href="#"><span class="">View Product</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+</div>
+</article>
+</div>
+<!-- Comparison Accordion / Table Component -->
+<section class="px-margin-mobile mt-space-xl">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider">SIDE-BY-SIDE</span>
+<h3 class="font-headline-sm text-[20px] text-on-surface leading-snug">Compare Specs at a Glance</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">compare_arrows</span>
+</div>
+<div class="overflow-x-auto no-scrollbar -mx-space-md px-space-md mt-2">
+<table class="w-full text-left font-body-sm text-body-sm min-w-[320px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-[11px]">
+<th class="p-2.5 rounded-l-lg">SPEC</th>
+<th class="p-2.5">CORE 600</th>
+<th class="p-2.5">MAX 1500</th>
+<th class="p-2.5 rounded-r-lg">ULTRA 2400</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td class="py-2.5 px-2 text-on-surface-variant font-medium">Capacity</td>
+<td class="py-2.5 px-2 font-bold text-on-surface">512 Wh</td>
+<td class="py-2.5 px-2 font-bold text-on-surface">1,200 Wh</td>
+<td class="py-2.5 px-2 font-bold text-on-surface">2,048 Wh</td>
+</tr>
+<tr>
+<td class="py-2.5 px-2 text-on-surface-variant font-medium">Continuous</td>
+<td class="py-2.5 px-2 text-on-surface">600W</td>
+<td class="py-2.5 px-2 text-on-surface">1,500W</td>
+<td class="py-2.5 px-2 text-on-surface">2,400W</td>
+</tr>
+<tr>
+<td class="py-2.5 px-2 text-on-surface-variant font-medium">Weight</td>
+<td class="py-2.5 px-2 text-on-surface">6.8 kg</td>
+<td class="py-2.5 px-2 text-on-surface">14.5 kg</td>
+<td class="py-2.5 px-2 text-on-surface">23.2 kg</td>
+</tr>
+<tr>
+<td class="py-2.5 px-2 text-on-surface-variant font-medium">Outage Run</td>
+<td class="py-2.5 px-2 text-on-surface text-secondary font-medium">Laptops, Fans, TV</td>
+<td class="py-2.5 px-2 text-on-surface text-secondary font-medium">+ Refrigerator</td>
+<td class="py-2.5 px-2 text-on-surface text-secondary font-medium">+ Inverter AC</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Trust & Service Badges (Optimized for Pakistani Market) -->
+<section class="px-margin-mobile mt-space-lg">
+<div class="grid grid-cols-2 gap-space-xs"><div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[11px] font-bold text-on-surface">5-YEAR LOCAL WARRANTY</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">3,000+ cycle LiFePO4 battery chemistry</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[11px] font-bold text-on-surface">NATIONWIDE DISPATCH</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">Insured tracked delivery across Pakistan</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[20px]">build_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[11px] font-bold text-on-surface">LOCAL SERVICE</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">Authorized repair support in Lahore and Karachi</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 text-on-surface">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[11px] font-bold text-on-surface">CUSTOMER SUPPORT</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">Dedicated assistance for sizing your setup</span>
+</div>
+</div></div>
+</section>
+</div>
+<script>
+  // Simple collapsible filter drawer toggle
+  const filterBtn = document.getElementById('toggleFilterBtn');
+  const filterDrawer = document.getElementById('filterDrawer');
+  const applyBtn = document.getElementById('applyFiltersBtn');
+
+  if (filterBtn && filterDrawer) {
+    filterBtn.addEventListener('click', () => {
+      filterDrawer.classList.toggle('hidden');
+    });
+  }
+
+  if (applyBtn && filterDrawer) {
+    applyBtn.addEventListener('click', () => {
+      filterDrawer.classList.add('hidden');
+    });
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-medium"><div class="flex justify-around items-center h-16 px-margin-mobile"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="devices" href="#"><span class="material-symbols-outlined text-[22px]">bolt</span><span class="font-label-caps text-label-caps">STATION</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="telemetry" href="#"><span class="material-symbols-outlined text-[22px]">query_stats</span><span class="font-label-caps text-label-caps">OUTPUT</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="solar-charge" href="#"><span class="material-symbols-outlined text-[22px]">solar_power</span><span class="font-label-caps text-label-caps">SOLAR</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="font-label-caps text-label-caps">SHOP</span></a></div></nav>
+
+
+</body></html>

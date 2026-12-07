@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#7d8492","primary-fixed-dim":"#c6c6c9","tertiary-fixed-dim":"#c0c7d6","on-secondary-fixed-variant":"#394d00","outline-variant":"#c5c6ca","surface-dim":"#d9dad7","surface-container":"#edeeeb","tertiary":"#000000","on-secondary-container":"#506b00","on-primary-fixed":"#1a1c1e","primary":"#000000","error":"#ba1a1a","primary-fixed":"#e2e2e5","secondary-fixed":"#bcf511","on-tertiary-fixed-variant":"#404754","surface-container-lowest":"#ffffff","on-tertiary-fixed":"#151c27","surface-container-low":"#f3f4f1","on-primary":"#ffffff","secondary-container":"#b9f208","surface":"#f9faf7","on-secondary-fixed":"#151f00","inverse-primary":"#c6c6c9","background":"#f9faf7","surface-container-highest":"#e2e3e0","on-primary-container":"#838486","surface-variant":"#e2e3e0","on-surface-variant":"#44474a","error-container":"#ffdad6","surface-bright":"#f9faf7","tertiary-fixed":"#dce2f3","on-error-container":"#93000a","inverse-on-surface":"#f0f1ee","on-background":"#191c1b","inverse-surface":"#2e312f","on-secondary":"#ffffff","on-surface":"#191c1b","on-primary-fixed-variant":"#454749","on-tertiary":"#ffffff","surface-container-high":"#e7e8e6","secondary":"#4d6700","tertiary-container":"#151c27","secondary-fixed-dim":"#a4d700","outline":"#75777a","surface-tint":"#5d5e61","primary-container":"#1a1c1e","on-error":"#ffffff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1.5rem","margin-mobile":"1.25rem","space-md":"1rem","gutter-mobile":"1rem","margin":"3rem","space-lg":"1.5rem","space-xs":"0.5rem","space-sm":"0.75rem","space-xl":"2.5rem"},fontFamily:{"label-caps":["Inter"],"body-sm":["Inter"],"display-hero":["Inter"],"body-lg":["Inter"],"headline-sm":["Inter"],"body-md":["Inter"],"data-metric":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"headline-lg-mobile":["Inter"],"display-hero-mobile":["Inter"],"label-md":["Inter"]},fontSize:{"label-caps":["11px",{lineHeight:"16px",letterSpacing:"0.08em",fontWeight:"600"}],"body-sm":["13px",{lineHeight:"20px",fontWeight:"400"}],"display-hero":["64px",{lineHeight:"72px",letterSpacing:"-0.03em",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-sm":["22px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"600"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"data-metric":["36px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg":["44px",{lineHeight:"52px",letterSpacing:"-0.02em",fontWeight:"600"}],"headline-md":["28px",{lineHeight:"36px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"display-hero-mobile":["40px",{lineHeight:"48px",letterSpacing:"-0.025em",fontWeight:"700"}],"label-md":["14px",{lineHeight:"20px",fontWeight:"500"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary-fixed"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Navigation Menu" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex items-center gap-space-xs"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface hidden sm:inline-block">WATTQILA</span></div><span class="font-label-md text-label-md text-on-surface-variant ml-space-xs hidden">Shopping Cart</span></div><div class="flex items-center gap-space-xs"><a aria-label="Cart with 1 item" class="relative w-11 h-11 flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors" data-path="shopping-cart" href="#"><span class="material-symbols-outlined text-[24px]">shopping_bag</span><span class="absolute top-2 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-[10px] leading-[18px] font-bold flex items-center justify-center ring-2 ring-surface">1</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full">
+<div class="px-margin-mobile pt-space-md pb-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-caps text-label-caps">
+          YOUR SELECTION
+        </span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Your Shopping Cart</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Review your items before you continue to checkout.</p>
+</div>
+<!-- Stepper -->
+<div class="flex items-center justify-between bg-surface-container p-1 rounded-xl">
+<div class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg bg-primary text-on-primary shadow-sm transition-all">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+<span class="font-label-caps text-label-caps font-bold">1. Cart</span>
+</div>
+<div class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 text-on-surface-variant opacity-60">
+<span class="font-label-caps text-label-caps">2. Checkout</span>
+</div>
+<div class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 text-on-surface-variant opacity-60">
+<span class="font-label-caps text-label-caps">3. Done</span>
+</div>
+</div>
+</div>
+<!-- Active Cart Section -->
+<div class="flex flex-col px-margin-mobile gap-space-lg" id="cart-content-wrapper">
+<!-- Items Container -->
+<div class="flex flex-col gap-space-sm" id="cart-items-list">
+<!-- Cart Item 1 -->
+<div class="cart-item relative flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all" data-id="item-1" data-unit-price="460000">
+<div class="flex gap-space-md">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Matte charcoal industrial clean portable power station with neon accents and geometric edges, crisp product photography on pure white studio background with soft reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoFaa3kxg1bJ5PbfSr3u2gb5EdlpILJMkrDRW9OFFWZf-nUGZ2wOMF-jS7gfQ32Rq1gNynJ-qP82R71vXaykuERnpC2V7GfM0afd1YBQmCROpTfx1R8G1i-yQDIr16_9VYTDDMqSyBztv6ONGaix2d2oO70xe6F2i5FGxYc4il14KS3Tela9g0j_IOmMTcosExRE1PaPCbnNyd9KeTNvw_R6cnzapXZcybQbWzy04"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">WATTQILA Ultra 2400</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">2,048 Wh • 2,400W AC • LiFePO4</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-on-surface-variant">PKR 460,000</span>
+<span class="item-total-display font-label-md text-label-md font-bold text-on-surface">PKR 460,000</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm mt-space-sm border-t-0 bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-2 rounded-b-xl">
+<button aria-label="Remove WATTQILA Ultra 2400" class="remove-btn flex items-center gap-1 text-on-surface-variant hover:text-error text-body-sm font-body-sm transition-colors py-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Remove</span>
+</button>
+<div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+<button aria-label="Decrease quantity" class="qty-btn-minus w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="qty-value w-8 text-center font-label-md text-label-md font-semibold text-on-surface select-none">1</span>
+<button aria-label="Increase quantity" class="qty-btn-plus w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="cart-item relative flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all" data-id="item-2" data-unit-price="95000">
+<div class="flex gap-space-md">
+<div class="w-20 h-20 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="High tech portable bi-facial folding solar panel with dark monocrystalline silicon cells and rugged anodized aluminum framing in bright architectural studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCecG9r8_jNkTclGnh8Jvnn7C2LRdTOjp0KDq4eAol8pm_9MWha7cafskZdzq937-GE_FyLF9XHfjXRZL7MmPS2X-sZb76WzGxIisSilyy7gO3go9harh7xZ3M217vjBgyjECadwlO0FHBKoQAHac8_hAWkh2cTVauWzm4dCn_oYIKV6iVTdbVeJ8tpRz2k3ynOg-30xxFZPl3R2bR55x8AzkkUeKIElPNJlNU00w"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Solar Panel 220W</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Bi-Facial • Weatherproof IP68</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-on-surface-variant">PKR 95,000</span>
+<span class="item-total-display font-label-md text-label-md font-bold text-on-surface">PKR 95,000</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm mt-space-sm bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-2 rounded-b-xl">
+<button aria-label="Remove Solar Panel 220W" class="remove-btn flex items-center gap-1 text-on-surface-variant hover:text-error text-body-sm font-body-sm transition-colors py-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Remove</span>
+</button>
+<div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+<button aria-label="Decrease quantity" class="qty-btn-minus w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="qty-value w-8 text-center font-label-md text-label-md font-semibold text-on-surface select-none">1</span>
+<button aria-label="Increase quantity" class="qty-btn-plus w-8 h-8 flex items-center justify-center rounded text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Card -->
+<div class="flex flex-col p-space-lg rounded-xl bg-surface-container-lowest shadow-sm gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Order Summary</span>
+<span class="font-label-caps text-label-caps bg-surface-container px-2 py-0.5 rounded-full text-on-surface" id="items-badge-count">2 items</span>
+</div>
+<div class="flex flex-col gap-space-xs text-body-sm font-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="font-semibold text-on-surface" id="summary-subtotal">PKR 555,000</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant">Delivery charges</span>
+<span class="text-on-surface-variant italic">Calculated at checkout</span>
+</div>
+</div>
+<div class="h-px bg-surface-container-high w-full"></div>
+<div class="flex items-baseline justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Total</span>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight" id="summary-total">PKR 555,000</span>
+<span class="block font-label-caps text-[10px] text-on-surface-variant">Inclusive of all local duties</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs shadow-md active:scale-[0.98] transition-transform" type="button">
+<span>Proceed to Checkout</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<div class="flex flex-col gap-1.5 pt-space-xs text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Need help before ordering?</span>
+<a class="w-full h-12 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform shadow-sm" href="https://wa.me/923000000000" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Chat on WhatsApp (+92 300 WATTQILA)</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden initially) -->
+<div class="hidden flex-col items-center justify-center px-margin-mobile py-space-xl text-center gap-space-md" id="empty-state-view">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[40px]">remove_shopping_cart</span>
+</div>
+<div class="flex flex-col gap-space-xs max-w-[280px]">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Your Cart Is Empty</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">You haven't added any products yet. Explore our power stations and find the right one for your home.</p>
+</div>
+<a class="h-12 px-space-lg rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold inline-flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform" data-path="station" href="#">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+<span>Explore Power Stations</span>
+</a>
+</div>
+<!-- Trust Section -->
+<div class="px-margin-mobile py-space-xl flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant text-center pb-1">Built For Reliability</span>
+<!-- Trust Card 1 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">contact_support</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Helpful Product Guidance</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">WhatsApp engineering support to review your home appliances and ensure exact power sizing.</p>
+</div>
+</div>
+<!-- Trust Card 2 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">lock</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Secure Checkout</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Direct bank wire transfers and verified cash-on-delivery across Pakistan with zero hidden charges.</p>
+</div>
+</div>
+<!-- Trust Card 3 -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-bold text-on-surface">Support When You Need It</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Direct Karachi-based technical center, rapid parts replacement, and manufacturer warranty coverage.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const itemsList = document.getElementById('cart-items-list');
+    const contentWrapper = document.getElementById('cart-content-wrapper');
+    const emptyStateView = document.getElementById('empty-state-view');
+    const subtotalEl = document.getElementById('summary-subtotal');
+    const totalEl = document.getElementById('summary-total');
+    const badgeCountEl = document.getElementById('items-badge-count');
+
+    function formatPKR(val) {
+      return 'PKR ' + val.toLocaleString('en-US');
+    }
+
+    function recalculate() {
+      const items = itemsList.querySelectorAll('.cart-item');
+      let totalAmount = 0;
+      let totalQty = 0;
+
+      if (items.length === 0) {
+        contentWrapper.classList.add('hidden');
+        emptyStateView.classList.remove('hidden');
+        emptyStateView.classList.add('flex');
+        return;
+      }
+
+      items.forEach(function (item) {
+        const unitPrice = parseInt(item.getAttribute('data-unit-price'), 10) || 0;
+        const qtyEl = item.querySelector('.qty-value');
+        const qty = parseInt(qtyEl.textContent, 10) || 1;
+        const itemTotal = unitPrice * qty;
+
+        const totalDisplay = item.querySelector('.item-total-display');
+        if (totalDisplay) {
+          totalDisplay.textContent = formatPKR(itemTotal);
+        }
+
+        totalAmount += itemTotal;
+        totalQty += qty;
+      });
+
+      if (subtotalEl) subtotalEl.textContent = formatPKR(totalAmount);
+      if (totalEl) totalEl.textContent = formatPKR(totalAmount);
+      if (badgeCountEl) {
+        badgeCountEl.textContent = totalQty + (totalQty === 1 ? ' item' : ' items');
+      }
+    }
+
+    if (itemsList) {
+      itemsList.addEventListener('click', function (e) {
+        const plusBtn = e.target.closest('.qty-btn-plus');
+        const minusBtn = e.target.closest('.qty-btn-minus');
+        const removeBtn = e.target.closest('.remove-btn');
+
+        if (plusBtn) {
+          const item = plusBtn.closest('.cart-item');
+          const qtyEl = item.querySelector('.qty-value');
+          let currentQty = parseInt(qtyEl.textContent, 10) || 1;
+          if (currentQty < 10) {
+            qtyEl.textContent = currentQty + 1;
+            recalculate();
+          }
+        } else if (minusBtn) {
+          const item = minusBtn.closest('.cart-item');
+          const qtyEl = item.querySelector('.qty-value');
+          let currentQty = parseInt(qtyEl.textContent, 10) || 1;
+          if (currentQty > 1) {
+            qtyEl.textContent = currentQty - 1;
+            recalculate();
+          }
+        } else if (removeBtn) {
+          const item = removeBtn.closest('.cart-item');
+          item.remove();
+          recalculate();
+        }
+      });
+    }
+
+    recalculate();
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-20 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="station" href="#"><span class="material-symbols-outlined text-[22px]">bolt</span><span class="font-label-caps text-[10px] tracking-wider uppercase">Station</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="calculate" href="#"><span class="material-symbols-outlined text-[22px]">calculate</span><span class="font-label-caps text-[10px] tracking-wider uppercase">Calculate</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-caps text-[10px] tracking-wider uppercase">Products</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="support" href="#"><span class="material-symbols-outlined text-[22px]">headset_mic</span><span class="font-label-caps text-[10px] tracking-wider uppercase">Support</span></a></div></nav></body></html>

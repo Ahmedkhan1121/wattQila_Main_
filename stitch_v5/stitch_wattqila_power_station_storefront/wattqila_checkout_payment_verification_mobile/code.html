@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>WATTQILA Checkout</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "background": "#f9faf7", "inverse-on-surface": "#f0f1ee", "inverse-surface": "#2e312f", "tertiary": "#000000", "outline": "#75777a", "secondary-fixed": "#bcf511", "on-tertiary-fixed": "#151c27", "surface-bright": "#f9faf7", "on-error-container": "#93000a", "on-primary": "#ffffff", "on-surface": "#191c1b", "secondary-container": "#b9f208", "on-tertiary": "#ffffff", "on-secondary-container": "#506b00", "error-container": "#ffdad6", "tertiary-fixed-dim": "#c0c7d6", "surface": "#f9faf7", "on-tertiary-fixed-variant": "#404754", "tertiary-container": "#151c27", "tertiary-fixed": "#dce2f3", "on-secondary-fixed-variant": "#394d00", "surface-container": "#edeeeb", "surface-tint": "#5d5e61", "on-surface-variant": "#44474a", "on-secondary": "#ffffff", "surface-variant": "#e2e3e0", "outline-variant": "#c5c6ca", "on-primary-container": "#838486", "primary-container": "#1a1c1e", "primary-fixed": "#e2e2e5", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "primary": "#000000", "on-error": "#ffffff", "on-background": "#191c1b", "on-tertiary-container": "#7d8492", "primary-fixed-dim": "#c6c6c9", "surface-container-low": "#f3f4f1", "secondary-fixed-dim": "#a4d700", "surface-container-highest": "#e2e3e0", "surface-dim": "#d9dad7", "secondary": "#4d6700", "surface-container-high": "#e7e8e6", "on-secondary-fixed": "#151f00", "inverse-primary": "#c6c6c9", "on-primary-fixed-variant": "#454749", "on-primary-fixed": "#1a1c1e" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-xs": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "space-sm": "0.75rem", "margin": "3rem", "space-md": "1rem", "space-xl": "2.5rem" }, fontFamily: { "headline-lg": ["Inter"], "label-md": ["Inter"], "data-metric": ["Inter"], "display-hero-mobile": ["Inter"], "headline-md": ["Inter"], "label-caps": ["Inter"], "body-lg": ["Inter"], "display-hero": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-sm": ["Inter"] }, fontSize: { "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "data-metric": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Back to Cart" class="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center text-on-surface hover:text-on-surface-variant transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase">WATTQILA</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/30 text-on-secondary-container"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span><span class="font-label-caps text-label-caps uppercase tracking-wider">256-Bit SSL</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16"><div class="flex flex-col w-full pb-32">
+<!-- Top Stepper Banner -->
+<div class="px-margin-mobile pt-space-md pb-space-sm bg-surface">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+        STEP 2 OF 2 • SECURE CHECKOUT
+      </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Fast Lane</span>
+</div>
+<!-- Stepper Indicator -->
+<div class="grid grid-cols-3 gap-2 my-space-sm">
+<div class="flex flex-col gap-1.5">
+<div class="h-1.5 w-full rounded-full bg-primary"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-on-surface font-semibold">1. Cart</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="h-1.5 w-full rounded-full bg-primary"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-on-surface font-semibold">2. Ship</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="h-1.5 w-full rounded-full bg-secondary-fixed"></div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-caps text-label-caps text-primary font-bold">3. Payment</span>
+</div>
+</div>
+</div>
+<div class="mt-space-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Payment Method</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Select your preferred payment channel for order verification.</p>
+</div>
+</div>
+<!-- Shipping Destination Recap Card -->
+<div class="px-margin-mobile mt-space-sm">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-caps text-label-caps uppercase bg-secondary-container/40 text-on-secondary-container px-2 py-0.5 rounded-full font-semibold">White-Glove Dispatch</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Verified</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate mt-1">Tariq Khan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">DHA Phase 6, Karachi</p>
+</div>
+</div>
+<button class="shrink-0 text-primary hover:text-on-surface-variant font-label-md text-label-md underline py-1 px-2" type="button">Edit</button>
+</div>
+</div>
+</div>
+<!-- Payment Selection Accordion / Radios -->
+<div class="px-margin-mobile mt-space-lg flex flex-col gap-space-sm" id="payment-options">
+<!-- Option 1: Direct IBFT (Recommended) -->
+<div class="payment-card bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200" id="card-ibft">
+<label class="cursor-pointer flex items-start gap-space-sm p-space-md">
+<div class="pt-0.5">
+<input checked="" class="sr-only" name="payment_method" onchange="togglePayment('ibft')" type="radio" value="ibft"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Direct Bank Transfer (IBFT)</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-primary font-label-caps text-label-caps font-bold shrink-0">RECOMMENDED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Meezan Bank &amp; HBL official verified business accounts.</p>
+</div>
+</label>
+<!-- IBFT Collapsible Details -->
+<div class="px-space-md pb-space-md pt-0 flex flex-col gap-space-sm" id="ibft-details">
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Bank Title</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Meezan Bank Ltd. (Main Branch)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Account Title</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">WATTQILA ENERGY PVT LTD</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex items-center justify-between">
+<div class="min-w-0">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant block">IBAN Number</span>
+<span class="font-body-sm text-body-sm font-mono font-bold text-on-surface tracking-tight" id="iban-text">PK42MEZN0001090105928301</span>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-caps text-label-caps font-semibold flex items-center gap-1 transition-colors" onclick="copyText('PK42MEZN0001090105928301', this)" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>COPY</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex items-center justify-between">
+<div class="min-w-0">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant block">Account Number</span>
+<span class="font-body-sm text-body-sm font-mono font-bold text-on-surface" id="acct-text">0109 0105 9283 01</span>
+</div>
+<button class="px-2.5 py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-caps text-label-caps font-semibold flex items-center gap-1 transition-colors" onclick="copyText('01090105928301', this)" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>COPY</span>
+</button>
+</div>
+</div>
+<div class="flex items-start gap-2 bg-surface-container/60 p-2.5 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Upload transfer receipt or confirm with transaction ID after checkout for instant dispatch slot priority.</p>
+</div>
+</div>
+</div>
+<!-- Option 2: COD / Card on Delivery (Karachi Only) -->
+<div class="payment-card bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200" id="card-cod">
+<label class="cursor-pointer flex items-start gap-space-sm p-space-md">
+<div class="pt-0.5">
+<input class="sr-only" name="payment_method" onchange="togglePayment('cod')" type="radio" value="cod"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Cash / Card on Delivery</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps font-semibold shrink-0">Karachi Exclusive</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Inspect physical battery seals first, then pay via Cash or Mobile POS swipe at doorstep.</p>
+</div>
+</label>
+<div class="hidden px-space-md pb-space-md pt-0 flex flex-col gap-2" id="cod-details">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface">Official WATTQILA logistics engineer will carry portable mPOS terminal compatible with Visa, Mastercard, and UnionPay.</p>
+</div>
+</div>
+</div>
+<!-- Option 3: Credit / Debit Card Online -->
+<div class="payment-card bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200" id="card-online">
+<label class="cursor-pointer flex items-start gap-space-sm p-space-md">
+<div class="pt-0.5">
+<input class="sr-only" name="payment_method" onchange="togglePayment('online')" type="radio" value="online"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Credit / Debit Card Online</span>
+<div class="flex items-center gap-1 shrink-0">
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 bg-surface-container font-semibold rounded text-on-surface">Visa</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 bg-surface-container font-semibold rounded text-on-surface">MC</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 bg-surface-container font-semibold rounded text-on-surface">PayPak</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Encrypted 3D-Secure instantaneous checkout.</p>
+</div>
+</label>
+<!-- Card input fields -->
+<div class="hidden px-space-md pb-space-md pt-0 flex flex-col gap-3" id="online-details">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Card Number</label>
+<div class="h-12 bg-surface-container-low rounded-lg px-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-outline">credit_card</span>
+<input class="bg-transparent w-full text-on-surface font-mono font-medium outline-none text-body-md placeholder:text-outline" placeholder="2304 8820 4819 1042" type="text"/>
+<span class="material-symbols-outlined text-[18px] text-secondary">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">Expiry Date</label>
+<div class="h-12 bg-surface-container-low rounded-lg px-3 flex items-center">
+<input class="bg-transparent w-full text-on-surface font-mono font-medium outline-none text-body-md placeholder:text-outline" maxlength="5" placeholder="MM / YY" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant">CVV / CVC</label>
+<div class="h-12 bg-surface-container-low rounded-lg px-3 flex items-center gap-1">
+<input class="bg-transparent w-full text-on-surface font-mono font-medium outline-none text-body-md placeholder:text-outline" maxlength="4" placeholder="•••" type="password"/>
+<span class="material-symbols-outlined text-[18px] text-outline">help_outline</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Protected by Cybersource 3D-Secure 2.0</span>
+</div>
+</div>
+</div>
+<!-- Option 4: WhatsApp Assisted Payment -->
+<div class="payment-card bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden transition-all duration-200" id="card-whatsapp">
+<label class="cursor-pointer flex items-start gap-space-sm p-space-md">
+<div class="pt-0.5">
+<input class="sr-only" name="payment_method" onchange="togglePayment('whatsapp')" type="radio" value="whatsapp"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">WhatsApp Assisted Desk</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-label-caps font-semibold shrink-0">Live Concierge</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Complete invoice and corporate NTN billing via our dedicated sales director on WhatsApp.</p>
+</div>
+</label>
+<div class="hidden px-space-md pb-space-md pt-0" id="whatsapp-details">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">chat</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">+92 300 9288452 (WATTQILA)</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase bg-secondary-fixed text-primary px-2 py-0.5 rounded font-bold">Online</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hardware Visual Proof & Summary Breakdown -->
+<div class="px-margin-mobile mt-space-lg flex flex-col gap-space-md">
+<!-- Order Card Preview -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-semibold">Reserve Allocation</span>
+<span class="font-label-caps text-label-caps uppercase bg-secondary-container/30 text-on-secondary-container px-2 py-0.5 rounded-full font-bold">Batch #KHI-04</span>
+</div>
+<div class="flex items-center gap-3 py-space-xs">
+<img class="w-16 h-16 rounded-lg object-cover bg-surface-container-high shrink-0" data-alt="High-end studio shot of WATTQILA Apex 2400 portable power station with matte slate charcoal casing, glowing neon lime digital telemetry battery display showing pure clean sine wave status against minimalist white staging." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_UsvQrus0-dlFaFh1qiL-onlwd2K-VQ6KYTShN-CXLOAsRSgLJtNq2Y5BQEHeDHjGFicBLSj9pl_QplMBtwkKsIXEtokuMeODndKxD9DGzeXjSdOt1J0UOATSo3QZgJVzXh4v0PcYkafl1jjySyeqWlppOsETuZq6wAREue-sNYPj9m4YQPwuauzOrWDNsc0RW-xYrvvxVxMVVtXjrVvVeZwUjkciRA4zMYJ_PzU"/>
+<div class="min-w-0 flex-1">
+<h2 class="font-label-md text-label-md font-bold text-on-surface truncate">WATTQILA Apex 2400 Smart System</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2048Wh LiFePO4 • 2400W AC Out</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-mono">Qty: 1</span>
+<span class="font-label-caps text-label-caps text-secondary font-bold">In Local Stock</span>
+</div>
+</div>
+</div>
+<!-- Cost Breakdown Module -->
+<div class="mt-space-md pt-space-sm flex flex-col gap-2 bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hardware Subtotal</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">PKR 555,000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Specialized Secure Freight</span>
+<span class="font-label-caps text-label-caps font-bold px-2 py-0.5 rounded bg-secondary-fixed text-primary uppercase">FREE</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">GST &amp; Provincial Duties</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Included</span>
+</div>
+<div class="pt-2 mt-1 flex justify-between items-baseline">
+<span class="font-label-md text-label-md font-bold text-on-surface">Total Payable</span>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">PKR 555,000</span>
+<span class="font-label-caps text-label-caps block text-on-surface-variant">All taxes and duties cleared</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Customer Protection & Trust Protocol Card -->
+<div class="bg-primary text-on-primary rounded-xl p-space-md shadow-md">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">shield_with_heart</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary-fixed font-bold">WATTQILA Official Guarantee</span>
+</div>
+<p class="font-body-sm text-body-sm text-surface-variant font-medium leading-relaxed">Doorstep Verification Guarantee: Check physical unit condition and tamper-evident seal before payment handover.</p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-caps text-label-caps text-surface-variant">Karachi Engineering Support</span>
+</div>
+<a class="font-label-caps text-label-caps font-bold text-secondary-fixed underline" href="tel:+923009288452">+92 300 WATTQILA</a>
+</div>
+</div>
+</div>
+<!-- Bottom Fixed Mobile Checkout Deck -->
+<div class="fixed bottom-0 inset-x-0 bg-surface/90 backdrop-blur-xl shadow-[0_-8px_24px_rgba(0,0,0,0.06)] px-margin-mobile pt-3 pb-safe z-40">
+<div class="flex items-center justify-between mb-2">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Net Payable</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">PKR 555,000</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-secondary">lock</span>
+<span class="font-label-caps text-label-caps font-semibold text-on-surface">End-to-End Encrypted</span>
+</div>
+</div>
+<!-- Complete Order CTA (50px Height) -->
+<button class="w-full h-[50px] rounded-lg bg-primary hover:bg-surface-container-highest text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.99]" id="complete-order-btn" onclick="triggerCheckout()" type="button">
+<span>Complete Order</span>
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+<!-- Back to Shipping Link -->
+<div class="text-center py-2">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary uppercase tracking-wider transition-colors inline-flex items-center gap-1" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+<span>Back to Shipping</span>
+</button>
+</div>
+</div>
+<!-- Micro-Interaction Copy Notification Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-2 rounded-full font-label-caps text-label-caps shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-1.5" id="copy-toast">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">done</span>
+<span>Copied to clipboard</span>
+</div>
+</div>
+<script>
+  function togglePayment(selectedId) {
+    const methods = ['ibft', 'cod', 'online', 'whatsapp'];
+    
+    methods.forEach(method => {
+      const details = document.getElementById(method + '-details');
+      const card = document.getElementById('card-' + method);
+      const radio = card.querySelector('input[type="radio"]');
+      const indicator = card.querySelector('.radio-indicator');
+      const innerPip = indicator.querySelector('div');
+
+      if (method === selectedId) {
+        radio.checked = true;
+        details.classList.remove('hidden');
+        indicator.classList.remove('bg-surface-container-highest');
+        indicator.classList.add('bg-primary');
+        innerPip.classList.remove('bg-transparent');
+        innerPip.classList.add('bg-secondary-fixed');
+      } else {
+        radio.checked = false;
+        details.classList.add('hidden');
+        indicator.classList.add('bg-surface-container-highest');
+        indicator.classList.remove('bg-primary');
+        innerPip.classList.add('bg-transparent');
+        innerPip.classList.remove('bg-secondary-fixed');
+      }
+    });
+  }
+
+  function copyText(value, btnElement) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(value);
+    }
+    const toast = document.getElementById('copy-toast');
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+    
+    const originalText = btnElement.querySelector('span:last-child').textContent;
+    btnElement.querySelector('span:last-child').textContent = 'DONE';
+    
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+      btnElement.querySelector('span:last-child').textContent = originalText;
+    }, 2000);
+  }
+
+  function triggerCheckout() {
+    const btn = document.getElementById('complete-order-btn');
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>Securing Order...</span>';
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-secondary-fixed">check_circle</span><span>Order Reserved #WQ-9021</span>';
+      btn.classList.add('bg-primary');
+    }, 1200);
+  }
+</script></main></body></html>

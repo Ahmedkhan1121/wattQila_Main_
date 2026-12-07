@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "background": "#f9faf7", "inverse-on-surface": "#f0f1ee", "inverse-surface": "#2e312f", "tertiary": "#000000", "outline": "#75777a", "secondary-fixed": "#bcf511", "on-tertiary-fixed": "#151c27", "surface-bright": "#f9faf7", "on-error-container": "#93000a", "on-primary": "#ffffff", "on-surface": "#191c1b", "secondary-container": "#b9f208", "on-tertiary": "#ffffff", "on-secondary-container": "#506b00", "error-container": "#ffdad6", "tertiary-fixed-dim": "#c0c7d6", "surface": "#f9faf7", "on-tertiary-fixed-variant": "#404754", "tertiary-container": "#151c27", "tertiary-fixed": "#dce2f3", "on-secondary-fixed-variant": "#394d00", "surface-container": "#edeeeb", "surface-tint": "#5d5e61", "on-surface-variant": "#44474a", "on-secondary": "#ffffff", "surface-variant": "#e2e3e0", "outline-variant": "#c5c6ca", "on-primary-container": "#838486", "primary-container": "#1a1c1e", "primary-fixed": "#e2e2e5", "error": "#ba1a1a", "surface-container-lowest": "#ffffff", "primary": "#000000", "on-error": "#ffffff", "on-background": "#191c1b", "on-tertiary-container": "#7d8492", "primary-fixed-dim": "#c6c6c9", "surface-container-low": "#f3f4f1", "secondary-fixed-dim": "#a4d700", "surface-container-highest": "#e2e3e0", "surface-dim": "#d9dad7", "secondary": "#4d6700", "surface-container-high": "#e7e8e6", "on-secondary-fixed": "#151f00", "inverse-primary": "#c6c6c9", "on-primary-fixed-variant": "#454749", "on-primary-fixed": "#1a1c1e" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-mobile": "1rem", "space-xs": "0.5rem", "margin-mobile": "1.25rem", "gutter": "1.5rem", "space-sm": "0.75rem", "margin": "3rem", "space-md": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "headline-lg": [ "Inter" ], "label-md": [ "Inter" ], "data-metric": [ "Inter" ], "display-hero-mobile": [ "Inter" ], "headline-md": [ "Inter" ], "label-caps": [ "Inter" ], "body-lg": [ "Inter" ], "display-hero": [ "Inter" ], "body-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-lg-mobile": [ "Inter" ], "headline-sm": [ "Inter" ] }, "fontSize": { "headline-lg": [ "44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "data-metric": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "display-hero-mobile": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-caps": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "display-hero": [ "64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "headline-sm": [ "22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-[1360px] mx-auto px-margin h-20 flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm focus:outline-none" data-path="power-stations" href="#"><img alt="logo (2).jpeg" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrA_P51Tyj8_1qokYa_5Jv6RObA5Uzx_bseY9w9f6PdvUSR7-5656Tmal27OTrNDYs8QutVhSTPHZigt5np7CTMmbrWjBgPjREndT9uCZv4ejL6apsh0ntnxKZcoyBo9O2g6KdXlYXw9uHoN2GgCYpXS81DTPm6tWoqiztbGnsa2ZqODP5CsJGXXdzOImo75bGvH7rvxWiRUrMjco7T9RkpO8rfS4vPtSzqUR-KrVm9h9lJknrwdDdVBkZn4-tY8CRcbNkpTRmY4"/><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface uppercase">WATTQILA</span></a><nav class="hidden xl:flex items-center gap-space-md ml-space-md" data-active-classes="text-on-surface font-semibold bg-surface-container px-3 py-1.5 rounded-lg"><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors px-3 py-1.5" data-path="power-stations" href="#">Power Stations</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors px-3 py-1.5" data-path="power-calculator" href="#">Power Calculator</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors px-3 py-1.5" data-path="about-us" href="#">About Us</a><a class="text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors px-3 py-1.5" data-path="contact" href="#">Contact</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-3 py-1 bg-surface-container-low rounded-full"><span class="material-symbols-outlined text-secondary text-[16px]">lock</span><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">256-Bit SSL Encrypted</span></div><div class="flex items-center gap-space-xs px-3.5 py-1.5 bg-surface-container rounded-full"><span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_rgba(188,245,17,0.8)]"></span><span class="font-label-caps text-label-caps uppercase text-on-surface">Checkout Active</span><span class="ml-1 font-label-caps text-label-caps text-on-surface-variant">• 3 Items</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-280px)]"><div class="flex flex-col w-full">
+<div class="max-w-[1360px] mx-auto px-margin w-full py-space-xl">
+<!-- Stepper Header Section -->
+<div class="flex flex-col gap-space-sm mb-space-xl">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed shadow-[0_0_10px_rgba(188,245,17,0.9)] animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold tracking-wider">SECURE CHECKOUT</span>
+</div>
+<!-- Linear Stepper Bar -->
+<div class="grid grid-cols-4 gap-space-md py-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="h-1.5 w-full rounded-full bg-primary flex items-center justify-end"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-semibold">01 Cart</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-1.5 w-full rounded-full bg-primary flex items-center justify-end"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-semibold">02 Shipping</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-1.5 w-full rounded-full bg-secondary-fixed"></div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold">03 Payment &amp; Verification</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="h-1.5 w-full rounded-full bg-surface-container-highest"></div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">04 Confirmation</span>
+</div>
+</div>
+</div>
+<!-- Title & Context -->
+<div class="mt-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Payment &amp; Confirmation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          Choose your preferred payment method. All transactions are verified through official banking channels in Pakistan.
+        </p>
+</div>
+</div>
+<!-- Main Checkout Grid (65% / 35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Payment Configuration (65% -> 8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Shipping Snapshot Preview -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Destination</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm font-semibold text-secondary">White-Glove Express</span>
+</div>
+<p class="font-body-md text-body-md font-medium text-on-surface mt-0.5">Tariq Khan · +92 300 8297452</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">House 44-B, 18th Street, Khayaban-e-Mujahid, DHA Phase 6, Karachi, Sindh</p>
+</div>
+</div>
+<a class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container font-label-md text-label-md text-on-surface transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit</span>
+</a>
+</div>
+<!-- Payment Method Accordion / Selector -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Select Payment Method</h2>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">Encrypted &amp; Audited</span>
+</div>
+<!-- Method 1: Direct Online Bank Transfer / IBFT (Selected by Default) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg cursor-pointer transition-all duration-200" id="method-card-ibft">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<input checked="" class="w-5 h-5 accent-primary cursor-pointer" id="pay-ibft" name="payment_method" type="radio" value="ibft"/>
+<label class="flex flex-col cursor-pointer" for="pay-ibft">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-[18px] text-on-surface font-semibold">Direct Online Bank Transfer / IBFT</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-[10px] uppercase font-bold tracking-wider">Recommended for High-Value</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Instant transfer via Meezan Bank, HBL, or Standard Chartered with 0% processing fee.</span>
+</label>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface font-label-caps text-label-caps rounded">MEEZAN</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-label-caps text-label-caps rounded">HBL</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface font-label-caps text-label-caps rounded">SCB</span>
+</div>
+</div>
+<!-- Expanded Details for IBFT -->
+<div class="mt-space-lg pt-space-md bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-md" id="details-ibft">
+<div class="flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Designated Corporate Settlement Account</p>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Realtime Auto-Reconciliation</span>
+</div>
+<!-- Banking Info Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Bank &amp; Branch</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface mt-1">Meezan Bank Ltd.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">DHA Phase 6 Branch, Karachi</p>
+</div>
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant mt-2">Code: 0188</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Account Title</span>
+<p class="font-body-md text-body-md font-semibold text-on-surface mt-1">WATTQILA CLEAN ENERGY SYSTEMS (PVT) LTD</p>
+</div>
+<button class="self-start mt-2 px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high font-label-caps text-[10px] uppercase text-on-surface transition-colors" onclick="navigator.clipboard.writeText('WATTQILA CLEAN ENERGY SYSTEMS (PVT) LTD'); this.innerText='COPIED';" type="button">
+                    Copy Title
+                  </button>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">IBAN Number</span>
+<p class="font-body-sm text-body-sm font-bold text-on-surface mt-1 tracking-wider font-mono">PK62 MEZN 0001 8801 0492 8812</p>
+</div>
+<button class="self-start mt-2 px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high font-label-caps text-[10px] uppercase text-on-surface transition-colors" onclick="navigator.clipboard.writeText('PK62MEZN0001880104928812'); this.innerText='COPIED';" type="button">
+                    Copy IBAN
+                  </button>
+</div>
+</div>
+<!-- Transaction Verification Input Box -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg flex flex-col gap-space-sm">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface flex items-center justify-between">
+<span>Enter Bank Reference / Transaction ID</span>
+<span class="text-on-surface-variant font-normal text-[12px]">Optional now, upload screenshot after order</span>
+</label>
+<div class="flex gap-space-xs">
+<input class="flex-1 h-12 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-colors" placeholder="e.g. MZN-98234109823 or HBL FT-202502" type="text"/>
+<button class="px-space-md h-12 rounded-lg bg-surface-container font-label-md text-label-md text-on-surface hover:bg-surface-container-high flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">attach_file</span>
+<span>Attach Slip</span>
+</button>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+                  Orders submitted with Bank Transfer are soft-reserved for 4 hours while our accounts desk verifies incoming RTGS / 1LINK transactions.
+                </p>
+</div>
+</div>
+</div>
+<!-- Method 2: Cash on Delivery / Card on Doorstep (Karachi Exclusive) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg cursor-pointer hover:shadow-md transition-all duration-200" id="method-card-cod">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<input class="w-5 h-5 accent-primary cursor-pointer" id="pay-cod" name="payment_method" type="radio" value="cod"/>
+<label class="flex flex-col cursor-pointer" for="pay-cod">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-[18px] text-on-surface font-semibold">Cash on Delivery / Card on Doorstep</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-[10px] uppercase font-semibold">Karachi Exclusive</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pay via cash or wireless POS terminal upon hardware unboxing and technical verification.</span>
+</label>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface">point_of_sale</span>
+</div>
+</div>
+<!-- Conditional Details (Collapsed by default) -->
+<div class="hidden mt-space-md pt-space-md bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs" id="details-cod">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-caps text-label-caps uppercase font-bold">Zero Advance Deposit Required</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                Our technician arrives in an insured WATTQILA logistics van equipped with an EMV certified wireless card machine supporting Visa, Mastercard, and UnionPay. Physical cash is counted via portable ultraviolet counter.
+              </p>
+</div>
+</div>
+<!-- Method 3: Credit / Debit Card (Visa, Mastercard, PayPak) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg cursor-pointer hover:shadow-md transition-all duration-200" id="method-card-card">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<input class="w-5 h-5 accent-primary cursor-pointer" id="pay-card" name="payment_method" type="radio" value="card"/>
+<label class="flex flex-col cursor-pointer" for="pay-card">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-[18px] text-on-surface font-semibold">Credit / Debit Card (3D Secure)</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-[10px] uppercase font-semibold">Instant Auth</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Direct 256-bit encrypted checkout via Bank Alfalah Gateway / PayMob.</span>
+</label>
+</div>
+<div class="flex items-center gap-1.5 opacity-80">
+<span class="font-label-caps text-label-caps font-bold px-1.5 py-0.5 bg-surface-container rounded">VISA</span>
+<span class="font-label-caps text-label-caps font-bold px-1.5 py-0.5 bg-surface-container rounded">MC</span>
+<span class="font-label-caps text-label-caps font-bold px-1.5 py-0.5 bg-surface-container rounded">PAYPAK</span>
+</div>
+</div>
+<!-- Expanded Card Form (Hidden until selected) -->
+<div class="hidden mt-space-md pt-space-md bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm" id="details-card">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-medium">Cardholder Name</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md placeholder:text-outline focus:outline-none" placeholder="TARIQ KHAN" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-medium">Card Number</label>
+<div class="relative">
+<input class="w-full h-11 px-3 pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md placeholder:text-outline focus:outline-none font-mono" placeholder="4214 •••• •••• 8921" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-outline">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-medium">Expiration</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md placeholder:text-outline focus:outline-none" placeholder="MM / YY" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps uppercase text-on-surface-variant font-medium">CVV / Security Code</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md placeholder:text-outline focus:outline-none" maxlength="4" placeholder="3-digits" type="password"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Method 4: Concierge WhatsApp Wire / Corporate NTN -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg cursor-pointer hover:shadow-md transition-all duration-200" id="method-card-concierge">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<input class="w-5 h-5 accent-primary cursor-pointer" id="pay-whatsapp" name="payment_method" type="radio" value="concierge"/>
+<label class="flex flex-col cursor-pointer" for="pay-whatsapp">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-[18px] text-on-surface font-semibold">Corporate Wire / WhatsApp Concierge</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-[10px] uppercase font-semibold">Bulk &amp; Tax NTN</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Need a formal Sales Tax Invoice (STRN) or corporate purchase order PO clearance? Connect with account executive.</span>
+</label>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-on-secondary-container">chat</span>
+</div>
+</div>
+<!-- Expanded Concierge Notice -->
+<div class="hidden mt-space-md pt-space-md bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs" id="details-concierge">
+<p class="font-body-sm text-body-sm text-on-surface">
+                Upon order trigger, our B2B energy advisor will connect instantly via verified WhatsApp Business (+92 300 8297452) to issue FBR-compliant withholding tax challans and dispatch schedules.
+              </p>
+</div>
+</div>
+</div>
+<!-- Billing Address Toggle -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input checked="" class="w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface font-medium">Billing address is the same as shipping address</span>
+</label>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-semibold">Auto-Synced</span>
+</div>
+<!-- Legal Disclaimer & Terms -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            By placing this order, you agree to WATTQILA's Hardware Warranty Policy and Doorstep Inspection Terms. Your hardware is insured against in-transit handling from our Korangi Creek logistics hub to your doorstep.
+          </p>
+</div>
+<!-- Navigation Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs pb-space-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5 order-2 sm:order-1" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Return to Shipping Details</span>
+</a>
+<button class="w-full sm:w-auto px-space-xl h-14 rounded-lg bg-secondary-fixed hover:bg-secondary-fixed-dim text-on-secondary-fixed font-headline-sm text-[16px] font-bold tracking-tight shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-space-xs order-1 sm:order-2" type="button">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span>Confirm and Place Order · PKR 555,000</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Sticky Summary & Assurance (35% -> 4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md lg:sticky lg:top-24">
+<!-- Cart Items Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between pb-space-sm">
+<h3 class="font-headline-sm text-[20px] text-on-surface font-semibold">Order Summary</h3>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">2 Products</span>
+</div>
+<!-- Item 1 -->
+<div class="flex gap-space-md items-center">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="High precision studio product shot of WATTQILA Ultra 2400 industrial portable power station, matte charcoal titanium chassis, illuminated lime battery telemetry LCD display screen, rugged ergonomic carry handle, architectural clean soft lighting on pure neutral gray surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXZWYKS78c1HHZrmmv-o1TJK2gQFmI3ZQ_hEjcQFpJL1msVA3OeI26SEp7_FntnurQ9-9L-R1LykbLiGTjRGunsrKMuh4F3BuW1uSF7gSTshwVryZTXfMBqUiZYNX_yjqUVUpj3h93p0GR_UTJbrJftt8PfCoVg8jyw0MIUwgscN4a0VcLxpCITrqgNghT5xpH5jEtkx9rhRGMiwGKeur0N_KARaLMRW54zFYJ6-k"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary font-label-caps text-[9px] px-1.5 py-0.2 rounded font-bold">1X</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Flagship Series</span>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">WATTQILA Ultra 2400</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant">2048Wh LiFePO4 · 2400W AC Pure Sine</p>
+<span class="font-body-md text-body-md font-bold text-on-surface mt-1">PKR 460,000</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-space-md items-center">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Minimalist architectural studio capture of premium foldable Bi-Facial Solar Panel 220W, monocrystalline tempered glass cells with reinforced anodized charcoal metal kickstand, clean ambient daylight reflection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHiOdMQGrCLrvJfbLNLHSyqsross-iY0tujUWXCJHP7M7WAJxRWOxoDjqTXAo9ssU4C13LOEHgBmkYR96GQO0HLuOh406lbBhDPUQZlXYhFdSSxpDbJ1YbViyF57qbB-hztxL3wybqIIXdrpFe5TKg4lAlGlj8E10XJ0rKWKfVqszNneDgS2-rWtitryfOhBcFv4aLe2ZXY-aJZvpFQ06l3Fz1oogkOe_kchkUB1Y"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary font-label-caps text-[9px] px-1.5 py-0.2 rounded font-bold">1X</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Solar Array</span>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">Bi-Facial Solar Panel 220W</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant">IP68 Weatherproof · High Efficiency</p>
+<span class="font-body-md text-body-md font-bold text-on-surface mt-1">PKR 95,000</span>
+</div>
+</div>
+<!-- Cost Accounting Breakdown -->
+<div class="flex flex-col gap-space-xs pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg p-space-lg rounded-b-xl">
+<div class="flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Hardware Subtotal</span>
+<span class="font-mono text-on-surface font-medium">PKR 555,000</span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span>Insured Freight</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+</span>
+<span class="font-mono text-secondary font-semibold">FREE (Karachi White-Glove)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Sales Tax / GST (Included)</span>
+<span class="font-mono text-on-surface">Standard Tariff</span>
+</div>
+<div class="flex justify-between items-baseline pt-space-md mt-space-xs">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Total Amount</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">All taxes and duties cleared</span>
+</div>
+<span class="font-data-metric text-data-metric text-on-surface font-extrabold tracking-tight">
+                PKR 555,000
+              </span>
+</div>
+</div>
+</div>
+<!-- Security & Doorstep Guarantee Box -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-bold tracking-wide">Wattqila Protocol Guarantee</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">inventory_2</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Doorstep Physical Inspection</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+                  You unbox and inspect battery telemetry, ports, and accessory packs before release or POS payment signature.
+                </p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">5-Year Official Pakistan Warranty</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+                  Backed by direct local factory service in Karachi, Lahore, and Islamabad with guaranteed spare cells.
+                </p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">support_agent</span>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Local Engineering Support</span>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+                  Direct Line: +92 21 3500 9288 (Mon-Sat, 9AM-8PM PKT)
+                </p>
+</div>
+</div>
+</div>
+<!-- Safe Banking Seal -->
+<div class="pt-space-xs flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span class="font-label-caps text-[10px] uppercase">State Bank of Pakistan Compliant</span>
+</div>
+<span class="font-label-caps text-[10px] uppercase font-mono">1LINK CERTIFIED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Accordion Handler Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const radios = document.querySelectorAll('input[name="payment_method"]');
+      const detailsMap = {
+        'ibft': document.getElementById('details-ibft'),
+        'cod': document.getElementById('details-cod'),
+        'card': document.getElementById('details-card'),
+        'concierge': document.getElementById('details-concierge')
+      };
+      const cardsMap = {
+        'ibft': document.getElementById('method-card-ibft'),
+        'cod': document.getElementById('method-card-cod'),
+        'card': document.getElementById('method-card-card'),
+        'concierge': document.getElementById('method-card-concierge')
+      };
+
+      function updateActiveMethod(selectedVal) {
+        Object.keys(detailsMap).forEach(key => {
+          if (key === selectedVal) {
+            if (detailsMap[key]) detailsMap[key].classList.remove('hidden');
+            if (cardsMap[key]) {
+              cardsMap[key].classList.add('shadow-md');
+              cardsMap[key].classList.remove('shadow-sm');
+            }
+          } else {
+            if (detailsMap[key]) detailsMap[key].classList.add('hidden');
+            if (cardsMap[key]) {
+              cardsMap[key].classList.remove('shadow-md');
+              cardsMap[key].classList.add('shadow-sm');
+            }
+          }
+        });
+      }
+
+      radios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          updateActiveMethod(e.target.value);
+        });
+      });
+
+      // Card click propagation
+      Object.keys(cardsMap).forEach(key => {
+        const card = cardsMap[key];
+        if (card) {
+          card.addEventListener('click', (e) => {
+            if (e.target.tagName.toLowerCase() === 'button' || e.target.tagName.toLowerCase() === 'input') return;
+            const targetRadio = document.getElementById('pay-' + key);
+            if (targetRadio && !targetRadio.checked) {
+              targetRadio.checked = true;
+              updateActiveMethod(key);
+            }
+          });
+        }
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-[1360px] mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-space-xl"><div class="flex flex-col gap-space-sm md:col-span-1"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight uppercase">WATTQILA</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Engineered clean resilience for Pakistan's demanding grid and off-grid realities. Heavy-duty power stations, zero noise, pure sine wave reliability.</p></div><div class="flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Regional Operations</span><p class="font-body-sm text-body-sm text-on-surface">Plot 14-C, Khayaban-e-Shahbaz, Phase 6</p><p class="font-body-sm text-body-sm text-on-surface">DHA Karachi, Sindh 75500</p><p class="font-body-sm text-body-sm text-on-surface">Pakistan</p></div><div class="flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Support &amp; Dispatch</span><p class="font-body-sm text-body-sm text-on-surface">UAN: +92 (21) 111-928-874</p><p class="font-body-sm text-body-sm text-on-surface">Direct: +92 300 8297452</p><p class="font-body-sm text-body-sm text-on-surface">dispatch@wattqila.pk</p></div><div class="flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Delivery Guarantee</span><p class="font-body-sm text-body-sm text-on-surface">Express Insured Cargo via TCS &amp; Trax</p><p class="font-body-sm text-body-sm text-on-surface">Nationwide coverage: Karachi, Lahore, Islamabad, Peshawar, Quetta</p><p class="font-body-sm text-body-sm text-secondary font-medium">Cash on Delivery &amp; Bank Transfer</p></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 WATTQILA Energy Systems Pakistan (Pvt.) Ltd. All rights reserved.</p><div class="flex items-center gap-space-lg"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Verified Pure Sine Wave</span><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">PCSIR Certified</span><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">2-Year Local Warranty</span></div></div></div></footer></body></html>
