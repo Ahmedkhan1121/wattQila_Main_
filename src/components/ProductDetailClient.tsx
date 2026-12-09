@@ -21,7 +21,7 @@ export default function ProductDetailClient({
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<"specs" | "runtime" | "ports" | "recharge">("specs");
   const [expansionTier, setExpansionTier] = useState<number>(0);
-  const [activeGallery, setActiveGallery] = useState(0);
+  const [activeGallery, setActiveGallery] = useState(-1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeRuntime, setActiveRuntime] = useState(0);
 
@@ -34,30 +34,23 @@ export default function ProductDetailClient({
 
   const currentPrice = product.price + expansionPrice(selectedTier);
 
-  const galleryViews = [
-    {
-      label: "Front Interface",
-      image: product.heroImage || product.image,
-      hint: `${product.capacityWh.toLocaleString()} Wh · ${product.acContinuousW}W`,
-    },
-    {
-      label: "Solar & AC Inputs",
-      image: "/images/lifestyle/delta-3800-display.webp",
-      hint: "Charging connections",
-    },
-    {
-      label: "Telemetry Display",
-      image: "/images/lifestyle/delta-3800-ok.webp",
-      hint: "Status & load",
-    },
-    {
-      label: "Home Backup",
-      image: "/images/lifestyle/delta-3800-use-case-1.webp",
-      hint: "Applied use case",
-    },
-  ];
-
-  const activeView = galleryViews[activeGallery];
+  const productImages = (product.images?.length
+    ? product.images
+    : [product.image, product.heroImage].filter((image): image is string => Boolean(image))
+  ).filter(Boolean).slice(0, 5);
+  const mainProductImage = productImages[0] || product.image;
+  const galleryViews = productImages.slice(1).map((image, index) => ({
+    label: `Gallery image ${index + 1}`,
+    image,
+    hint: `${product.capacityWh.toLocaleString()} Wh · ${product.acContinuousW}W`,
+  }));
+  const activeView = activeGallery >= 0 && galleryViews[activeGallery]
+    ? galleryViews[activeGallery]
+    : {
+        label: "Main product image",
+        image: mainProductImage,
+        hint: `${product.capacityWh.toLocaleString()} Wh · ${product.acContinuousW}W`,
+      };
   const runtimeItem = product.appliancesRuntime[activeRuntime] || product.appliancesRuntime[0];
   const runtimeLoadPercent = Math.min(
     100,
@@ -124,30 +117,33 @@ export default function ProductDetailClient({
               </div>
 
               {/* Gallery thumbnails and micro telemetry bar */}
-              <div className="grid grid-cols-4 gap-3">
-                {galleryViews.map((view, index) => (
-                  <button
-                    key={view.label}
-                    type="button"
-                    onClick={() => setActiveGallery(index)}
-                    aria-pressed={activeGallery === index}
-                    className={`p-2 rounded-xl bg-white border text-center transition-all ${
-                      activeGallery === index
-                        ? "border-[#bcf511] shadow-[0_4px_16px_rgba(188,245,17,0.28)]"
-                        : "border-[#c5c6ca]/30 hover:border-[#191c1b]"
-                    }`}
-                  >
-                    <img
-                      src={view.image}
-                      alt={view.label}
-                      className="h-14 w-full object-cover rounded-lg bg-[#f3f4f1]"
-                    />
-                    <span className="mt-1.5 block text-[10px] font-bold text-[#191c1b] leading-tight">
-                      {view.label}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {galleryViews.length > 0 && (
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Product image gallery">
+                  {galleryViews.map((view, index) => (
+                    <button
+                      key={view.label}
+                      type="button"
+                      onClick={() => setActiveGallery(index)}
+                      aria-pressed={activeGallery === index}
+                      aria-label={`Show ${view.label} for ${product.name}`}
+                      className={`min-h-11 rounded-xl border bg-white p-2 text-center transition-all ${
+                        activeGallery === index
+                          ? "border-[#bcf511] shadow-[0_4px_16px_rgba(188,245,17,0.28)]"
+                          : "border-[#c5c6ca]/30 hover:border-[#191c1b]"
+                      }`}
+                    >
+                      <img
+                        src={view.image}
+                        alt={view.label}
+                        className="h-14 w-full rounded-lg bg-[#f3f4f1] object-cover"
+                      />
+                      <span className="mt-1.5 block text-[10px] font-bold leading-tight text-[#191c1b]">
+                        {view.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-2xl bg-[#f3f4f1] p-4 border border-[#c5c6ca]/30">
                 <div className="flex items-center gap-3">

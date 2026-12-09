@@ -14,7 +14,7 @@ interface FormState {
   slug: string;
   price: string;
   description: string;
-  images: string;
+  images: string[];
   warranty: string;
   companyName: string;
   productType: string;
@@ -41,7 +41,9 @@ function fromRecord(record?: ProductRecord): FormState {
     slug: record?.slug ?? "",
     price: record ? String(record.price) : "",
     description: record?.description ?? "",
-    images: (record?.images?.length ? record.images : record?.image ? [record.image] : []).join("\n"),
+    images: Array.from({ length: 5 }, (_, index) =>
+      record?.images?.[index] ?? (index === 0 ? record?.image ?? "" : "")
+    ),
     warranty: record?.warranty ?? "",
     companyName: record?.companyName ?? "",
     productType: record?.productType ?? "",
@@ -75,7 +77,7 @@ export default function ProductForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const set = (key: keyof FormState, value: string | boolean) =>
+  const set = (key: keyof FormState, value: string | boolean | string[]) =>
     setForm((current) => ({ ...current, [key]: value }));
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -85,10 +87,7 @@ export default function ProductForm({
 
     const payload = {
       ...form,
-      images: form.images
-        .split("\n")
-        .map((item) => item.trim())
-        .filter(Boolean),
+      images: form.images.map((item) => item.trim()).filter(Boolean),
       features: form.features.split("\n").map((item) => item.trim()).filter(Boolean),
       recommendedUse: form.recommendedUse.split("\n").map((item) => item.trim()).filter(Boolean),
       maxExpandableWh: form.maxExpandableWh ? Number(form.maxExpandableWh) : undefined,
@@ -160,19 +159,65 @@ export default function ProductForm({
               placeholder="Short product description and key selling points"
             />
           </label>
-          <label className="md:col-span-2">
-            <span className={labelClass}>Image URLs (one per line)</span>
-            <textarea
-              className={`${inputClass} h-24 py-2`}
-              value={form.images}
-              required
-              onChange={(event) => set("images", event.target.value)}
-              placeholder={"/images/products/delta-3.webp"}
-            />
-            <span className="mt-1 block text-[11px] text-[#6b6e70]">
-              The first image is used as the storefront thumbnail; the second becomes the hero image.
-            </span>
-          </label>
+          <fieldset className="md:col-span-2">
+            <legend className={labelClass}>Product images</legend>
+            <p className="mb-4 text-[12px] leading-5 text-[#6b6e70]">
+              The main image appears on product cards and opens first on the detail page. Add four extra views below for the product gallery.
+            </p>
+            <label className="block rounded-xl border border-[#bcf511]/60 bg-[#f9faf7] p-4">
+              <span className={labelClass}>Main product image (required)</span>
+              <input
+                className={inputClass}
+                type="text"
+                inputMode="url"
+                autoCapitalize="off"
+                spellCheck={false}
+                value={form.images[0] ?? ""}
+                required
+                maxLength={1500}
+                placeholder="/images/products/model/main.webp"
+                aria-label="Main product image URL"
+                onChange={(event) => {
+                  const images = [...form.images];
+                  images[0] = event.target.value;
+                  set("images", images);
+                }}
+              />
+              <span className="mt-2 block text-[11px] leading-4 text-[#6b6e70]">
+                Used for the storefront card and as the first product detail image.
+              </span>
+            </label>
+            <div className="mt-4">
+              <p className={`${labelClass} mb-3`}>Product detail gallery (4 images)</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {Array.from({ length: 4 }, (_, index) => (
+                  <label key={index} className="block rounded-xl border border-[#c5c6ca]/40 bg-white p-3">
+                    <span className={labelClass}>
+                      Gallery image {index + 1}
+                      {mode === "create" ? <span className="ml-1 text-[#93000a">*</span> : null}
+                    </span>
+                    <input
+                      className={inputClass}
+                      type="text"
+                      inputMode="url"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      value={form.images[index + 1] ?? ""}
+                      required={mode === "create"}
+                      maxLength={1500}
+                      placeholder="/images/products/model/main.webp"
+                      aria-label={`Product gallery image ${index + 1} URL`}
+                      onChange={(event) => {
+                        const images = [...form.images];
+                        images[index + 1] = event.target.value;
+                        set("images", images);
+                      }}
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          </fieldset>
           {field("warranty", "Product Warranty", { placeholder: "Official Hardware Warranty" })}
           {field("price", "Price (PKR)", { type: "number", required: true })}
         </div>

@@ -30,6 +30,7 @@ export interface Product {
   };
   image: string;
   heroImage?: string;
+  images?: string[];
   features: string[];
   recommendedUse: string[];
   appliancesRuntime: {
