@@ -1,5 +1,6 @@
 import React from "react";
 import { SESSION_MAX_AGE } from "@/lib/session";
+import { isPostgresConfigured, query } from "@/lib/postgres";
 
 const eyebrow =
   "text-[11px] font-semibold uppercase leading-4 tracking-[0.08em]";
@@ -7,60 +8,84 @@ const panel = "rounded-xl border border-[#c5c6ca]/30 bg-white p-space-lg shadow-
 
 const sessionDays = Math.round(SESSION_MAX_AGE / (60 * 60 * 24));
 
-const sections = [
-  {
-    icon: "lock",
-    title: "Access control",
-    note: "Enforced on the server before any admin page renders.",
-    rows: [
-      { label: "Admin role gate", value: "Enforced", tone: "active" },
-      { label: "Session cookie", value: "httpOnly · SameSite=Lax", tone: "neutral" },
-      { label: "Cookie identifier", value: "Auth.js managed", tone: "neutral" },
-      { label: "Session lifetime", value: `${sessionDays} days`, tone: "neutral" },
-    ],
-  },
-  {
-    icon: "shield",
-    title: "Storefront safety",
-    note: "Read-only safeguards currently applied to customer-facing pages.",
-    rows: [
-      { label: "Encrypted Auth.js JWT", value: "Enabled", tone: "active" },
-      { label: "Password hashing", value: "scrypt + salt", tone: "active" },
-      { label: "Calculator handoff", value: "Client-side", tone: "pending" },
-      { label: "Product catalogue", value: "Curated data", tone: "neutral" },
-    ],
-  },
-  {
-    icon: "database",
-    title: "Data layer",
-    note: "Persistence ownership is isolated for the upcoming database phase.",
-    rows: [
-      { label: "Persistence module", value: "src/lib/storage.ts", tone: "neutral" },
-      { label: "Admin API protection", value: "401 / 403 responses", tone: "active" },
-      { label: "Database migration", value: "Pending", tone: "pending" },
-    ],
-  },
-  {
-    icon: "mark_email_unread",
-    title: "Order follow-up emails",
-    note: "Pending-order email content is ready; sending starts after an email provider is selected and configured.",
-    rows: [
-      {
-        label: "Notification recipient",
-        value: process.env.ORDER_NOTIFICATION_EMAIL || "Not set",
-        tone: "neutral",
-      },
-      {
-        label: "Email provider",
-        value: process.env.ORDER_EMAIL_PROVIDER || "Choose later",
-        tone: process.env.ORDER_EMAIL_PROVIDER ? "active" : "pending",
-      },
-      { label: "Order email template", value: "Ready", tone: "active" },
-    ],
-  },
-];
+export default async function AdminSettingsPage() {
+  let persistenceStatus = "Not configured";
+  let migrationStatus = "Unavailable";
+  let persistenceTone: "active" | "pending" = "pending";
 
-export default function AdminSettingsPage() {
+  if (isPostgresConfigured()) {
+    try {
+      const result = await query<{ name: string }>(
+        "SELECT name FROM schema_migrations ORDER BY name"
+      );
+      const applied = new Set(result.rows.map((row) => row.name));
+      const required = ["001_initial", "002_rate_limit_buckets"];
+      const missing = required.filter((name) => !applied.has(name));
+      persistenceStatus = "PostgreSQL connected";
+      persistenceTone = "active";
+      migrationStatus = missing.length
+        ? `Pending: ${missing.join(", ")}`
+        : `${required.length}/${required.length} applied`;
+    } catch {
+      persistenceStatus = "Connection error";
+      migrationStatus = "Could not verify";
+    }
+  }
+
+  const sections = [
+    {
+      icon: "lock",
+      title: "Access control",
+      note: "Enforced on the server before any admin page renders.",
+      rows: [
+        { label: "Admin role gate", value: "Enforced", tone: "active" },
+        { label: "Session cookie", value: "httpOnly · SameSite=Lax", tone: "neutral" },
+        { label: "Cookie identifier", value: "Auth.js managed", tone: "neutral" },
+        { label: "Session lifetime", value: `${sessionDays} days`, tone: "neutral" },
+      ],
+    },
+    {
+      icon: "shield",
+      title: "Storefront safety",
+      note: "Read-only safeguards currently applied to customer-facing pages.",
+      rows: [
+        { label: "Encrypted Auth.js JWT", value: "Enabled", tone: "active" },
+        { label: "Password hashing", value: "scrypt + salt", tone: "active" },
+        { label: "Calculator handoff", value: "Client-side", tone: "pending" },
+        { label: "Product catalogue", value: "Curated data", tone: "neutral" },
+      ],
+    },
+    {
+      icon: "database",
+      title: "Data layer",
+      note: "Production persistence and migration state, checked from PostgreSQL.",
+      rows: [
+        { label: "Persistence", value: persistenceStatus, tone: persistenceTone },
+        { label: "Repository module", value: "src/lib/storage.ts", tone: "neutral" },
+        { label: "Admin API protection", value: "401 / 403 responses", tone: "active" },
+        { label: "Database migrations", value: migrationStatus, tone: migrationStatus.includes("applied") ? "active" : "pending" },
+      ],
+    },
+    {
+      icon: "mark_email_unread",
+      title: "Order follow-up emails",
+      note: "Pending-order email content is ready; sending starts after an email provider is selected and configured.",
+      rows: [
+        {
+          label: "Notification recipient",
+          value: process.env.ORDER_NOTIFICATION_EMAIL || "Not set",
+          tone: "neutral",
+        },
+        {
+          label: "Email provider",
+          value: process.env.ORDER_EMAIL_PROVIDER || "Choose later",
+          tone: process.env.ORDER_EMAIL_PROVIDER ? "active" : "pending",
+        },
+        { label: "Order email template", value: "Ready", tone: "active" },
+      ],
+    },
+  ];
+
   return (
     <main className="space-y-space-xl">
       <section data-motion-reveal>
@@ -120,12 +145,11 @@ export default function AdminSettingsPage() {
       <section data-motion-reveal className={panel}>
         <span className={`${eyebrow} text-[#4d6700]`}>Change Policy</span>
         <h2 className="mt-space-xs text-[20px] font-semibold text-[#191c1b]">
-          Nothing here is editable yet
+          Store settings are read-only here
         </h2>
         <p className="mt-space-xs max-w-2xl text-[13px] leading-6 text-[#6b6e70]">
-          Admin writes, audit-event capture, and real database-backed settings
-          are part of the backend phase. This screen is intentionally read-only
-          so no placeholder control can create a false sense of configuration.
+          Product, order, and inquiry changes are managed in their dedicated
+          admin screens. No editable store-wide settings are configured here.
         </p>
       </section>
     </main>
