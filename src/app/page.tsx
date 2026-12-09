@@ -16,12 +16,12 @@ export default async function HomePage() {
   return (
     <main className="w-full bg-[#f9faf7]">
       {/* 1. HERO SECTION */}
-      <section className="relative w-full overflow-hidden wq-section">
+      <section className="relative w-full overflow-hidden py-[clamp(2.5rem,4vw,4rem)]">
         {/* Ambient Energy Glow Behind Product */}
         <div className="absolute top-1/2 left-3/4 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] bg-[#bcf511]/20 rounded-full blur-[140px] pointer-events-none -z-0" />
         <div data-motion-parallax className="absolute -top-24 left-10 w-[clamp(220px,28vw,360px)] h-[clamp(220px,28vw,360px)] bg-[#e2e3e0]/60 rounded-full blur-[100px] pointer-events-none -z-0" />
 
-        <div className="max-w-[1200px] mx-auto wq-gutter relative z-10">
+        <div className="max-w-[1440px] mx-auto wq-gutter relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Column: Copy & CTAs */}
             <div className="lg:col-span-7 flex flex-col items-start space-y-6">
@@ -144,7 +144,7 @@ export default async function HomePage() {
 
       {/* 2. VALUE PROPOSITIONS SECTION */}
       <section className="w-full bg-white wq-section border-y border-[#c5c6ca]/20">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
           {/* Keeps the h3 cards in a valid heading hierarchy after the h1. */}
           <h2 className="sr-only">Why Choose WattQila</h2>
           <div data-motion-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[clamp(1rem,2.5vw,2rem)]">
@@ -229,7 +229,7 @@ export default async function HomePage() {
 
       {/* 3. FEATURED POWER STATIONS SECTION */}
       <section className="w-full wq-section-lg">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
           {/* Section Header */}
           <div data-motion-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -274,9 +274,9 @@ export default async function HomePage() {
       </section>
 
       {/* 4. SHOP BY USE CASE SECTION (STRICT STITCH MATCH) */}
-      <section className="w-full bg-white wq-section-lg border-y border-[#c5c6ca]/20">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
-          <div data-motion-reveal className="text-center max-w-xl mx-auto mb-12">
+      <section className="w-full bg-white pt-[clamp(3rem,4vw,4.5rem)] pb-[clamp(1.25rem,1.5vw,2rem)] border-y border-[#c5c6ca]/20">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
+          <div data-motion-reveal className="text-center max-w-xl mx-auto mb-8 md:mb-10">
             <span className="text-xs font-bold text-[#4d6700] uppercase tracking-wider block">
               Engineered For Scenarios
             </span>
@@ -289,9 +289,9 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div data-motion-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[clamp(1rem,2vw,1.5rem)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[clamp(1rem,2vw,1.5rem)]">
             {/* Tile 1: Home Load-Shedding */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-end p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
+            <div className="group relative min-h-[260px] md:min-h-0 md:aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden flex flex-col justify-end p-5 md:p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{
@@ -313,7 +313,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/calculator"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
                 >
                   <span>View Systems</span>
                   <span className="material-symbols-outlined text-[16px]">
@@ -324,7 +324,7 @@ export default async function HomePage() {
             </div>
 
             {/* Tile 2: Work From Anywhere */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-end p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
+            <div className="group relative min-h-[260px] md:min-h-0 md:aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden flex flex-col justify-end p-5 md:p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{
@@ -346,7 +346,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/power-stations"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
                 >
                   <span>View Systems</span>
                   <span className="material-symbols-outlined text-[16px]">
@@ -357,7 +357,7 @@ export default async function HomePage() {
             </div>
 
             {/* Tile 3: Outdoor Adventures */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-end p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
+            <div className="group relative min-h-[260px] md:min-h-0 md:aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden flex flex-col justify-end p-5 md:p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{
@@ -379,7 +379,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/power-stations"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
                 >
                   <span>View Systems</span>
                   <span className="material-symbols-outlined text-[16px]">
@@ -390,12 +390,13 @@ export default async function HomePage() {
             </div>
 
             {/* Tile 4: Solar Energy */}
-            <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-end p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
+            <div className="group relative min-h-[260px] md:min-h-0 md:aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden flex flex-col justify-end p-5 md:p-6 text-white transition-all duration-300 bg-[#17191b] shadow-md hover:shadow-xl">
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                 style={{
                   backgroundImage:
-                    'url("/images/lifestyle/delta-3800-use-case-4.webp")',
+                    'url("/images/lifestyle/solar-use-case.webp")',
+                  backgroundPosition: "50% 50%",
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#17191b]/95 via-[#17191b]/45 to-transparent" />
@@ -412,7 +413,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/calculator"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
+                  className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-[#bcf511] group-hover:gap-2 transition-all"
                 >
                   <span>View Systems</span>
                   <span className="material-symbols-outlined text-[16px]">
@@ -426,8 +427,8 @@ export default async function HomePage() {
       </section>
 
       {/* 5. WHY WATTQILA */}
-      <section className="w-full bg-[#f9faf7] wq-section-lg">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
+      <section className="w-full bg-[#f9faf7] pt-[clamp(1rem,1.5vw,1.5rem)] pb-[clamp(4rem,4vw,6rem)]">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
           <div data-motion-reveal className="p-space-lg md:p-space-xl rounded-3xl bg-[#f3f4f1]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(1.5rem,3vw,3rem)]">
               <div className="lg:col-span-5 flex flex-col justify-between">
@@ -513,7 +514,7 @@ export default async function HomePage() {
 
       {/* 6. FAQ ACCORDION */}
       <section className="w-full bg-white wq-section-lg border-y border-[#c5c6ca]/20">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
           <div data-motion-reveal className="text-center max-w-2xl mx-auto mb-10">
             <span className="wq-label-caps text-[#4d6700] font-bold block">
               Clear Clarity
@@ -684,7 +685,7 @@ export default async function HomePage() {
 
       {/* 8. FINAL CTA */}
       <section className="w-full bg-[#f9faf7] wq-section">
-        <div className="max-w-[1200px] mx-auto wq-gutter">
+        <div className="max-w-[1440px] mx-auto wq-gutter">
           <div className="relative overflow-hidden rounded-3xl bg-[#17191b] text-white p-space-xl md:p-20 shadow-[0_24px_64px_rgba(0,0,0,0.18)]">
             <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#bcf511]/20 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#bcf511]/10 rounded-full blur-[120px] pointer-events-none" />
