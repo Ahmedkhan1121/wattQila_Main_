@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -11,6 +11,30 @@ export default function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
   const { user, isAuthenticated } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+
+    // Keep same-page and cross-page hash links focused on their target.
+    if (window.location.hash) return;
+
+    // Wait for Next.js to finish committing the new route before overriding
+    // its scroll restoration. The second frame keeps the old position from
+    // being restored after our smooth scroll begins.
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
+  }, [pathname]);
 
   // Focused flows use their own Stitch-style headers on mobile, and auth
   // screens are standalone in the design. Keep the storefront shell everywhere
