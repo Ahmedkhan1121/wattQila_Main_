@@ -117,8 +117,8 @@ export default async function AboutUsPage() {
                   { value: "3,500+", label: "Charge Cycles" },
                   { value: "<10ms", label: "UPS Transfer" },
                 ].map((stat) => (
-                  <div key={stat.label} className="rounded-xl border border-[#c5c6ca]/30 bg-white p-space-md">
-                    <p className="text-[36px] font-bold leading-10 tracking-[-0.02em] text-[#191c1b]">{stat.value}</p>
+                  <div key={stat.label} className="min-w-0 rounded-xl border border-[#c5c6ca]/30 bg-white p-space-md">
+                    <p className="max-w-full whitespace-nowrap text-[clamp(1.25rem,7vw,2.25rem)] font-bold leading-tight tracking-[-0.04em] text-[#191c1b]">{stat.value}</p>
                     <p className={`${eyebrow} mt-1 text-[#4d6700]`}>{stat.label}</p>
                   </div>
                 ))}
@@ -129,27 +129,39 @@ export default async function AboutUsPage() {
                 <p className="text-[22px] font-semibold leading-[30px] text-[#191c1b]">
                   Old Generators vs. WATTQILA Battery Stations
                 </p>
-                <div className="mt-space-lg overflow-hidden rounded-lg border border-[#c5c6ca]/30">
-                  <div className="grid grid-cols-[1fr_1fr_1fr] bg-[#edeeeb] text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">
-                    <div className="p-space-sm">Factor</div>
-                    <div className="p-space-sm">Petrol Generator</div>
-                    <div className="bg-[#b9f208]/20 p-space-sm text-[#151f00]">WATTQILA</div>
-                  </div>
-                  {[
-                    { icon: "volume_up", factor: "Sound", old: "Loud engine noise", now: "Whisper-quiet and silent" },
-                    { icon: "local_gas_station", factor: "Fuel", old: "Needs petrol or diesel", now: "Recharges from wall or solar" },
-                    { icon: "play_arrow", factor: "Starting", old: "Pull cord and delay", now: "Instant switchover" },
-                    { icon: "home_health", factor: "Indoor Safety", old: "Fumes and carbon monoxide", now: "Safe to run indoors" },
-                  ].map((row) => (
-                    <div key={row.factor} className="grid grid-cols-[1fr_1fr_1fr] border-t border-[#c5c6ca]/20 text-[13px]">
-                      <div className="flex items-center gap-2 p-space-sm font-semibold text-[#191c1b]">
-                        <span className="material-symbols-outlined wq-compact text-[18px] text-[#4d6700]">{row.icon}</span>
-                        {row.factor}
+                <div className="mt-space-lg rounded-lg border border-[#c5c6ca]/30">
+                  <p className="px-3 pt-3 text-xs text-[#6b6e70] sm:hidden">
+                    Swipe horizontally to compare all three columns.
+                  </p>
+                  <div
+                    role="region"
+                    aria-label="Generator and WATTQILA comparison"
+                    tabIndex={0}
+                    className="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4d6700]"
+                  >
+                    <div className="min-w-[560px] lg:min-w-0">
+                      <div className="grid grid-cols-3 bg-[#edeeeb] text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">
+                        <div className="p-space-sm">Factor</div>
+                        <div className="p-space-sm">Petrol Generator</div>
+                        <div className="bg-[#b9f208]/20 p-space-sm text-[#151f00]">WATTQILA</div>
                       </div>
-                      <div className="p-space-sm text-[#93000a]">{row.old}</div>
-                      <div className="bg-[#f3f4f1] p-space-sm font-semibold text-[#151f00]">{row.now}</div>
+                      {[
+                        { icon: "volume_up", factor: "Sound", old: "Loud engine noise", now: "Whisper-quiet and silent" },
+                        { icon: "local_gas_station", factor: "Fuel", old: "Needs petrol or diesel", now: "Recharges from wall or solar" },
+                        { icon: "play_arrow", factor: "Starting", old: "Pull cord and delay", now: "Instant switchover" },
+                        { icon: "home_health", factor: "Indoor Safety", old: "Fumes and carbon monoxide", now: "Safe to run indoors" },
+                      ].map((row) => (
+                        <div key={row.factor} className="grid grid-cols-3 border-t border-[#c5c6ca]/20 text-[13px]">
+                          <div className="flex items-center gap-2 p-space-sm font-semibold text-[#191c1b]">
+                            <span className="material-symbols-outlined wq-compact text-[18px] text-[#4d6700]">{row.icon}</span>
+                            {row.factor}
+                          </div>
+                          <div className="p-space-sm text-[#93000a]">{row.old}</div>
+                          <div className="bg-[#f3f4f1] p-space-sm font-semibold text-[#151f00]">{row.now}</div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
                 </div>
               </div>
             </div>

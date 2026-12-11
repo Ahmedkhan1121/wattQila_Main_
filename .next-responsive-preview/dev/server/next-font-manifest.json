@@ -1,0 +1,9 @@
+{
+  "app": {
+    "[project]/src/app/about-us/page": [],
+    "[project]/src/app/power-stations/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

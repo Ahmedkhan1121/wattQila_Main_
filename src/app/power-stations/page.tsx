@@ -201,13 +201,14 @@ export default function PowerStationsPage() {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 mt-space-xl scrollbar-none">
+          <div className="mt-space-xl grid grid-cols-2 gap-2 sm:flex sm:items-center sm:overflow-x-auto sm:pb-2 sm:scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shadow-xs ${
+                aria-pressed={selectedCategory === cat.id}
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 py-2 text-center text-[11px] font-bold leading-tight transition-all shadow-xs sm:min-h-0 sm:shrink-0 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-xs sm:whitespace-nowrap ${
                   selectedCategory === cat.id
                     ? "bg-[#17191b] text-white"
                     : "bg-white text-[#191c1b] hover:bg-[#edeeeb] border border-[#c5c6ca]/20"

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/node_modules/@fontsource-variable/material-symbols-outlined/index.css"],"sourcesContent":["/* material-symbols-outlined-latin-wght-normal */\n@font-face {\n  font-family: 'Material Symbols Outlined Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 700;\n  src: url(./files/material-symbols-outlined-latin-wght-normal.woff2) format('woff2-variations');\n}"],"names":[],"mappings":"AACA","ignoreList":[0]}}]
+}
