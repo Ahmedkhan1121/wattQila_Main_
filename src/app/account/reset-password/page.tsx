@@ -75,7 +75,7 @@ export default function ResetPasswordPage() {
             <div className="h-1 w-full bg-gradient-to-r from-[#000000] via-[#4d6700] to-[#b9f208]" />
 
             <div className="p-6 sm:p-9">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col items-start gap-2 min-[360px]:flex-row min-[360px]:items-center min-[360px]:justify-between min-[360px]:gap-3">
                 <div className="flex items-center gap-2">
                   <img
                     src="/images/brand/wattqila-logo-512.png"

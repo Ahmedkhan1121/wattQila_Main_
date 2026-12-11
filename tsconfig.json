@@ -35,7 +35,9 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-responsive-preview/types/**/*.ts",
-    ".next-responsive-preview/dev/types/**/*.ts"
+    ".next-responsive-preview/dev/types/**/*.ts",
+    ".next-filter-preview/types/**/*.ts",
+    ".next-filter-preview/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -392,14 +392,14 @@ export default function ApplianceCalculator({
         {/* Mobile-only category filters */}
         <div
           id="category-filter-bar"
-          className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:hidden"
+          className="grid grid-cols-2 gap-2 lg:hidden"
         >
           {FILTERS.map((filter) => (
             <button
               key={filter.id}
               type="button"
               onClick={() => setActiveFilter(filter.id)}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors wq-compact ${
+              className={`flex min-h-11 min-w-0 items-center justify-center rounded-full px-2 py-2 text-center text-[10px] font-semibold uppercase leading-tight tracking-wide transition-colors min-[360px]:px-3 min-[360px]:text-[11px] wq-compact ${
                 activeFilter === filter.id
                   ? "bg-[#17191b] text-white"
                   : "bg-[#e7e8e6] text-[#44474a] hover:text-[#191c1b]"
@@ -431,15 +431,15 @@ export default function ApplianceCalculator({
                       : "border-[#c5c6ca]/40"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex min-w-[7rem] max-w-full items-center gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f3f4f1] text-[#191c1b]">
                         <span className="material-symbols-outlined text-[22px]">
                           {app.icon}
                         </span>
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium text-[#191c1b]">
+                        <span className="block break-words text-[14px] font-medium leading-tight text-[#191c1b]">
                           {app.name}
                         </span>
                         <span className="block text-[13px] text-[#44474a]">
@@ -449,7 +449,7 @@ export default function ApplianceCalculator({
                     </div>
                     {renderStepper(app, true)}
                   </div>
-                  <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+                  <div className="mt-3 grid grid-cols-2 gap-1.5">
                     {variants.map((variant) => (
                       <button
                         key={`${app.id}-mobile-${variant.label}`}
@@ -457,7 +457,7 @@ export default function ApplianceCalculator({
                         onClick={() =>
                           handleRatingChange(app.id, String(variant.watts))
                         }
-                        className={`whitespace-nowrap rounded px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors wq-compact ${
+                        className={`flex min-h-11 min-w-0 items-center justify-center rounded px-2 py-1.5 text-center text-[9px] font-semibold uppercase leading-tight tracking-wide transition-colors min-[360px]:text-[10px] wq-compact ${
                           !isCustom && watts === variant.watts
                             ? "bg-[#17191b] text-white"
                             : "bg-[#f3f4f1] text-[#44474a] hover:text-[#191c1b]"
@@ -469,7 +469,7 @@ export default function ApplianceCalculator({
                     <button
                       type="button"
                       onClick={() => handleRatingChange(app.id, "custom")}
-                      className={`whitespace-nowrap rounded px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors wq-compact ${
+                      className={`flex min-h-11 min-w-0 items-center justify-center rounded px-2 py-1.5 text-center text-[9px] font-semibold uppercase leading-tight tracking-wide transition-colors min-[360px]:text-[10px] wq-compact ${
                         isCustom
                           ? "bg-[#17191b] text-white"
                           : "bg-[#f3f4f1] text-[#44474a] hover:text-[#191c1b]"
