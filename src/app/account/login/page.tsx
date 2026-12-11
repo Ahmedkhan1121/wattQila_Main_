@@ -83,7 +83,7 @@ export default function LoginPage() {
         <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#bcf511]/20 blur-3xl" />
         <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#4d6700]/10 blur-3xl" />
 
-        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[1040px] items-center px-margin-mobile py-10 lg:min-h-[calc(100vh-10rem)] lg:px-0">
+        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[1040px] flex-col items-center px-margin-mobile py-10 lg:min-h-[calc(100vh-10rem)] lg:flex-row lg:px-0">
           <div className="grid w-full grid-cols-1 overflow-hidden rounded-xl border border-[#c5c6ca]/40 bg-white shadow-[0_24px_80px_rgba(0,0,0,0.08)] lg:grid-cols-12">
             {/* Left telemetry panel */}
             <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#000000] p-10 text-white lg:col-span-5 lg:flex">
@@ -276,7 +276,7 @@ export default function LoginPage() {
                 </Link>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#c5c6ca]/40 pt-5 text-[11px] text-[#6b6e70]">
+              <div className="mt-6 flex flex-col items-center gap-y-2 border-t border-[#c5c6ca]/40 pt-5 text-center text-[11px] text-[#6b6e70] sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[15px] text-[#4d6700]">encrypted</span>
                   256-Bit Encrypted Secure Connection
@@ -294,18 +294,18 @@ export default function LoginPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4d6700]">
               Trusted Grid Access
             </p>
-            <div className="mt-3 grid grid-cols-3 gap-3">
-              <div className="rounded-lg bg-[#f9faf7] p-3 text-center">
+            <div className="mt-3 space-y-2">
+              <div className="flex items-center gap-3 rounded-lg bg-[#f9faf7] px-3 py-2.5">
                 <span className="material-symbols-outlined text-[20px] text-[#4d6700]">shield</span>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">Encrypted</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">Encrypted</p>
               </div>
-              <div className="rounded-lg bg-[#f9faf7] p-3 text-center">
+              <div className="flex items-center gap-3 rounded-lg bg-[#f9faf7] px-3 py-2.5">
                 <span className="material-symbols-outlined text-[20px] text-[#4d6700]">bolt</span>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">Zero Latency</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">Zero Latency</p>
               </div>
-              <div className="rounded-lg bg-[#f9faf7] p-3 text-center">
+              <div className="flex items-center gap-3 rounded-lg bg-[#f9faf7] px-3 py-2.5">
                 <span className="material-symbols-outlined text-[20px] text-[#4d6700]">support_agent</span>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">24/7 Support</p>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">24/7 Support</p>
               </div>
             </div>
             <p className="mt-4 text-center text-[11px] text-[#6b6e70]">

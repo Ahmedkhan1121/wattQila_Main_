@@ -60,29 +60,25 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
             });
 
             if (isFirstRun) {
-              intro.from(q("[data-motion-nav]"), { opacity: 0, y: -12 }, 0);
+              const nav = q("[data-motion-nav]");
+              if (nav.length) intro.from(nav, { opacity: 0, y: -12 }, 0);
             }
-            intro
-              .from(
-                q("[data-motion-hero-heading]"),
-                { opacity: 0, y: travel },
-                0.05
-              )
-              .from(
-                q("[data-motion-hero-text]"),
-                { opacity: 0, y: travel },
-                0.12
-              )
-              .from(
-                q("[data-motion-hero-cta]"),
-                { opacity: 0, y: travel * 0.6, stagger },
-                0.2
-              )
-              .from(
-                q("[data-motion-hero-image]"),
-                { opacity: 0, x: isDesktop ? 32 : 12 },
-                0.15
-              );
+            const heroHeading = q("[data-motion-hero-heading]");
+            const heroText = q("[data-motion-hero-text]");
+            const heroCta = q("[data-motion-hero-cta]");
+            const heroImage = q("[data-motion-hero-image]");
+            if (heroHeading.length) {
+              intro.from(heroHeading, { opacity: 0, y: travel }, 0.05);
+            }
+            if (heroText.length) {
+              intro.from(heroText, { opacity: 0, y: travel }, 0.12);
+            }
+            if (heroCta.length) {
+              intro.from(heroCta, { opacity: 0, y: travel * 0.6, stagger }, 0.2);
+            }
+            if (heroImage.length) {
+              intro.from(heroImage, { opacity: 0, x: isDesktop ? 32 : 12 }, 0.15);
+            }
 
             // 2. Scroll reveals for sections and standalone blocks.
             q("[data-motion-reveal]").forEach((element) => {

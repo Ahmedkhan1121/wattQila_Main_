@@ -680,7 +680,10 @@ export default function PowerStationsPage() {
           {/* Comparison Table */}
           <div className="bg-white rounded-3xl shadow-sm border border-[#c5c6ca]/30 overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs md:text-sm">
+              <p className="px-4 pt-3 text-xs text-[#6b6e70] sm:hidden">
+                Swipe horizontally to compare all models.
+              </p>
+              <table className="w-full min-w-[800px] text-left border-collapse text-xs md:text-sm lg:min-w-0">
                 <thead>
                   <tr className="border-b border-[#c5c6ca]/30 bg-[#edeeeb]/60">
                     <th className="p-4 md:p-6 text-[#6b6e70] font-bold uppercase tracking-wider w-1/5">
