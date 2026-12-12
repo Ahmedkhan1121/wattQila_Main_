@@ -31,6 +31,10 @@ export interface Product {
   image: string;
   heroImage?: string;
   images?: string[];
+  /** Optional captions aligned by index with `images`; blank captions are valid. */
+  imageCaptions?: string[];
+  /** Cloudinary asset IDs aligned by index with `images` for safe cleanup. */
+  imagePublicIds?: string[];
   features: string[];
   recommendedUse: string[];
   appliancesRuntime: {
@@ -51,6 +55,8 @@ export type ProductStatus = "Pending" | "Published" | "Archived";
  */
 export interface ProductRecord extends Product {
   images: string[];
+  imageCaptions?: string[];
+  imagePublicIds?: string[];
   warranty: string;
   companyName: string;
   productType: string;

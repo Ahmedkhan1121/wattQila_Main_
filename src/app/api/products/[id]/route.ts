@@ -8,6 +8,7 @@ import {
 } from "@/lib/catalog";
 import { parseProductPatch } from "@/lib/productInput";
 import { readJsonObject } from "@/lib/requestBody";
+import { deleteUnreferencedProductImage } from "@/lib/productImageCleanup";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -37,6 +38,8 @@ export async function PATCH(request: Request, { params }: Context) {
     const parsed = parseProductPatch(requestBody.body);
     if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
+    const previous = await getProductRecordById(id);
+    if (!previous) return NextResponse.json({ error: "Product not found" }, { status: 404 });
     const { record, conflict } = await updateProduct(id, parsed.input);
     if (conflict) {
       return NextResponse.json(
@@ -45,6 +48,18 @@ export async function PATCH(request: Request, { params }: Context) {
       );
     }
     if (!record) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+
+    // The new image list is persisted before any removed Cloudinary asset is considered for deletion.
+    const retainedIds = new Set(record.imagePublicIds ?? []);
+    for (const publicId of new Set(previous.imagePublicIds ?? [])) {
+      if (!publicId || retainedIds.has(publicId)) continue;
+      try {
+        const cleanup = await deleteUnreferencedProductImage(publicId);
+        if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product update");
+      } catch {
+        console.error("[product-image-cleanup] Could not verify asset references after product update");
+      }
+    }
 
     await appendAudit({
       actorId: session.sub,
@@ -69,7 +84,17 @@ export async function DELETE(_request: Request, { params }: Context) {
     const record = await getProductRecordById(id);
     if (!record) return NextResponse.json({ error: "Product not found" }, { status: 404 });
 
-    await deleteProduct(id);
+    const deleted = await deleteProduct(id);
+    if (!deleted) return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    for (const publicId of new Set(record.imagePublicIds ?? [])) {
+      if (!publicId) continue;
+      try {
+        const cleanup = await deleteUnreferencedProductImage(publicId);
+        if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product delete");
+      } catch {
+        console.error("[product-image-cleanup] Could not verify asset references after product delete");
+      }
+    }
     await appendAudit({
       actorId: session.sub,
       actorRole: session.role,

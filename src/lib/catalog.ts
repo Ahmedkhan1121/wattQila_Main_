@@ -2,7 +2,7 @@ import { PRODUCTS } from "@/data/products";
 import { formatPKR } from "@/lib/format";
 import { mutateJson, readJson } from "@/lib/jsonStore";
 import { Product, ProductRecord, ProductStatus } from "@/types";
-import { isPostgresConfigured, isProductionRuntime, isUniqueViolation, query as pgQuery } from "@/lib/postgres";
+import { inTransaction, isPostgresConfigured, isProductionRuntime, isUniqueViolation, query as pgQuery } from "@/lib/postgres";
 
 /**
  * Product catalogue repository.
@@ -64,6 +64,8 @@ export interface ProductInput {
   price: number;
   description: string;
   images: string[];
+  imageCaptions?: string[];
+  imagePublicIds?: string[];
   warranty: string;
   companyName: string;
   productType: string;
@@ -94,6 +96,63 @@ function isProductRecord(value: unknown): value is ProductRecord {
   );
 }
 
+type ProductImageRow = {
+  product_id: string;
+  image_order: number;
+  image_url: string;
+  caption: string;
+  public_id: string | null;
+};
+
+async function hydrateProductImages(records: ProductRecord[]): Promise<ProductRecord[]> {
+  if (!records.length) return records;
+  const imageRows = await pgQuery<ProductImageRow>(
+    `SELECT product_id, image_order, image_url, caption, public_id
+     FROM product_images WHERE product_id = ANY($1::text[])
+     ORDER BY product_id, image_order`,
+    [records.map((record) => record.id)]
+  );
+  const grouped = new Map<string, ProductImageRow[]>();
+  for (const row of imageRows.rows) {
+    const rows = grouped.get(row.product_id) ?? [];
+    rows.push(row);
+    grouped.set(row.product_id, rows);
+  }
+  return records.map((record) => {
+    const rows = grouped.get(record.id);
+    if (!rows?.length) return record;
+    const images = rows.map((row) => row.image_url);
+    return {
+      ...record,
+      images,
+      imageCaptions: rows.map((row) => row.caption ?? ""),
+      imagePublicIds: rows.map((row) => row.public_id ?? ""),
+      image: images[0] || record.image,
+      heroImage: images[1] || record.heroImage,
+    };
+  });
+}
+
+async function saveProductImages(
+  client: { query: (text: string, values?: unknown[]) => Promise<unknown> },
+  record: ProductRecord
+) {
+  await client.query("DELETE FROM product_images WHERE product_id = $1", [record.id]);
+  for (let index = 0; index < record.images.length; index += 1) {
+    await client.query(
+      `INSERT INTO product_images (product_id, image_order, image_url, caption, public_id)
+       VALUES ($1, $2, $3, $4, NULLIF($5, ''))`,
+      [
+        record.id,
+        index,
+        record.images[index],
+        record.imageCaptions?.[index] ?? "",
+        record.imagePublicIds?.[index] ?? "",
+      ]
+    );
+  }
+}
+
 export async function getProductRecords(): Promise<ProductRecord[]> {
   if (isPostgresConfigured()) {
     let result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products ORDER BY updated_at DESC");
@@ -101,15 +160,18 @@ export async function getProductRecords(): Promise<ProductRecord[]> {
       // Bootstrap only the curated static catalogue. Runtime JSON records are
       // imported explicitly with `npm run db:import-json` to avoid importing QA data by accident.
       for (const product of PRODUCTS.map(toRecord)) {
-        await pgQuery(
-          `INSERT INTO products (id,slug,product_name,status,price,updated_at,data)
-           VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT DO NOTHING`,
-          [product.id, product.slug, product.productName, product.status, product.price, product.updatedAt, JSON.stringify(product)]
-        );
+        await inTransaction(async (client) => {
+          const inserted = await client.query(
+            `INSERT INTO products (id,slug,product_name,status,price,updated_at,data)
+             VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT DO NOTHING RETURNING id`,
+            [product.id, product.slug, product.productName, product.status, product.price, product.updatedAt, JSON.stringify(product)]
+          );
+          if (inserted.rowCount) await saveProductImages(client, product);
+        });
       }
       result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products ORDER BY updated_at DESC");
     }
-    return result.rows.map(({ data }) => data);
+    return hydrateProductImages(result.rows.map(({ data }) => data));
   }
   if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
   // Read first: prerendering many pages concurrently must not rewrite the
@@ -135,10 +197,41 @@ export async function listAllProducts(): Promise<ProductRecord[]> {
   return getProductRecords();
 }
 
+/** Checks all products before deleting an uploaded asset, including archived drafts. */
+export async function isProductImageReferenced(publicId: string): Promise<boolean> {
+  if (isPostgresConfigured()) {
+    const result = await pgQuery<{ referenced: boolean }>(
+      `SELECT EXISTS (
+         SELECT 1 FROM product_images
+         WHERE public_id = $1 OR position($1::text in image_url) > 0
+         UNION ALL
+         SELECT 1 FROM products
+         WHERE data->'imagePublicIds' @> jsonb_build_array($1::text)
+            OR position($1::text in COALESCE(data->>'image', '')) > 0
+            OR EXISTS (
+              SELECT 1 FROM jsonb_array_elements_text(
+                CASE WHEN jsonb_typeof(data->'images') = 'array' THEN data->'images' ELSE '[]'::jsonb END
+              ) AS image(url) WHERE position($1::text in image.url) > 0
+            )
+       ) AS referenced`,
+      [publicId]
+    );
+    return result.rows[0]?.referenced === true;
+  }
+  if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
+  const products = await getProductRecords();
+  return products.some((product) =>
+    product.imagePublicIds?.includes(publicId) ||
+    product.images?.some((imageUrl) => imageUrl.includes(publicId))
+  );
+}
+
 export async function getProductRecordById(id: string): Promise<ProductRecord | null> {
   if (isPostgresConfigured()) {
     const result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products WHERE id=$1 LIMIT 1", [id]);
-    return result.rows[0]?.data ?? null;
+    if (!result.rows[0]) return null;
+    const [record] = await hydrateProductImages([result.rows[0].data]);
+    return record;
   }
   if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
   const records = await getProductRecords();
@@ -155,7 +248,9 @@ export async function getProductRecordBySlug(
 ): Promise<ProductRecord | null> {
   if (isPostgresConfigured()) {
     const result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products WHERE slug=$1 OR id=$1 LIMIT 1", [slug]);
-    return result.rows[0]?.data ?? null;
+    if (!result.rows[0]) return null;
+    const [record] = await hydrateProductImages([result.rows[0].data]);
+    return record;
   }
   if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
   const records = await getProductRecords();
@@ -188,6 +283,8 @@ function applyInput(
     description: input.description,
     tagline: input.tagline || input.description,
     images,
+    imageCaptions: (input.imageCaptions ?? base.imageCaptions ?? []).slice(0, images.length),
+    imagePublicIds: (input.imagePublicIds ?? base.imagePublicIds ?? []).slice(0, images.length),
     image: images[0] || base.image,
     heroImage: images[1] || base.heroImage,
     warranty: input.warranty,
@@ -234,10 +331,13 @@ export async function createProduct(
     if (slugOrNameConflict(current, input)) return { record: null, conflict: true };
     const record = applyInput(input, undefined, `prd_${Date.now().toString(36)}`);
     try {
-      await pgQuery(
-        `INSERT INTO products (id,slug,product_name,status,price,updated_at,data) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
-        [record.id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
-      );
+      await inTransaction(async (client) => {
+        await client.query(
+          `INSERT INTO products (id,slug,product_name,status,price,updated_at,data) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
+          [record.id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
+        );
+        await saveProductImages(client, record);
+      });
       return { record, conflict: false };
     } catch (error) {
       if (isUniqueViolation(error)) return { record: null, conflict: true };
@@ -282,6 +382,12 @@ export async function updateProduct(
       price: input.price ?? existing.price,
       description: input.description ?? existing.description,
       images: input.images ?? existing.images,
+      imageCaptions: input.imageCaptions ?? (input.images
+        ? input.images.map((_, index) => existing.imageCaptions?.[index] ?? "")
+        : existing.imageCaptions),
+      imagePublicIds: input.imagePublicIds ?? (input.images
+        ? input.images.map((_, index) => existing.imagePublicIds?.[index] ?? "")
+        : existing.imagePublicIds),
       warranty: input.warranty ?? existing.warranty,
       companyName: input.companyName ?? existing.companyName,
       productType: input.productType ?? existing.productType,
@@ -304,10 +410,13 @@ export async function updateProduct(
     };
     const record = applyInput(merged, existing, id);
     try {
-      await pgQuery(
-        `UPDATE products SET slug=$2,product_name=$3,status=$4,price=$5,updated_at=$6,data=$7::jsonb WHERE id=$1`,
-        [id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
-      );
+      await inTransaction(async (client) => {
+        await client.query(
+          `UPDATE products SET slug=$2,product_name=$3,status=$4,price=$5,updated_at=$6,data=$7::jsonb WHERE id=$1`,
+          [id, record.slug, record.productName, record.status, record.price, record.updatedAt, JSON.stringify(record)]
+        );
+        await saveProductImages(client, record);
+      });
       return { record, conflict: false };
     } catch (error) {
       if (isUniqueViolation(error)) return { record: null, conflict: true };
@@ -334,6 +443,12 @@ export async function updateProduct(
     price: input.price ?? existing.price,
     description: input.description ?? existing.description,
     images: input.images ?? existing.images,
+    imageCaptions: input.imageCaptions ?? (input.images
+      ? input.images.map((_, index) => existing.imageCaptions?.[index] ?? "")
+      : existing.imageCaptions),
+    imagePublicIds: input.imagePublicIds ?? (input.images
+      ? input.images.map((_, index) => existing.imagePublicIds?.[index] ?? "")
+      : existing.imagePublicIds),
     warranty: input.warranty ?? existing.warranty,
     companyName: input.companyName ?? existing.companyName,
     productType: input.productType ?? existing.productType,

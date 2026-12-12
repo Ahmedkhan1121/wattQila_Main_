@@ -9,6 +9,31 @@ import {
 import { ProductStatus } from "@/types";
 
 const STATUSES: ProductStatus[] = ["Pending", "Published", "Archived"];
+const MAX_PRODUCT_IMAGES = 9;
+const MAX_IMAGE_CAPTION_LENGTH = 120;
+
+function parseParallelStrings(
+  value: unknown,
+  count: number,
+  maxLength: number,
+  validate?: (item: string) => boolean
+): string[] | null {
+  if (value === undefined) return Array.from({ length: count }, () => "");
+  if (!Array.isArray(value) || value.length > MAX_PRODUCT_IMAGES || value.length > count) return null;
+  const values: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const item = value[index] ?? "";
+    if (typeof item !== "string") return null;
+    const cleaned = item.trim().slice(0, maxLength);
+    if (validate && cleaned && !validate(cleaned)) return null;
+    values.push(cleaned);
+  }
+  return values;
+}
+
+function isCloudinaryProductId(value: string): boolean {
+  return /^wattqila_product_[A-Za-z0-9_-]{1,100}$/.test(value);
+}
 
 /** Validates and normalizes an admin product payload. */
 export function parseProductInput(body: unknown):
@@ -33,6 +58,13 @@ export function parseProductInput(body: unknown):
 
   const images = sanitizeImages(data.images ?? data.image);
   if (!images.length) return { ok: false, error: "At least one product image is required" };
+  if (images.length > MAX_PRODUCT_IMAGES) {
+    return { ok: false, error: "A product can have one cover photo and up to eight additional photos" };
+  }
+  const imageCaptions = parseParallelStrings(data.imageCaptions, images.length, MAX_IMAGE_CAPTION_LENGTH);
+  if (!imageCaptions) return { ok: false, error: "Image captions are invalid" };
+  const imagePublicIds = parseParallelStrings(data.imagePublicIds, images.length, 140, isCloudinaryProductId);
+  if (!imagePublicIds) return { ok: false, error: "Image uploads are invalid" };
 
   const slug = asTrimmedString(data.slug, 120) || slugify(productName);
   if (!slug) return { ok: false, error: "A valid slug is required" };
@@ -45,6 +77,8 @@ export function parseProductInput(body: unknown):
       price,
       description: asTrimmedString(data.description ?? data.tagline, 4000),
       images,
+      imageCaptions,
+      imagePublicIds,
       warranty: asTrimmedString(data.warranty, 160) || "Official Hardware Warranty",
       companyName: asTrimmedString(data.companyName, 120) || "WATTQILA",
       productType: asTrimmedString(data.productType, 120) || "Power Station",
@@ -99,6 +133,23 @@ export function parseProductPatch(body: unknown):
   if (data.images !== undefined) {
     input.images = sanitizeImages(data.images);
     if (!input.images.length) return { ok: false, error: "At least one image is required" };
+    if (input.images.length > MAX_PRODUCT_IMAGES) {
+      return { ok: false, error: "A product can have one cover photo and up to eight additional photos" };
+    }
+  }
+  if (data.imageCaptions !== undefined) {
+    const imageCount = input.images?.length ??
+      (Array.isArray(data.imageCaptions) ? data.imageCaptions.length : 0);
+    const captions = parseParallelStrings(data.imageCaptions, imageCount, MAX_IMAGE_CAPTION_LENGTH);
+    if (!captions) return { ok: false, error: "Image captions are invalid" };
+    input.imageCaptions = captions;
+  }
+  if (data.imagePublicIds !== undefined) {
+    const imageCount = input.images?.length ??
+      (Array.isArray(data.imagePublicIds) ? data.imagePublicIds.length : 0);
+    const publicIds = parseParallelStrings(data.imagePublicIds, imageCount, 140, isCloudinaryProductId);
+    if (!publicIds) return { ok: false, error: "Image uploads are invalid" };
+    input.imagePublicIds = publicIds;
   }
   if (data.status !== undefined) {
     const status = asTrimmedString(data.status, 20);

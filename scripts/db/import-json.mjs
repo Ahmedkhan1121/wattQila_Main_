@@ -31,6 +31,18 @@ try {
          status=EXCLUDED.status,price=EXCLUDED.price,updated_at=EXCLUDED.updated_at,data=EXCLUDED.data`,
         [product.id, product.slug, product.productName || product.name, product.status || "Published", Number(product.price) || 0, product.updatedAt || new Date(0).toISOString(), JSON.stringify(product)]
       );
+      const images = Array.isArray(product.images) && product.images.length
+        ? product.images
+        : (product.image ? [product.image] : []);
+      await client.query("DELETE FROM product_images WHERE product_id = $1", [product.id]);
+      for (const [index, imageUrl] of images.slice(0, 9).entries()) {
+        if (typeof imageUrl !== "string" || !imageUrl.trim()) continue;
+        await client.query(
+          `INSERT INTO product_images (product_id, image_order, image_url, caption, public_id)
+           VALUES ($1,$2,$3,$4,NULLIF($5,''))`,
+          [product.id, index, imageUrl, product.imageCaptions?.[index] || "", product.imagePublicIds?.[index] || ""]
+        );
+      }
     }
     for (const order of read("data/orders.json")) {
       await client.query(

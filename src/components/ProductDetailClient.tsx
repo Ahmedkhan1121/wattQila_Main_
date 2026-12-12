@@ -22,6 +22,7 @@ export default function ProductDetailClient({
   const [activeTab, setActiveTab] = useState<"specs" | "runtime" | "ports" | "recharge">("specs");
   const [expansionTier, setExpansionTier] = useState<number>(0);
   const [activeGallery, setActiveGallery] = useState(-1);
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeRuntime, setActiveRuntime] = useState(0);
 
@@ -37,20 +38,17 @@ export default function ProductDetailClient({
   const productImages = (product.images?.length
     ? product.images
     : [product.image, product.heroImage].filter((image): image is string => Boolean(image))
-  ).filter(Boolean).slice(0, 5);
+  ).filter(Boolean).slice(0, 9);
   const mainProductImage = productImages[0] || product.image;
   const galleryViews = productImages.slice(1).map((image, index) => ({
-    label: `Gallery image ${index + 1}`,
+    index,
+    caption: product.imageCaptions?.[index + 1]?.trim() || "",
     image,
-    hint: `${product.capacityWh.toLocaleString()} Wh · ${product.acContinuousW}W`,
   }));
-  const activeView = activeGallery >= 0 && galleryViews[activeGallery]
-    ? galleryViews[activeGallery]
-    : {
-        label: "Main product image",
-        image: mainProductImage,
-        hint: `${product.capacityWh.toLocaleString()} Wh · ${product.acContinuousW}W`,
-      };
+  const availableGalleryViews = galleryViews.filter((view) => !failedImages.has(view.image));
+  const activeView = (activeGallery >= 0 ? availableGalleryViews.find((view) => view.index === activeGallery) : undefined)
+    || (!failedImages.has(mainProductImage) ? { image: mainProductImage, caption: "", index: -1 } : undefined)
+    || availableGalleryViews[0];
   const runtimeItem = product.appliancesRuntime[activeRuntime] || product.appliancesRuntime[0];
   const runtimeLoadPercent = Math.min(
     100,
@@ -87,12 +85,13 @@ export default function ProductDetailClient({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Column: Visual Gallery & Imagery */}
             <div className="lg:col-span-7 space-y-6">
-              <div data-motion-hero-image className="wq-card shadow-sm relative aspect-[4/3] bg-white p-8 md:p-12 border border-[#c5c6ca]/30 flex items-center justify-center overflow-hidden">
+              {activeView && <div data-motion-hero-image className="wq-card shadow-sm group relative aspect-[4/3] bg-white p-5 sm:p-8 md:p-12 border border-[#c5c6ca]/30 flex items-center justify-center overflow-hidden">
                 <img
                   key={activeView.image}
                   src={activeView.image}
-                  alt={`${product.name} — ${activeView.label}`}
-                  className="max-h-full max-w-full object-contain drop-shadow-[0_24px_36px_rgba(23,25,27,0.15)]"
+                  alt={`${product.name}${activeView.caption ? ` — ${activeView.caption}` : " product photo"}`}
+                  onError={() => setFailedImages((current) => new Set(current).add(activeView.image))}
+                  className="max-h-full max-w-full object-contain drop-shadow-[0_24px_36px_rgba(23,25,27,0.15)] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
 
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
@@ -104,9 +103,7 @@ export default function ProductDetailClient({
                   </span>
                 </div>
 
-                <div className="absolute bottom-4 left-4 bg-white/95 wq-glass px-3 py-1.5 rounded-lg border border-[#c5c6ca]/30 shadow-xs text-xs font-bold text-[#191c1b] wq-compact">
-                  {activeView.label} · {activeView.hint}
-                </div>
+                {activeView?.caption && <div className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] truncate bg-white/95 wq-glass px-3 py-1.5 rounded-lg border border-[#c5c6ca]/30 shadow-xs text-xs font-bold text-[#191c1b] wq-compact" title={activeView.caption}>{activeView.caption}</div>}
 
                 <div className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#c5c6ca]/30 shadow-xs flex items-center gap-1.5 text-xs font-bold text-[#191c1b] wq-compact">
                   <span className="material-symbols-outlined text-[#4d6700] text-[18px]">
@@ -114,32 +111,30 @@ export default function ProductDetailClient({
                   </span>
                   <span>Official Local Hardware Warranty</span>
                 </div>
-              </div>
+              </div>}
 
               {/* Gallery thumbnails and micro telemetry bar */}
-              {galleryViews.length > 0 && (
+              {availableGalleryViews.length > 0 && (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Product image gallery">
-                  {galleryViews.map((view, index) => (
+                  {availableGalleryViews.map((view) => (
                     <button
-                      key={view.label}
+                      key={view.image}
                       type="button"
-                      onClick={() => setActiveGallery(index)}
-                      aria-pressed={activeGallery === index}
-                      aria-label={`Show ${view.label} for ${product.name}`}
-                      className={`min-h-11 rounded-xl border bg-white p-2 text-center transition-all ${
-                        activeGallery === index
-                          ? "border-[#bcf511] shadow-[0_4px_16px_rgba(188,245,17,0.28)]"
-                          : "border-[#c5c6ca]/30 hover:border-[#191c1b]"
+                      onClick={() => setActiveGallery(view.index)}
+                      aria-pressed={activeView?.image === view.image}
+                      aria-label={view.caption ? `Show ${view.caption}` : `Show another ${product.name} photo`}
+                      className={`min-h-11 min-w-0 rounded-xl border bg-white p-2 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e9f00] ${activeView?.image === view.image
+                        ? "border-[#a5d600] shadow-[0_4px_16px_rgba(188,245,17,0.2)]"
+                        : "border-[#c5c6ca]/30 hover:border-[#a5d600]"
                       }`}
                     >
                       <img
                         src={view.image}
-                        alt={view.label}
-                        className="h-14 w-full rounded-lg bg-[#f3f4f1] object-cover"
+                        alt={`${product.name}${view.caption ? ` — ${view.caption}` : " product photo"}`}
+                        onError={() => setFailedImages((current) => new Set(current).add(view.image))}
+                        className="h-20 w-full rounded-lg bg-[#f3f4f1] object-contain sm:h-24"
                       />
-                      <span className="mt-1.5 block text-[10px] font-bold leading-tight text-[#191c1b]">
-                        {view.label}
-                      </span>
+                      {view.caption && <span className="mt-2 block break-words text-xs font-semibold leading-snug text-[#191c1b]">{view.caption}</span>}
                     </button>
                   ))}
                 </div>
