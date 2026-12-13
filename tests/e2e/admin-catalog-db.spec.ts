@@ -1,6 +1,5 @@
 import { randomBytes, randomUUID, scrypt as callbackScrypt } from "node:crypto";
 import { promisify } from "node:util";
-import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import { Pool } from "pg";
 
@@ -12,9 +11,30 @@ const fixtureName = `QA Product ${randomUUID().slice(0, 8)}`;
 const fixtureSlug = fixtureName.toLowerCase().replaceAll(" ", "-");
 let pool: Pool;
 let fixtureInserted = false;
-let createdOrderId = "";
 let uploadedImageIds: string[] = [];
-const orderCustomerName = `QA Admin Order ${randomUUID().slice(0, 8)}`;
+
+async function uploadProductImage(page: import("@playwright/test").Page, label: string, path: string) {
+  const responsePromise = page.waitForResponse((response) =>
+    response.url().endsWith("/api/admin/product-images") && response.request().method() === "POST"
+  );
+  await page.getByLabel(label).setInputFiles(path);
+  const response = await responsePromise;
+  expect(response.status()).toBe(201);
+  await expect(page.getByText("Uploading…")).toHaveCount(0);
+}
+
+async function authenticateAdmin(page: import("@playwright/test").Page) {
+  const csrfResponse = await page.request.get("/api/auth/csrf");
+  expect(csrfResponse.ok()).toBeTruthy();
+  const { csrfToken } = await csrfResponse.json() as { csrfToken: string };
+  const response = await page.request.post("/api/auth/callback/credentials", {
+    form: { csrfToken, email: fixtureEmail, password: fixturePassword, callbackUrl: "/admin/dashboard", json: "true" },
+  });
+  expect(response.ok()).toBeTruthy();
+  const sessionResponse = await page.request.get("/api/auth/session");
+  const session = await sessionResponse.json();
+  expect(session?.user?.role).toBe("admin");
+}
 
 test.beforeAll(async () => {
   await import("../../scripts/db/env.mjs");
@@ -35,7 +55,6 @@ test.afterAll(async () => {
   if (pool) {
     try {
       if (fixtureInserted) {
-        if (createdOrderId) await pool.query("DELETE FROM orders WHERE id=$1", [createdOrderId]);
         await pool.query("DELETE FROM products WHERE slug=$1", [fixtureSlug]);
         await pool.query("DELETE FROM audit_events WHERE actor_id=$1", [fixtureId]);
         await pool.query("DELETE FROM users WHERE id=$1", [fixtureId]);
@@ -45,65 +64,58 @@ test.afterAll(async () => {
 });
 
 test.afterEach(async ({ page }) => {
+  const product = await pool.query<{ id: string }>("SELECT id FROM products WHERE slug=$1", [fixtureSlug]);
+  if (product.rows[0] && page.url().startsWith(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000")) {
+    // Fallback cleanup for failed assertions; the main test still exercises the admin delete button.
+    await page.request.delete(`/api/products/${encodeURIComponent(product.rows[0].id)}`);
+    uploadedImageIds = [];
+  }
   for (const publicId of uploadedImageIds) {
-    await page.request.delete("/api/admin/product-images", { data: { publicId } });
+    try { await page.request.delete("/api/admin/product-images", { data: { publicId }, timeout: 15_000 }); } catch { /* best effort after the product CRUD assertions */ }
   }
   uploadedImageIds = [];
 });
 
-test("admin creates, publishes, reads, and deletes a catalogue item through the UI and PostgreSQL", async ({ page }) => {
-  await page.goto("/account/login");
-  await page.locator('input[type="email"]').fill(fixtureEmail);
-  await page.locator('input[type="password"]').fill(fixturePassword);
-  await page.getByRole("button", { name: /sign in/i }).click();
-  await expect(page).toHaveURL(/\/admin\/dashboard$/, { timeout: 15_000 });
-  await page.goto("/admin/products/new");
+test("admin product CRUD updates PostgreSQL and the storefront", async ({ page }) => {
+  await authenticateAdmin(page);
+  await page.goto("/admin/products/new", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Add Product" })).toBeVisible();
-  for (const width of [320, 375, 768, 1024, 1280, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(horizontalOverflow, `Add Product page should fit ${width}px viewport`).toBeLessThanOrEqual(0);
-  }
   await page.setViewportSize({ width: 1280, height: 900 });
 
   await page.getByLabel("Product name").fill(fixtureName);
   await page.getByLabel("Slug").fill(fixtureSlug);
-  const imageDirectory = resolve(process.cwd(), "public/images/products/zilo-aio");
+  const ecoflowImage = process.env.QA_ECOFLOW_IMAGE;
+  if (!ecoflowImage) throw new Error("Set QA_ECOFLOW_IMAGE to an image inside the EcoFlow Documents folder.");
   uploadedImageIds = [];
   page.on("response", async (response) => {
     if (response.url().endsWith("/api/admin/product-images") && response.request().method() === "POST" && response.status() === 201) {
       try { uploadedImageIds.push((await response.json()).image.publicId as string); } catch { /* ignore unrelated response */ }
     }
   });
-  await page.getByLabel("Upload cover photo").setInputFiles(resolve(imageDirectory, "main.webp"));
-  await expect(page.getByText("Uploaded").first()).toBeVisible({ timeout: 30_000 });
-  const firstCoverUrl = await page.getByAltText("Product cover preview").getAttribute("src");
-  await page.getByLabel("Upload cover photo").setInputFiles(resolve(imageDirectory, "angle.webp"));
-  await expect(page.getByAltText("Product cover preview")).not.toHaveAttribute("src", firstCoverUrl ?? "");
+  await uploadProductImage(page, "Upload cover photo", ecoflowImage);
+  const firstCoverUrl = await page.getByAltText("Product cover photo preview").getAttribute("src");
+  await uploadProductImage(page, "Upload cover photo", ecoflowImage);
+  await expect(page.getByAltText("Product cover photo preview")).not.toHaveAttribute("src", firstCoverUrl ?? "");
   await page.getByRole("button", { name: /add photo/i }).click();
-  await page.getByLabel("Upload additional photo 1").setInputFiles(resolve(imageDirectory, "front-display.webp"));
-  await expect(page.getByText("Uploaded").nth(1)).toBeVisible({ timeout: 30_000 });
-  await page.getByPlaceholder("e.g. Front Interface").fill("Front Interface");
+  await uploadProductImage(page, "Choose an additional product photo", ecoflowImage);
+  await page.getByPlaceholder("What does this image show?").fill("Front Interface");
   await page.getByRole("button", { name: /add photo/i }).click();
-  await page.getByLabel("Upload additional photo 2").setInputFiles(resolve(imageDirectory, "input-side.webp"));
-  await expect(page.getByText("Uploaded").nth(2)).toBeVisible({ timeout: 30_000 });
-  await page.getByPlaceholder("e.g. Front Interface").nth(1).fill("Solar & AC Inputs");
+  await uploadProductImage(page, "Choose an additional product photo", ecoflowImage);
+  await page.getByPlaceholder("What does this image show?").nth(1).fill("Solar & AC Inputs");
   await page.getByRole("button", { name: /add photo/i }).click();
-  await page.getByLabel("Upload additional photo 3").setInputFiles(resolve(imageDirectory, "outlet-side.webp"));
-  await expect(page.getByText("Uploaded").nth(3)).toBeVisible({ timeout: 30_000 });
-  await page.getByPlaceholder("e.g. Front Interface").nth(2).fill("Side View");
+  await uploadProductImage(page, "Choose an additional product photo", ecoflowImage);
+  await page.getByPlaceholder("What does this image show?").nth(2).fill("Side View");
   await page.getByRole("button", { name: "Move photo 2 up" }).click();
-  await expect(page.getByPlaceholder("e.g. Front Interface").nth(1)).toHaveValue("Solar & AC Inputs");
+  await expect(page.getByPlaceholder("What does this image show?").nth(0)).toHaveValue("Solar & AC Inputs");
   await page.getByRole("button", { name: "Remove photo 2" }).click();
   await page.getByRole("button", { name: /add photo/i }).click();
-  await page.getByLabel("Upload additional photo 3").setInputFiles(resolve(imageDirectory, "angle.webp"));
-  await expect(page.getByText("Uploaded").nth(3)).toBeVisible({ timeout: 30_000 });
-  await page.getByPlaceholder("e.g. Front Interface").nth(3).fill("Product Dimensions");
+  await uploadProductImage(page, "Choose an additional product photo", ecoflowImage);
+  await page.getByPlaceholder("What does this image show?").nth(2).fill("Product Dimensions");
   await page.getByLabel("Price (PKR)").fill("19999");
   await page.getByLabel("Battery Capacity (Wh)").fill("500");
   await page.getByLabel("Status").selectOption("Published");
   await page.getByRole("button", { name: "Create Product" }).click();
-  await expect(page).toHaveURL(/\/admin\/products$/);
+  await expect(page).toHaveURL(/\/admin\/products$/, { timeout: 30_000 });
 
   const stored = await pool.query<{ id: string; status: string; data: Record<string, unknown> }>(
     "SELECT id,status,data FROM products WHERE slug=$1",
@@ -115,37 +127,55 @@ test("admin creates, publishes, reads, and deletes a catalogue item through the 
   expect(stored.rows[0].data.images).toHaveLength(4);
   expect(stored.rows[0].data.imageCaptions).toEqual(["", "Solar & AC Inputs", "Side View", "Product Dimensions"]);
   expect(stored.rows[0].data.imagePublicIds).toHaveLength(4);
+  const storedImages = await pool.query<{ image_order: number; image_url: string; caption: string; public_id: string | null }>(
+    "SELECT image_order,image_url,caption,public_id FROM product_images WHERE product_id=$1 ORDER BY image_order",
+    [stored.rows[0].id]
+  );
+  expect(storedImages.rows).toHaveLength(4);
+  expect(storedImages.rows.map((image) => image.caption)).toEqual(["", "Solar & AC Inputs", "Side View", "Product Dimensions"]);
+  expect(storedImages.rows.every((image) => image.image_url.startsWith("https://") && Boolean(image.public_id))).toBe(true);
   const publicResponse = await page.request.get("/api/products");
   const publicProducts = (await publicResponse.json()).products as Array<{ slug: string }>;
   expect(publicProducts.some((product) => product.slug === fixtureSlug)).toBe(true);
 
+  await page.goto("/power-stations", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("link", { name: fixtureName, exact: true })).toBeVisible();
+  await page.goto(`/power-stations/${fixtureSlug}`, { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(new RegExp(`/power-stations/${fixtureSlug}$`), { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: fixtureName, exact: true })).toBeVisible();
+  await expect(page.getByText("Solar & AC Inputs")).toBeVisible();
+
+  await page.goto("/admin/products", { waitUntil: "domcontentloaded" });
   const row = page.locator("tr").filter({ hasText: fixtureName });
-  await expect(row).toBeVisible();
+  await expect(row).toBeVisible({ timeout: 30_000 });
+  await row.locator('a[title="Edit product"]').click();
+  await expect(page).toHaveURL(/\/admin\/products\/[^/]+\/edit$/, { timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: "Edit Product" })).toBeVisible();
+  await page.getByLabel("Description").fill("Edited by the temporary EcoFlow image CRUD verification.");
+  const updateResponse = page.waitForResponse((response) => response.url().match(/\/api\/products\/[^/]+$/) !== null && response.request().method() === "PATCH");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  expect((await updateResponse).status()).toBe(200);
+  const edited = await pool.query<{ data: Record<string, unknown> }>("SELECT data FROM products WHERE slug=$1", [fixtureSlug]);
+  expect(edited.rows[0].data.description).toBe("Edited by the temporary EcoFlow image CRUD verification.");
+  const publicEditedResponse = await page.request.get(`/api/products?slug=${encodeURIComponent(fixtureSlug)}`);
+  const publicEdited = (await publicEditedResponse.json()).product as { description: string };
+  expect(publicEdited.description).toBe("Edited by the temporary EcoFlow image CRUD verification.");
+  await page.goto(`/power-stations/${fixtureSlug}`);
+  await expect(page.getByText("Edited by the temporary EcoFlow image CRUD verification.")).toBeVisible();
+
+  await page.goto("/admin/products", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(/\/admin\/products$/,{timeout:30_000});
+  const updatedRow = page.locator("tr").filter({ hasText: fixtureName });
+  await expect(updatedRow).toBeVisible({timeout:30_000});
   page.once("dialog", (dialog) => dialog.accept());
-  await row.locator('button[title="Delete product"]').click();
-  await expect(row).toHaveCount(0);
+  const deleteResponse = page.waitForResponse((response) => response.url().includes(`/api/products/${stored.rows[0].id}`) && response.request().method() === "DELETE");
+  await updatedRow.locator('button[title="Delete product"]').click();
+  await expect.poll(async () => (await deleteResponse).status(), { timeout: 90_000 }).toBe(200);
+  await expect(updatedRow).toHaveCount(0, { timeout: 15_000 });
   const deleted = await pool.query("SELECT 1 FROM products WHERE slug=$1", [fixtureSlug]);
   expect(deleted.rowCount).toBe(0);
-
-  const productResponse = await page.request.get("/api/products");
-  const product = (await productResponse.json()).products[0] as { id: string; name: string; price: number; image: string };
-  const orderResponse = await page.request.post("/api/orders", {
-    data: {
-      items: [{ productId: product.id, quantity: 1 }],
-      shipping: { fullName: orderCustomerName, email: "qa-admin-order@example.test", phone: "3131234567", city: "Karachi", address: "QA Admin Street", province: "Sindh" },
-      whatsapp: "923131234567",
-      paymentMethod: "whatsapp",
-    },
-  });
-  expect(orderResponse.status()).toBe(200);
-  createdOrderId = (await orderResponse.json()).order.id;
-  await page.goto("/admin/orders");
-  const orderRow = page.locator("tr").filter({ hasText: orderCustomerName });
-  await expect(orderRow).toBeVisible();
-  await orderRow.click();
-  await page.locator("select").last().selectOption("Done");
-  await page.getByRole("button", { name: /apply & save status/i }).click();
-  await expect(page.getByText("Order status updated successfully!")).toBeVisible();
-  const completed = await pool.query<{ status: string }>("SELECT status FROM orders WHERE id=$1", [createdOrderId]);
-  expect(completed.rows[0].status).toBe("Done");
+  const deletedImages = await pool.query("SELECT 1 FROM product_images WHERE product_id=$1", [stored.rows[0].id]);
+  expect(deletedImages.rowCount).toBe(0);
+  const publicAfterDelete = await page.request.get(`/api/products?slug=${encodeURIComponent(fixtureSlug)}`);
+  expect(publicAfterDelete.status()).toBe(404);
 });

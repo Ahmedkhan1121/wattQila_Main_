@@ -51,15 +51,16 @@ export async function PATCH(request: Request, { params }: Context) {
 
     // The new image list is persisted before any removed Cloudinary asset is considered for deletion.
     const retainedIds = new Set(record.imagePublicIds ?? []);
-    for (const publicId of new Set(previous.imagePublicIds ?? [])) {
-      if (!publicId || retainedIds.has(publicId)) continue;
-      try {
-        const cleanup = await deleteUnreferencedProductImage(publicId);
-        if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product update");
-      } catch {
-        console.error("[product-image-cleanup] Could not verify asset references after product update");
-      }
-    }
+    await Promise.all([...new Set(previous.imagePublicIds ?? [])]
+      .filter((publicId) => publicId && !retainedIds.has(publicId))
+      .map(async (publicId) => {
+        try {
+          const cleanup = await deleteUnreferencedProductImage(publicId);
+          if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product update");
+        } catch {
+          console.error("[product-image-cleanup] Could not verify asset references after product update");
+        }
+      }));
 
     await appendAudit({
       actorId: session.sub,
@@ -86,15 +87,16 @@ export async function DELETE(_request: Request, { params }: Context) {
 
     const deleted = await deleteProduct(id);
     if (!deleted) return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    for (const publicId of new Set(record.imagePublicIds ?? [])) {
-      if (!publicId) continue;
-      try {
-        const cleanup = await deleteUnreferencedProductImage(publicId);
-        if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product delete");
-      } catch {
-        console.error("[product-image-cleanup] Could not verify asset references after product delete");
-      }
-    }
+    await Promise.all([...new Set(record.imagePublicIds ?? [])]
+      .filter(Boolean)
+      .map(async (publicId) => {
+        try {
+          const cleanup = await deleteUnreferencedProductImage(publicId);
+          if (cleanup === "failed") console.error("[product-image-cleanup] Cloudinary removal failed after product delete");
+        } catch {
+          console.error("[product-image-cleanup] Could not verify asset references after product delete");
+        }
+      }));
     await appendAudit({
       actorId: session.sub,
       actorRole: session.role,

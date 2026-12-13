@@ -136,7 +136,10 @@ export default function ProductForm({ initial, mode }: { initial?: ProductRecord
       const res = await fetch(url, { method: mode === "edit" ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json(); if (!res.ok) throw new Error(data.error || "Could not save the product");
       updateImages((current) => current.map((item) => ({ ...item, persisted: true })));
-      router.push("/admin/products"); router.refresh();
+      // The destination page loads the latest catalogue through its own API
+      // request. Refreshing the source route in parallel can interrupt this
+      // navigation before the user reaches the product list.
+      router.replace("/admin/products");
     } catch (err) { setError((err as Error).message || "Could not save the product"); }
     finally { setSaving(false); }
   };
