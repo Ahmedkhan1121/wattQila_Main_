@@ -5,15 +5,12 @@ import { Metadata } from "next";
 import { getProductBySlug, listProducts } from "@/lib/catalog";
 import ProductDetailClient from "@/components/ProductDetailClient";
 
+// Product details come from the live catalogue and should reflect admin edits
+// immediately on the next request, including newly-created product slugs.
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  const products = await listProducts();
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

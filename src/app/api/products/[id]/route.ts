@@ -9,6 +9,16 @@ import {
 import { parseProductPatch } from "@/lib/productInput";
 import { readJsonObject } from "@/lib/requestBody";
 import { deleteUnreferencedProductImage } from "@/lib/productImageCleanup";
+import { revalidatePath } from "next/cache";
+
+function revalidateProductPages(...slugs: Array<string | undefined>) {
+  revalidatePath("/");
+  revalidatePath("/power-stations");
+  revalidatePath("/power-stations/[slug]", "page");
+  for (const slug of new Set(slugs.filter((value): value is string => Boolean(value)))) {
+    revalidatePath(`/power-stations/${slug}`);
+  }
+}
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -69,6 +79,7 @@ export async function PATCH(request: Request, { params }: Context) {
       target: id,
       detail: record.productName,
     });
+    revalidateProductPages(previous.slug, record.slug);
     return NextResponse.json({ success: true, product: record });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -104,6 +115,7 @@ export async function DELETE(_request: Request, { params }: Context) {
       target: id,
       detail: record.productName,
     });
+    revalidateProductPages(record.slug);
     return NextResponse.json({ success: true });
   } catch (error) {
     if (error instanceof AuthError) {

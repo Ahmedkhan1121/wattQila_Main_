@@ -16,7 +16,7 @@ export function useProducts(
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/products")
+    fetch("/api/products", { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("Unable to load products");
         return res.json();

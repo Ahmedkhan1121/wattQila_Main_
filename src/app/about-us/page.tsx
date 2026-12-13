@@ -2,6 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { listProducts } from "@/lib/catalog";
 
+// This page includes product data from PostgreSQL and must stay current after
+// catalogue changes made in the admin dashboard.
+export const dynamic = "force-dynamic";
+
 const eyebrow = "text-[11px] font-semibold uppercase leading-4 tracking-[0.08em]";
 const card = "rounded-xl border border-[#c5c6ca]/30 bg-white p-space-lg shadow-sm";
 

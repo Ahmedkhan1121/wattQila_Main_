@@ -11,6 +11,20 @@ import { parseProductInput } from "@/lib/productInput";
 import { getSession } from "@/lib/auth";
 import { toProduct } from "@/lib/catalog";
 import { readJsonObject } from "@/lib/requestBody";
+import { revalidatePath } from "next/cache";
+
+function uncachedJson(body: unknown, init?: ResponseInit) {
+  const headers = new Headers(init?.headers);
+  headers.set("Cache-Control", "no-store, max-age=0");
+  return NextResponse.json(body, { ...init, headers });
+}
+
+function revalidateProductPages(slug?: string) {
+  revalidatePath("/");
+  revalidatePath("/power-stations");
+  revalidatePath("/power-stations/[slug]", "page");
+  if (slug) revalidatePath(`/power-stations/${slug}`);
+}
 
 export async function GET(request: Request) {
   try {
@@ -23,15 +37,15 @@ export async function GET(request: Request) {
     if (slug) {
       const record = await getProductRecordBySlug(slug);
       if (!record || (record.status !== "Published" && !adminView)) {
-        return NextResponse.json({ error: "Product not found" }, { status: 404 });
+        return uncachedJson({ error: "Product not found" }, { status: 404 });
       }
-      return NextResponse.json({ product: toProduct(record) });
+      return uncachedJson({ product: toProduct(record) });
     }
 
     const products = adminView ? await listAllProducts() : await listProducts();
-    return NextResponse.json({ count: products.length, products });
+    return uncachedJson({ count: products.length, products });
   } catch {
-    return NextResponse.json({ error: "Unable to load products" }, { status: 500 });
+    return uncachedJson({ error: "Unable to load products" }, { status: 500 });
   }
 }
 
@@ -66,7 +80,9 @@ export async function POST(request: Request) {
       detail: record.productName,
     });
 
-    return NextResponse.json(
+    revalidateProductPages(record.slug);
+
+    return uncachedJson(
       { success: true, product: record },
       { status: 201 }
     );

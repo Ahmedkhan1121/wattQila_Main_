@@ -4,6 +4,10 @@ import HeroCarousel from "@/components/HeroCarousel";
 import ProductCard from "@/components/ProductCard";
 import { listProducts } from "@/lib/catalog";
 
+// Products are managed at runtime in PostgreSQL, so the homepage must not
+// serve the catalogue snapshot captured during the Vercel build.
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   // Select top 3 flagship power stations for homepage spotlight
   const products = await listProducts();
