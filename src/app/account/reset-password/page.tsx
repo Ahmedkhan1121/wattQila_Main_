@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { normalizeEmail, validateEmail, validateNewPassword } from "@/lib/accountValidation";
 
 export default function ResetPasswordPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [token, setToken] = useState("");
@@ -19,19 +22,27 @@ export default function ResetPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (!token) {
+      const emailError = validateEmail(email);
+      if (emailError) return setError(emailError);
+    } else {
+      const passwordError = validateNewPassword(password);
+      if (passwordError) return setError(passwordError);
+      if (password !== confirmPassword) return setError("Passwords do not match.");
+    }
     setBusy(true);
     try {
       if (token) {
-        if (password !== confirmPassword) throw new Error("Passwords do not match.");
-        const response = await fetch("/api/account/reset-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, password }) });
+        const response = await fetch("/api/account/reset-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, password, confirmPassword }) });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Could not reset password.");
       } else {
-        const response = await fetch("/api/account/forgot-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+        const response = await fetch("/api/account/forgot-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: normalizeEmail(email) }) });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Could not submit your request.");
       }
       setSubmitted(true);
+      if (token) window.setTimeout(() => router.replace("/account/login?passwordReset=1"), 1500);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -140,7 +151,12 @@ export default function ResetPasswordPage() {
                       <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">alternate_email</span>
                       <input
                         type="email"
+                        id="reset-email"
                         required
+                        maxLength={254}
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        spellCheck={false}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@example.com"
@@ -149,12 +165,12 @@ export default function ResetPasswordPage() {
                     </div>
                   </div> : <>
                     <div>
-                      <label htmlFor="new-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">New password</label>
-                      <input id="new-password" type="password" autoComplete="new-password" required minLength={12} maxLength={256} value={password} onChange={(e) => setPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
+                      <label htmlFor="new-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">New password (12–128 characters)</label>
+                      <input id="new-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={(e) => setPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
                     </div>
                     <div>
                       <label htmlFor="confirm-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">Confirm new password</label>
-                      <input id="confirm-password" type="password" autoComplete="new-password" required minLength={12} maxLength={256} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
+                      <input id="confirm-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
                     </div>
                   </>}
                   {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}

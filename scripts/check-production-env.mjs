@@ -39,12 +39,19 @@ const recipient = process.env.ORDER_NOTIFICATION_EMAIL || "";
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
   problems.push("ORDER_NOTIFICATION_EMAIL must be a valid business inbox.");
 }
-if (process.env.ORDER_EMAIL_PROVIDER !== "resend") {
-  problems.push("ORDER_EMAIL_PROVIDER=resend is required for pending-order email notifications.");
+if (!process.env.SMTP_HOST) problems.push("SMTP_HOST is required for account and order emails.");
+if (!Number.isInteger(Number(process.env.SMTP_PORT)) || Number(process.env.SMTP_PORT) < 1 || Number(process.env.SMTP_PORT) > 65535) {
+  problems.push("SMTP_PORT must be a valid SMTP port (Gmail commonly uses 465).");
 }
-if (!process.env.RESEND_API_KEY) problems.push("RESEND_API_KEY is required for pending-order email notifications.");
-if (!process.env.ORDER_EMAIL_FROM || !/^[^<>]+<[^<>\s@]+@[^<>\s@]+\.[^<>\s@]+>$/.test(process.env.ORDER_EMAIL_FROM)) {
-  problems.push("ORDER_EMAIL_FROM must be a verified sender, for example WATTQILA <orders@your-domain.com>.");
+if (process.env.SMTP_SECURE && !["true", "false"].includes(process.env.SMTP_SECURE.toLowerCase())) {
+  problems.push("SMTP_SECURE must be true or false.");
+}
+if (!process.env.SMTP_USER || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.SMTP_USER)) {
+  problems.push("SMTP_USER must be the sending mailbox address.");
+}
+if (!process.env.SMTP_PASS) problems.push("SMTP_PASS is required (use a Gmail App Password, not the account password).");
+if (!process.env.SMTP_FROM || !/^[^<>]+<[^<>\s@]+@[^<>\s@]+\.[^<>\s@]+>$/.test(process.env.SMTP_FROM)) {
+  problems.push("SMTP_FROM must be a sender label and mailbox, for example WATTQILA <mailbox@example.com>.");
 }
 
 if (problems.length) {

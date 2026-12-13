@@ -4,6 +4,7 @@ import { getUserByEmail, getUserById } from "@/lib/storage";
 import { SESSION_MAX_AGE, verifyPassword } from "@/lib/session";
 import { enforceRateLimit } from "@/lib/rateLimit";
 import type { User } from "@/types";
+import { normalizeEmail, validateEmail } from "@/lib/accountValidation";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // Production deployments must validate Host/X-Forwarded-Host at the ingress.
@@ -18,9 +19,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials, request) {
         const attempt = await enforceRateLimit("login", request.headers, 10, 15 * 60 * 1000);
         if (!attempt.allowed) return null;
-        const email = typeof credentials.email === "string" ? credentials.email : "";
+        const emailInput = typeof credentials.email === "string" ? credentials.email : "";
+        const email = normalizeEmail(emailInput);
         const password = typeof credentials.password === "string" ? credentials.password : "";
-        if (!email || !password || password.length > 256) return null;
+        if (validateEmail(emailInput) || !password || password.length > 256) return null;
 
         const record = await getUserByEmail(email);
         if (!record || !(await verifyPassword(password, record.password))) return null;

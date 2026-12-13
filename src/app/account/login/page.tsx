@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { normalizeEmail, validateEmail } from "@/lib/accountValidation";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,14 +15,29 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("registered") === "1") {
+      setNotice(params.get("welcomeEmail") === "sent"
+        ? "Aapka WATTQILA account register ho gaya hai. Welcome email aapke inbox mein bhej di gayi hai; ab login karein."
+        : "Aapka account register ho gaya hai. Email service abhi configure nahi, aap abhi login kar sakte hain.");
+    } else if (params.get("passwordReset") === "1") {
+      setNotice("Aapka password kamyabi se update ho gaya hai. Ab naye password se login karein.");
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const emailError = validateEmail(email);
+    if (emailError) return setError(emailError);
+    if (!password || password.length > 256) return setError("Enter a valid password.");
     setLoading(true);
 
     try {
-      const res = await login(email, password);
+      const res = await login(normalizeEmail(email), password);
       if (!res.success) {
         setError(res.error || "Invalid email or password");
         setLoading(false);
@@ -186,10 +202,15 @@ export default function LoginPage() {
                   <span>{error}</span>
                 </div>
               )}
+            {notice && (
+              <div role="status" className="mt-6 rounded-lg border border-[#b9f208]/50 bg-[#f7ffe6] p-3 text-[13px] leading-5 text-[#304000]">
+                {notice}
+              </div>
+            )}
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-5">
                 <div>
-                  <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                    <label htmlFor="login-email" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
                     Email Address
                   </label>
                   <div className="relative">
@@ -198,7 +219,12 @@ export default function LoginPage() {
                     </span>
                     <input
                       type="email"
+                        id="login-email"
                       required
+                        maxLength={254}
+                        autoComplete="email"
+                        autoCapitalize="none"
+                        spellCheck={false}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
@@ -209,7 +235,7 @@ export default function LoginPage() {
 
                 <div>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <label className="text-[14px] font-medium text-[#191c1b]">Password</label>
+                      <label htmlFor="login-password" className="text-[14px] font-medium text-[#191c1b]">Password</label>
                     <Link
                       href="/account/reset-password"
                       className="text-[13px] font-semibold text-[#4d6700] hover:underline"
@@ -223,7 +249,10 @@ export default function LoginPage() {
                     </span>
                     <input
                       type={showPassword ? "text" : "password"}
+                        id="login-password"
                       required
+                        maxLength={256}
+                        autoComplete="current-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••••••"

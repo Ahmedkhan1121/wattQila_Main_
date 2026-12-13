@@ -8,7 +8,7 @@ interface AuthContextType {
   user: User | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string; user?: User }>;
-  register: (name: string, email: string, phone: string, password: string) => Promise<{ success: boolean; error?: string; user?: User }>;
+  register: (name: string, email: string, phone: string, password: string, confirmPassword: string, acceptTerms: boolean) => Promise<{ success: boolean; error?: string; emailSent?: boolean }>;
   logout: () => Promise<void>;
   updateProfile: (updates: Partial<User>) => Promise<boolean>;
   isAuthenticated: boolean;
@@ -41,34 +41,26 @@ function AuthStateProvider({ children }: { children: React.ReactNode }) {
     }
   }, [update]);
 
-  const register = useCallback(async (name: string, email: string, phone: string, password: string) => {
+  const register = useCallback(async (name: string, email: string, phone: string, password: string, confirmPassword: string, acceptTerms: boolean) => {
     try {
       const response = await fetch("/api/account/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify({ name, email, phone, password }),
+        body: JSON.stringify({ name, email, phone, password, confirmPassword, acceptTerms }),
       });
       const data = await response.json();
       if (!response.ok || !data.success) {
         return { success: false, error: data.error || "Registration failed" };
       }
 
-      // Auth.js Credentials deliberately does not persist user records; the
-      // existing account store owns registration while Auth.js owns sign-in.
-      const result = await signIn("credentials", { email, password, redirect: false });
-      if (!result || result.error) {
-        return { success: false, error: "Account created. Please sign in with your new account." };
-      }
-      const refreshed = await update();
-      const registeredUser = refreshed?.user?.id ? (refreshed.user as User) : undefined;
-      return registeredUser
-        ? { success: true, user: registeredUser }
-        : { success: false, error: "Account created. Please sign in with your new account." };
+      // Registration is intentionally separate from authentication. The user
+      // receives a welcome email, then signs in explicitly on the login page.
+      return { success: true, emailSent: data.emailSent === true };
     } catch (error) {
       return { success: false, error: (error as Error).message };
     }
-  }, [update]);
+  }, []);
 
   const logout = useCallback(async () => {
     await signOut({ redirect: false });

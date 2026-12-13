@@ -4,6 +4,10 @@ import { enforceRateLimit } from "@/lib/rateLimit";
 import { createPasswordResetToken, getUserByEmail } from "@/lib/storage";
 import { sendPasswordResetEmail } from "@/lib/orderNotification";
 import { readJsonObject } from "@/lib/requestBody";
+import { normalizeEmail, validateEmail } from "@/lib/accountValidation";
+import { isSmtpConfigured } from "@/lib/mailer";
+
+export const runtime = "nodejs";
 
 const genericResponse = () => NextResponse.json({ success: true, message: "If an account exists for that email, reset instructions will be sent." });
 
@@ -12,8 +16,12 @@ export async function POST(request: Request) {
   if (!limit.allowed) return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } });
   const parsed = await readJsonObject(request, 4 * 1024);
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: parsed.status });
-  const email = typeof parsed.body.email === "string" ? parsed.body.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  const rawEmail = typeof parsed.body.email === "string" ? parsed.body.email : "";
+  const email = normalizeEmail(rawEmail);
+  if (validateEmail(rawEmail)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  if (!isSmtpConfigured()) {
+    return NextResponse.json({ error: "Password reset email is not configured yet. Please contact WATTQILA support." }, { status: 503 });
+  }
 
   try {
     const record = await getUserByEmail(email);

@@ -1,6 +1,7 @@
 import React from "react";
 import { SESSION_MAX_AGE } from "@/lib/session";
 import { isPostgresConfigured, query } from "@/lib/postgres";
+import { isSmtpConfigured } from "@/lib/mailer";
 
 const eyebrow =
   "text-[11px] font-semibold uppercase leading-4 tracking-[0.08em]";
@@ -68,8 +69,8 @@ export default async function AdminSettingsPage() {
     },
     {
       icon: "mark_email_unread",
-      title: "Order follow-up emails",
-      note: "Pending-order email content is ready; sending starts after an email provider is selected and configured.",
+      title: "Account and order emails",
+      note: "Registration confirmation, password reset, and pending-order alerts use Nodemailer over the configured SMTP account.",
       rows: [
         {
           label: "Notification recipient",
@@ -77,11 +78,12 @@ export default async function AdminSettingsPage() {
           tone: "neutral",
         },
         {
-          label: "Email provider",
-          value: process.env.ORDER_EMAIL_PROVIDER || "Choose later",
-          tone: process.env.ORDER_EMAIL_PROVIDER ? "active" : "pending",
+          label: "SMTP delivery",
+          value: isSmtpConfigured() ? "Configured" : "SMTP settings missing",
+          tone: isSmtpConfigured() ? "active" : "pending",
         },
-        { label: "Order email template", value: "Ready", tone: "active" },
+        { label: "Sender account", value: process.env.SMTP_USER || "Not set", tone: process.env.SMTP_USER ? "neutral" : "pending" },
+        { label: "Email templates", value: "Welcome, reset, order alert", tone: "active" },
       ],
     },
   ];

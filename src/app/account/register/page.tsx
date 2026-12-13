@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { normalizeEmail, validateEmail, validateFullName, validateNewPassword, validatePhone } from "@/lib/accountValidation";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -15,7 +16,7 @@ export default function RegisterPage() {
     phone: "",
     password: "",
     confirmPassword: "",
-    acceptTerms: true,
+    acceptTerms: false,
   });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -33,6 +34,15 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    const nameError = validateFullName(formData.name);
+    if (nameError) return setError(nameError);
+    const emailError = validateEmail(formData.email);
+    if (emailError) return setError(emailError);
+    const phoneError = validatePhone(formData.phone);
+    if (phoneError) return setError(phoneError);
+    const passwordError = validateNewPassword(formData.password);
+    if (passwordError) return setError(passwordError);
 
     if (formData.password !== formData.confirmPassword) {
       setError("Passwords do not match");
@@ -54,9 +64,11 @@ export default function RegisterPage() {
     try {
       const res = await register(
         formData.name,
-        formData.email,
+        normalizeEmail(formData.email),
         formData.phone,
-        formData.password
+        formData.password,
+        formData.confirmPassword,
+        formData.acceptTerms,
       );
 
       if (!res.success) {
@@ -65,7 +77,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.push("/account");
+      router.replace(`/account/login?registered=1&welcomeEmail=${res.emailSent ? "sent" : "unavailable"}`);
     } catch {
       setError("An unexpected error occurred during account creation");
       setLoading(false);
@@ -141,15 +153,19 @@ export default function RegisterPage() {
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div>
-                <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                  <label htmlFor="register-name" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
                   Full Name <span className="text-[#4d6700]">Required</span>
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">person</span>
                   <input
                     type="text"
+                    id="register-name"
                     name="name"
                     required
+                    minLength={2}
+                    maxLength={120}
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Tariq Mehmood"
@@ -159,7 +175,7 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                  <label htmlFor="register-phone" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
                   Phone Number <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">Courier Updates</span>
                 </label>
                 <div className="relative flex">
@@ -169,7 +185,11 @@ export default function RegisterPage() {
                   <span className="material-symbols-outlined pointer-events-none absolute left-[calc(4.75rem)] top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">smartphone</span>
                   <input
                     type="tel"
+                    id="register-phone"
                     name="phone"
+                    maxLength={24}
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="300-1234567"
@@ -182,15 +202,20 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                  <label htmlFor="register-email" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
                   Email Address <span className="text-[#4d6700]">Required</span>
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">mail</span>
                   <input
                     type="email"
+                    id="register-email"
                     name="email"
                     required
+                    maxLength={254}
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="tariq@example.com"
@@ -200,17 +225,19 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
-                  Password <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">12+ Characters</span>
+                  <label htmlFor="register-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                  Password <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">12+ characters · 3 character types</span>
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">lock</span>
                   <input
                     type={showPassword ? "text" : "password"}
+                    id="register-password"
                     name="password"
                     required
                     minLength={12}
-                    maxLength={256}
+                    maxLength={128}
+                    autoComplete="new-password"
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
@@ -227,20 +254,23 @@ export default function RegisterPage() {
                     </span>
                   </button>
                 </div>
+                <p className="mt-1.5 text-[11px] leading-4 text-[#6b6e70]">At least 12 characters. Include any 3: lowercase, uppercase, number, or symbol.</p>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
+                  <label htmlFor="register-confirm-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
                   Confirm Password <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">Re-type</span>
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">shield_locked</span>
                   <input
                     type={showConfirmPassword ? "text" : "password"}
+                    id="register-confirm-password"
                     name="confirmPassword"
                     required
                     minLength={12}
-                    maxLength={256}
+                    maxLength={128}
+                    autoComplete="new-password"
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     placeholder="••••••••"

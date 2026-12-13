@@ -1,5 +1,6 @@
 import { Order } from "@/types";
 import { formatPKR } from "@/lib/format";
+import { sendMail, type MailDeliveryResult } from "@/lib/mailer";
 
 export interface PendingOrderEmail {
   subject: string;
@@ -97,67 +98,56 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
   return { subject: `Pending order ${order.id} — customer follow-up`, text, html };
 }
 
-export type OrderNotificationResult = "sent" | "not_configured" | "failed";
+export type OrderNotificationResult = MailDeliveryResult;
 
-/** Sends a short lived password reset link with the same configured mail provider. */
-export async function sendPasswordResetEmail(email: string, name: string, token: string): Promise<OrderNotificationResult> {
-  const provider = process.env.ORDER_EMAIL_PROVIDER;
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ORDER_EMAIL_FROM;
-  const baseUrl = process.env.AUTH_URL || process.env.NEXT_PUBLIC_SITE_URL;
-  if (provider !== "resend" || !apiKey || !from || !baseUrl) return "not_configured";
-
+function getSiteUrl(): URL | null {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL || process.env.AUTH_URL;
+  if (!configured) return null;
   try {
-    const url = new URL(`/account/reset-password?token=${encodeURIComponent(token)}`, baseUrl).toString();
-    const safeName = escapeHtml(name);
-    const safeUrl = escapeHtml(url);
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [email],
-        subject: "Reset your WATTQILA password",
-        text: `Hello ${name},\n\nUse this link to reset your password. It expires in 30 minutes and can be used once:\n${url}\n\nIf you did not request this, ignore this email.`,
-        html: `<p>Hello ${safeName},</p><p>Use the link below to reset your password. It expires in 30 minutes and can be used once.</p><p><a href="${safeUrl}">Reset password</a></p><p>If you did not request this, ignore this email.</p>`,
-      }),
-      signal: AbortSignal.timeout(8_000),
-    });
-    return response.ok ? "sent" : "failed";
+    const url = new URL(configured);
+    if (url.protocol !== "https:" && process.env.NODE_ENV === "production") return null;
+    if (url.protocol !== "https:" && url.hostname !== "localhost") return null;
+    return url;
   } catch {
-    return "failed";
+    return null;
   }
 }
 
-/** Sends a pending-order alert through Resend when server credentials are set. */
+/** Roman Urdu registration confirmation. This does not verify or block login. */
+export async function sendWelcomeEmail(email: string, name: string): Promise<MailDeliveryResult> {
+  const siteUrl = getSiteUrl();
+  if (!siteUrl) return "not_configured";
+  const loginUrl = new URL("/account/login", siteUrl).toString();
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(loginUrl);
+  return sendMail({
+    to: email,
+    subject: "WATTQILA mein aapka account register ho gaya",
+    text: `Assalam-o-alaikum ${name},\n\nWATTQILA par account register karne ka shukriya. Aapka account kamyabi se register ho gaya hai.\n\nAb aap apne email aur password se login karke hamare power stations explore kar sakte hain aur apne orders manage kar sakte hain.\n\nLogin karein: ${loginUrl}\n\nAgar aap ne yeh account khud create nahi kiya, to is email ko nazarandaz karein ya hamari support team se rabta karein.\n\nKhair-andesh,\nWATTQILA Team`,
+    html: `<!doctype html><html lang="ur"><body style="margin:0;background:#f4f6f1;font-family:Arial,sans-serif;color:#191c1b"><main style="max-width:600px;margin:28px auto;padding:32px 28px;background:#fff;border:1px solid #e3e6df;border-radius:16px"><p style="font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#4d6700">WATTQILA</p><h1 style="font-size:24px;line-height:1.35;margin:20px 0 12px">Assalam-o-alaikum ${safeName},</h1><p style="font-size:15px;line-height:1.8">WATTQILA par account register karne ka shukriya. Aapka account kamyabi se register ho gaya hai.</p><p style="font-size:15px;line-height:1.8">Ab aap apne email aur password se login karke hamare power stations explore kar sakte hain aur apne orders manage kar sakte hain.</p><p style="margin:26px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 22px;border-radius:8px;background:#bcf511;color:#151f00;text-decoration:none;font-weight:bold">WATTQILA par login karein</a></p><p style="font-size:13px;line-height:1.7;color:#626762">Agar aap ne yeh account khud create nahi kiya, to is email ko nazarandaz karein ya hamari support team se rabta karein.</p><p style="font-size:14px;line-height:1.8;margin-top:28px">Khair-andesh,<br><strong>WATTQILA Team</strong></p></main></body></html>`,
+  });
+}
+
+/** Sends a short-lived, single-use password reset link through configured SMTP. */
+export async function sendPasswordResetEmail(email: string, name: string, token: string): Promise<MailDeliveryResult> {
+  const siteUrl = getSiteUrl();
+  if (!siteUrl) return "not_configured";
+  const resetUrl = new URL(`/account/reset-password?token=${encodeURIComponent(token)}`, siteUrl).toString();
+  const safeName = escapeHtml(name);
+  const safeUrl = escapeHtml(resetUrl);
+  return sendMail({
+    to: email,
+    subject: "WATTQILA password reset link",
+    text: `Assalam-o-alaikum ${name},\n\nAapke WATTQILA account ke liye password reset ki request mili hai. Naya password set karne ke liye is link par click karein. Yeh link 30 minute tak valid hai aur sirf ek martaba use ho sakta hai:\n${resetUrl}\n\nAgar aap ne yeh request nahi ki, to is email ko nazarandaz karein. Aapka maujooda password tab tak nahi badlega jab tak aap reset link use na karein.\n\nKhair-andesh,\nWATTQILA Team`,
+    html: `<!doctype html><html lang="ur"><body style="margin:0;background:#f4f6f1;font-family:Arial,sans-serif;color:#191c1b"><main style="max-width:600px;margin:28px auto;padding:32px 28px;background:#fff;border:1px solid #e3e6df;border-radius:16px"><p style="font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#4d6700">WATTQILA ACCOUNT SECURITY</p><h1 style="font-size:24px;line-height:1.35;margin:20px 0 12px">Assalam-o-alaikum ${safeName},</h1><p style="font-size:15px;line-height:1.8">Aapke WATTQILA account ke liye password reset ki request mili hai. Naya password set karne ke liye neeche diye gaye button par click karein.</p><p style="margin:26px 0"><a href="${safeUrl}" style="display:inline-block;padding:13px 22px;border-radius:8px;background:#bcf511;color:#151f00;text-decoration:none;font-weight:bold">Naya password set karein</a></p><p style="font-size:13px;line-height:1.7;color:#626762">Yeh link 30 minute tak valid hai aur sirf ek martaba use ho sakta hai. Agar aap ne yeh request nahi ki, to is email ko nazarandaz karein. Aapka maujooda password tab tak nahi badlega jab tak aap reset link use na karein.</p><p style="font-size:14px;line-height:1.8;margin-top:28px">Khair-andesh,<br><strong>WATTQILA Team</strong></p></main></body></html>`,
+  });
+}
+
+/** Sends a pending-order alert to the configured operations inbox. */
 export async function sendPendingOrderEmail(order: Order): Promise<OrderNotificationResult> {
-  const provider = process.env.ORDER_EMAIL_PROVIDER;
-  const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.ORDER_NOTIFICATION_EMAIL;
-  const from = process.env.ORDER_EMAIL_FROM;
+  const recipient = process.env.ORDER_NOTIFICATION_EMAIL?.trim();
+  if (!recipient) return "not_configured";
 
-  if (provider !== "resend" || !apiKey || !recipient || !from) return "not_configured";
-
-  try {
-    const email = buildPendingOrderEmail(order);
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-      }),
-      signal: AbortSignal.timeout(8_000),
-    });
-
-    return response.ok ? "sent" : "failed";
-  } catch {
-    return "failed";
-  }
+  const email = buildPendingOrderEmail(order);
+  return sendMail({ to: recipient, ...email });
 }

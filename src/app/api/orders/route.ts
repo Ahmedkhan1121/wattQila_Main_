@@ -22,6 +22,8 @@ import {
   updateOrder,
 } from "@/lib/storage";
 
+export const runtime = "nodejs";
+
 function error(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
 }
