@@ -111,7 +111,8 @@ test("admin product CRUD updates PostgreSQL and the storefront", async ({ page }
   await page.getByRole("button", { name: /add photo/i }).click();
   await uploadProductImage(page, "Choose an additional product photo", ecoflowImage);
   await page.getByPlaceholder("What does this image show?").nth(2).fill("Product Dimensions");
-  await page.getByLabel("Price (PKR)").fill("19999");
+  // This price intentionally exceeds the old PKR 450,000 storefront cap.
+  await page.getByLabel("Price (PKR)").fill("500000");
   await page.getByLabel("Battery Capacity (Wh)").fill("500");
   await page.getByLabel("Status").selectOption("Published");
   await page.getByRole("button", { name: "Create Product" }).click();

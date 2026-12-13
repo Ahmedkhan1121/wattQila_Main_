@@ -13,7 +13,13 @@ import {
 export default function PowerStationsPage() {
   const { products, loading: loadingProducts } = useProducts();
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [maxPrice, setMaxPrice] = useState(450000);
+  // Keep the default price range wide enough for every active catalogue item.
+  // Admins can add products above the former hard-coded PKR 450,000 ceiling.
+  const maxPriceLimit = Math.max(
+    450_000,
+    Math.ceil(Math.max(0, ...products.map((product) => product.price)) / 1_000) * 1_000
+  );
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [selectedCapacities, setSelectedCapacities] = useState<string[]>([
     "compact",
     "medium",
@@ -67,9 +73,10 @@ export default function PowerStationsPage() {
   const handleCapacityToggle = (val: string) => toggleInList(val, setSelectedCapacities);
 
   const filteredProducts = useMemo(() => {
+    const effectiveMaxPrice = maxPrice ?? maxPriceLimit;
     return products.filter((product) => {
       // Price filter
-      if (product.price > maxPrice) return false;
+      if (product.price > effectiveMaxPrice) return false;
 
       // Capacity filter
       let capGroup = "compact";
@@ -120,7 +127,7 @@ export default function PowerStationsPage() {
       }
       return 0;
     });
-  }, [products, selectedCategory, maxPrice, selectedCapacities, selectedOutputs, selectedUseCases, sortBy, recommendedProduct]);
+  }, [products, selectedCategory, maxPrice, maxPriceLimit, selectedCapacities, selectedOutputs, selectedUseCases, sortBy, recommendedProduct]);
 
   const specProducts = useMemo(
     () =>
@@ -132,7 +139,7 @@ export default function PowerStationsPage() {
 
   const resetFilters = () => {
     setSelectedCategory("all");
-    setMaxPrice(450000);
+    setMaxPrice(null);
     setSelectedCapacities(["compact", "medium", "large"]);
     setSelectedOutputs(["under-1000", "1000-2000", "over-2000"]);
     setSelectedUseCases(["home", "portable", "solar", "heavy"]);
@@ -516,22 +523,22 @@ export default function PowerStationsPage() {
                     Price Range
                   </h3>
                   <span className="text-xs font-bold text-[#4d6700]">
-                    PKR {maxPrice.toLocaleString()}
+                    PKR {(maxPrice ?? maxPriceLimit).toLocaleString()}
                   </span>
                 </div>
                 <input
                   type="range"
                   aria-label="Maximum price in PKR"
                   min="55000"
-                  max="450000"
-                  step="10000"
-                  value={maxPrice}
+                  max={maxPriceLimit}
+                  step="1000"
+                  value={maxPrice ?? maxPriceLimit}
                   onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
                   className="w-full h-2 bg-[#e2e3e0] rounded-lg appearance-none cursor-pointer accent-[#17191b]"
                 />
                 <div className="flex justify-between text-[10px] text-[#6b6e70] mt-1">
                   <span>PKR 55k</span>
-                  <span>PKR 450k</span>
+                  <span>PKR {(maxPriceLimit / 1_000).toLocaleString()}k</span>
                 </div>
               </div>
 
