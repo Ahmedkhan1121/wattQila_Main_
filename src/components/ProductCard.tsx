@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
+import { slugify } from "@/lib/validation";
 
 interface ProductCardProps {
   product: Product;
@@ -28,7 +29,7 @@ export default function ProductCard({
 }: ProductCardProps) {
   const { addToCart } = useCart();
   const isHomepage = variant === "homepage";
-  const detailHref = `/power-stations/${product.slug}`;
+  const detailHref = `/power-stations/${slugify(product.slug)}`;
 
   return (
     <article

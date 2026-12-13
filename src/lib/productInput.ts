@@ -66,7 +66,9 @@ export function parseProductInput(body: unknown):
   const imagePublicIds = parseParallelStrings(data.imagePublicIds, images.length, 140, isCloudinaryProductId);
   if (!imagePublicIds) return { ok: false, error: "Image uploads are invalid" };
 
-  const slug = asTrimmedString(data.slug, 120) || slugify(productName);
+  // Slugs become URL path segments. Normalize values typed by admins so spaces,
+  // repeated separators, and punctuation cannot produce fragile storefront URLs.
+  const slug = slugify(asTrimmedString(data.slug, 120) || productName);
   if (!slug) return { ok: false, error: "A valid slug is required" };
 
   return {
@@ -117,7 +119,7 @@ export function parseProductPatch(body: unknown):
     if (!input.productName) return { ok: false, error: "Product name cannot be empty" };
   }
   if (data.slug !== undefined) {
-    input.slug = asTrimmedString(data.slug, 120) || slugify(input.productName ?? "");
+    input.slug = slugify(asTrimmedString(data.slug, 120) || input.productName || "");
     if (!input.slug) return { ok: false, error: "Slug cannot be empty" };
   }
   if (data.price !== undefined) {

@@ -3,6 +3,7 @@ import { formatPKR } from "@/lib/format";
 import { mutateJson, readJson } from "@/lib/jsonStore";
 import { Product, ProductRecord, ProductStatus } from "@/types";
 import { inTransaction, isPostgresConfigured, isProductionRuntime, isUniqueViolation, query as pgQuery } from "@/lib/postgres";
+import { slugify } from "@/lib/validation";
 
 /**
  * Product catalogue repository.
@@ -248,13 +249,20 @@ export async function getProductRecordBySlug(
 ): Promise<ProductRecord | null> {
   if (isPostgresConfigured()) {
     const result = await pgQuery<{ data: ProductRecord }>("SELECT data FROM products WHERE slug=$1 OR id=$1 LIMIT 1", [slug]);
-    if (!result.rows[0]) return null;
-    const [record] = await hydrateProductImages([result.rows[0].data]);
-    return record;
+    if (result.rows[0]) {
+      const [record] = await hydrateProductImages([result.rows[0].data]);
+      return record;
+    }
+    // Legacy admin entries may have been saved with spaces or punctuation in
+    // their slugs. Resolve their normalized URL aliases without changing data.
+    const records = await getProductRecords();
+    return records.find((item) => slugify(item.slug) === slugify(slug)) ?? null;
   }
   if (isProductionRuntime()) throw new Error("DATABASE_URL is required in production.");
   const records = await getProductRecords();
-  return records.find((item) => item.slug === slug || item.id === slug) ?? null;
+  return records.find((item) => item.slug === slug || item.id === slug)
+    ?? records.find((item) => slugify(item.slug) === slugify(slug))
+    ?? null;
 }
 
 /** Public product lookup. Pending drafts and archived items never render on the storefront. */

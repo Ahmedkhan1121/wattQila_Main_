@@ -10,6 +10,14 @@ const base = {
 };
 
 describe("product image metadata validation", () => {
+  it("normalizes admin-provided slugs into safe storefront URL segments", () => {
+    const created = parseProductInput({ ...base, slug: "Delta 3 Ultra  3600W!" });
+    expect(created.ok && created.input.slug).toBe("delta-3-ultra-3600w");
+
+    const updated = parseProductPatch({ slug: "Delta 3 Ultra  3600W!" });
+    expect(updated.ok && updated.input.slug).toBe("delta-3-ultra-3600w");
+  });
+
   it("keeps optional captions and Cloudinary IDs in their image order", () => {
     const result = parseProductInput({
       ...base,
