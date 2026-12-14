@@ -6,7 +6,49 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
-import { expansionPrice } from "@/data/products";
+import { expansionPrice, PRODUCTS } from "@/data/products";
+import { Product } from "@/types";
+
+function CheckoutProductImage({
+  product,
+}: {
+  product: Product;
+}) {
+  const [src, setSrc] = useState(product.image);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(product.image);
+    setFailed(false);
+  }, [product.id, product.image]);
+
+  const catalogImage = PRODUCTS.find((item) => item.id === product.id)?.image;
+
+  if (failed) {
+    return (
+      <span
+        aria-label={`${product.name} image unavailable`}
+        className="material-symbols-outlined text-2xl text-[#7a7d78]"
+      >
+        inventory_2
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={product.name}
+      width={60}
+      height={60}
+      className="max-h-full max-w-full object-contain"
+      onError={() => {
+        if (catalogImage && src !== catalogImage) setSrc(catalogImage);
+        else setFailed(true);
+      }}
+    />
+  );
+}
 
 const CITY_PROVINCE: Record<string, string> = {
   Karachi: "Sindh",
@@ -75,10 +117,11 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (
       !formData.fullName.trim() ||
-      (user?.phone || "").replace(/\D/g, "").length < 7 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) ||
+      formData.phone.replace(/\D/g, "").length < 7 ||
       !formData.address.trim()
     ) {
-      setError("Please complete your address and add a valid WhatsApp number in your profile.");
+      setError("Please enter your name, a valid email and WhatsApp number, and your address.");
       return;
     }
     setError(null);
@@ -114,6 +157,7 @@ export default function CheckoutPage() {
           shipping: {
             fullName: formData.fullName,
             email: formData.email,
+            phone: formData.phone,
             city: formData.city,
             address: formData.address,
             province: formData.province,
@@ -242,13 +286,7 @@ export default function CheckoutPage() {
             className="flex items-center gap-3 border-b border-[#c5c6ca]/20 pb-3"
           >
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-[#c5c6ca]/30 bg-[#f9faf7] p-1">
-              <Image
-                src={item.product.image}
-                alt={item.product.name}
-                width={60}
-                height={60}
-                className="max-h-full max-w-full object-contain"
-              />
+              <CheckoutProductImage product={item.product} />
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12px] font-semibold text-[#191c1b]">{item.product.name}</p>
@@ -411,7 +449,7 @@ export default function CheckoutPage() {
               <div className="lg:col-span-8">
                 {step === 1 ? (
                   <form onSubmit={handleNextStep} className="space-y-6">
-                    {/* Account contact */}
+                    {/* Order contact details are saved to this order only. */}
                     <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
                       <div className="flex items-center gap-3 border-b border-[#c5c6ca]/30 pb-4">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-[12px] font-bold text-white">1</span>
@@ -419,12 +457,21 @@ export default function CheckoutPage() {
                         <span className="ml-auto text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Step 1 of 2</span>
                       </div>
 
-                      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Customer</p><p className="mt-1 break-words text-sm font-semibold text-[#191c1b]">{user.name}</p></div>
-                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Email</p><p className="mt-1 break-all text-sm font-semibold text-[#191c1b]">{user.email}</p></div>
-                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">WhatsApp</p><p className="mt-1 break-words text-sm font-semibold text-[#191c1b]">{user.phone || "Add a number in your profile"}</p></div>
+                      <p className="mt-4 text-xs text-[#6b6e70]">These details are for this order only. Editing them here will not change your account profile.</p>
+                      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="checkout-fullName" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Full name</label>
+                          <input id="checkout-fullName" name="fullName" type="text" required maxLength={120} autoComplete="name" value={formData.fullName} onChange={handleChange} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white" />
+                        </div>
+                        <div>
+                          <label htmlFor="checkout-email" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Email</label>
+                          <input id="checkout-email" name="email" type="email" required maxLength={254} autoComplete="email" value={formData.email} onChange={handleChange} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white" />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label htmlFor="checkout-phone" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">WhatsApp / phone number</label>
+                          <input id="checkout-phone" name="phone" type="tel" required maxLength={24} autoComplete="tel" value={formData.phone} onChange={handleChange} placeholder="03XX XXXXXXX" className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white" />
+                        </div>
                       </div>
-                      <Link href="/account#profile" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-[#4d6700] underline underline-offset-2">Manage account details</Link>
                     </section>
 
                     {/* Address */}

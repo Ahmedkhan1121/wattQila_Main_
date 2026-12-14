@@ -53,6 +53,17 @@ export default function CustomerAccountPage() {
     }
   }, [user, isAuthenticated, isLoading, router]);
 
+  useEffect(() => {
+    if (!user || window.location.hash !== "#contact-address") return;
+    setIsEditingAddress(true);
+    window.setTimeout(() => {
+      document.getElementById("contact-address")?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 50);
+  }, [user]);
+
   const handleSaveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
@@ -376,7 +387,7 @@ export default function CustomerAccountPage() {
 
               {/* Address + warranty */}
               <div className="grid gap-6 lg:grid-cols-12">
-                <div className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 lg:col-span-6 sm:p-7">
+                <div id="contact-address" className="scroll-mt-24 rounded-xl border border-[#c5c6ca]/40 bg-white p-5 lg:col-span-6 sm:p-7">
                   <div className="flex items-center justify-between border-b border-[#c5c6ca]/30 pb-3">
                     <h2 className="text-[16px] font-semibold text-[#191c1b]">Default Contact Address</h2>
                     <button

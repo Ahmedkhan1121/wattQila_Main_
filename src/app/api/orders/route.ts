@@ -88,17 +88,17 @@ export async function POST(request: Request) {
   }
   const customer = await getUserById(session.sub);
   if (!customer) return error("Customer account not found", 401);
-  const customerPhone = customer.phone?.trim() || "";
-  if (customerPhone.replace(/\D/g, "").length < 7) {
-    return error("Add a valid phone/WhatsApp number in your profile before checkout", 400);
-  }
-
   if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 20) {
     return error("A cart with 1 to 20 items is required", 400);
   }
-  const email = customer.email.trim();
+  const orderName = typeof shipping?.fullName === "string" ? shipping.fullName.trim() : "";
+  const email = typeof shipping?.email === "string" ? shipping.email.trim().toLowerCase() : "";
+  const orderPhone = typeof shipping?.phone === "string" ? shipping.phone.trim() : "";
   if (
     !shipping ||
+    !orderName ||
+    !email ||
+    !orderPhone ||
     typeof shipping.city !== "string" ||
     !shipping.city.trim() ||
     typeof shipping.address !== "string" ||
@@ -107,8 +107,9 @@ export async function POST(request: Request) {
     return error("A contact address is required", 400);
   }
   if (
-    customer.name.trim().length > 120 || email.length > 254 ||
+    orderName.length > 120 || email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    orderPhone.replace(/\D/g, "").length < 7 || orderPhone.length > 24 ||
     shipping.address.trim().length > 300 || shipping.city.trim().length > 80 ||
     typeof shipping.province !== "string" || shipping.province.length > 80 ||
     (shipping.postalCode !== undefined && (typeof shipping.postalCode !== "string" || shipping.postalCode.length > 30))
@@ -116,7 +117,7 @@ export async function POST(request: Request) {
     return error("One or more contact address fields exceed the allowed format or length", 400);
   }
 
-  const whatsapp = customerPhone;
+  const whatsapp = orderPhone;
 
   // Never trust client-supplied prices: resolve every line item from the catalog.
   const catalog = await listProducts();
@@ -194,12 +195,12 @@ export async function POST(request: Request) {
     total: subtotal - discount,
     shipping: {
       ...shipping,
-      fullName: customer.name,
-      email: customer.email,
+      fullName: orderName,
+      email,
       address: shipping.address.trim(),
       city: shipping.city.trim(),
       province: shipping.province.trim(),
-      phone: customerPhone,
+      phone: orderPhone,
       postalCode: shipping.postalCode?.trim(),
     },
     paymentMethod,
