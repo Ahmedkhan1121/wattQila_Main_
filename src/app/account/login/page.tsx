@@ -44,24 +44,8 @@ export default function LoginPage() {
         return;
       }
 
-      const requested = new URLSearchParams(window.location.search).get("next");
-      const safeNext =
-        requested &&
-        requested.startsWith("/") &&
-        !requested.startsWith("//") &&
-        (requested.startsWith("/admin")
-          ? res.user?.role === "admin"
-          : true)
-          ? requested
-          : null;
-
-      if (safeNext) {
-        router.push(safeNext);
-      } else if (res.user?.role === "admin") {
-        router.push("/admin/dashboard");
-      } else {
-        router.push("/account");
-      }
+      router.replace("/");
+      router.refresh();
     } catch {
       setError("An unexpected error occurred");
       setLoading(false);

@@ -25,7 +25,7 @@ export function validatePhone(value: string): string | null {
 }
 
 export function validateNewPassword(value: string): string | null {
-  if (value.length < 12 || value.length > 128) return "Password must be 12–128 characters long.";
+  if (value.length < 8 || value.length > 30) return "Password must be 8–30 characters long.";
   if (/[\u0000-\u001f\u007f]/.test(value)) return "Password cannot contain control characters.";
   const requirements = [/[a-z]/.test(value), /[A-Z]/.test(value), /\d/.test(value), /[^A-Za-z0-9\s]/.test(value)];
   if (requirements.filter(Boolean).length < 3) {

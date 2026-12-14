@@ -165,12 +165,12 @@ export default function ResetPasswordPage() {
                     </div>
                   </div> : <>
                     <div>
-                      <label htmlFor="new-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">New password (12–128 characters)</label>
-                      <input id="new-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={(e) => setPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
+                      <label htmlFor="new-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">New password (8–30 characters)</label>
+                      <input id="new-password" type="password" autoComplete="new-password" required minLength={8} maxLength={30} value={password} onChange={(e) => setPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
                     </div>
                     <div>
                       <label htmlFor="confirm-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">Confirm new password</label>
-                      <input id="confirm-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
+                      <input id="confirm-password" type="password" autoComplete="new-password" required minLength={8} maxLength={30} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[15px] text-[#191c1b] outline-none focus:border-[#000000] focus:bg-white" />
                     </div>
                   </>}
                   {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}

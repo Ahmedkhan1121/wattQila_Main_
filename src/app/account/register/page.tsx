@@ -49,11 +49,6 @@ export default function RegisterPage() {
       return;
     }
 
-    if (formData.password.length < 12) {
-      setError("Password must be at least 12 characters long");
-      return;
-    }
-
     if (!formData.acceptTerms) {
       setError("You must accept the WattQila hardware warranty and service terms.");
       return;
@@ -231,7 +226,7 @@ export default function RegisterPage() {
 
               <div>
                   <label htmlFor="register-password" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
-                  Password <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">12+ characters · 3 character types</span>
+                  Password <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">8–30 characters · 3 character types</span>
                 </label>
                 <div className="relative">
                   <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#75777a]">lock</span>
@@ -240,8 +235,8 @@ export default function RegisterPage() {
                     id="register-password"
                     name="password"
                     required
-                    minLength={12}
-                    maxLength={128}
+                    minLength={8}
+                    maxLength={30}
                     autoComplete="new-password"
                     value={formData.password}
                     onChange={handleChange}
@@ -259,7 +254,7 @@ export default function RegisterPage() {
                     </span>
                   </button>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-4 text-[#6b6e70]">At least 12 characters. Include any 3: lowercase, uppercase, number, or symbol.</p>
+                <p className="mt-1.5 text-[11px] leading-4 text-[#6b6e70]">Use 8–30 characters and include any 3: lowercase, uppercase, number, or symbol.</p>
               </div>
 
               <div>
@@ -273,8 +268,8 @@ export default function RegisterPage() {
                     id="register-confirm-password"
                     name="confirmPassword"
                     required
-                    minLength={12}
-                    maxLength={128}
+                    minLength={8}
+                    maxLength={30}
                     autoComplete="new-password"
                     value={formData.confirmPassword}
                     onChange={handleChange}
