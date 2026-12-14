@@ -11,7 +11,6 @@ import {
 } from "@/lib/orderToken";
 import { canAccessOrder } from "@/lib/orderAccess";
 import { validateSlipDataUrl } from "@/lib/uploads";
-import { sendPendingOrderEmail } from "@/lib/orderNotification";
 import { enforceRateLimit } from "@/lib/rateLimit";
 import { readJsonObject } from "@/lib/requestBody";
 import {
@@ -20,7 +19,10 @@ import {
   getOrdersByCustomer,
   createOrder,
   updateOrder,
+  getUserById,
+  transitionOrderStatus,
 } from "@/lib/storage";
+import { normalizeOrderStatus, WORKFLOW_ORDER_STATUSES } from "@/lib/orderWorkflow";
 
 export const runtime = "nodejs";
 
@@ -31,16 +33,13 @@ function error(message: string, status: number) {
 /**
  * Public tracking by order ID must not disclose the customer's address,
  * contact details, payment reference or internal notes. Order IDs are short
- * and enumerable, so unauthenticated lookups only receive shipment progress.
+ * and enumerable, so unauthenticated lookups only receive order status.
  */
 function toTrackingSummary(order: Order) {
   return {
     id: order.id,
     createdAt: order.createdAt,
-    status: order.status,
-    estimatedDelivery: order.estimatedDelivery,
-    courierName: order.courierName,
-    trackingNumber: order.trackingNumber,
+    status: normalizeOrderStatus(order).status,
     items: order.items.map((item) => ({
       name: item.name,
       price: item.price,
@@ -83,40 +82,41 @@ export async function POST(request: Request) {
 
   const rawItems = body.items;
   const shipping = body.shipping as Order["shipping"] | undefined;
+  const session = await getSession();
+  if (!session || session.role !== "customer") {
+    return error("Please sign in or register before placing an order", 401);
+  }
+  const customer = await getUserById(session.sub);
+  if (!customer) return error("Customer account not found", 401);
+  const customerPhone = customer.phone?.trim() || "";
+  if (customerPhone.replace(/\D/g, "").length < 7) {
+    return error("Add a valid phone/WhatsApp number in your profile before checkout", 400);
+  }
 
   if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 20) {
     return error("A cart with 1 to 20 items is required", 400);
   }
-  const email = shipping && typeof shipping.email === "string" ? shipping.email.trim() : "";
+  const email = customer.email.trim();
   if (
     !shipping ||
-    typeof shipping.fullName !== "string" ||
-    !shipping.fullName.trim() ||
-    typeof shipping.email !== "string" ||
     typeof shipping.city !== "string" ||
     !shipping.city.trim() ||
     typeof shipping.address !== "string" ||
     !shipping.address.trim()
   ) {
-    return error("A complete shipping address is required", 400);
+    return error("A contact address is required", 400);
   }
   if (
-    shipping.fullName.trim().length > 120 || email.length > 254 ||
-    (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
+    customer.name.trim().length > 120 || email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     shipping.address.trim().length > 300 || shipping.city.trim().length > 80 ||
-    typeof shipping.phone !== "string" || shipping.phone.length > 40 ||
     typeof shipping.province !== "string" || shipping.province.length > 80 ||
-    (shipping.postalCode !== undefined && (typeof shipping.postalCode !== "string" || shipping.postalCode.length > 30)) ||
-    (shipping.deliveryNotes !== undefined && (typeof shipping.deliveryNotes !== "string" || shipping.deliveryNotes.length > 500))
+    (shipping.postalCode !== undefined && (typeof shipping.postalCode !== "string" || shipping.postalCode.length > 30))
   ) {
-    return error("One or more shipping fields exceed the allowed format or length", 400);
+    return error("One or more contact address fields exceed the allowed format or length", 400);
   }
 
-  const whatsapp =
-    typeof body.whatsapp === "string" ? body.whatsapp.trim().slice(0, 40) : "";
-  if (whatsapp.replace(/\D/g, "").length < 10) {
-    return error("A valid WhatsApp number is required", 400);
-  }
+  const whatsapp = customerPhone;
 
   // Never trust client-supplied prices: resolve every line item from the catalog.
   const catalog = await listProducts();
@@ -183,46 +183,34 @@ export async function POST(request: Request) {
     return error("Invalid payment slip image", 400);
   }
 
-  const deliveryDate = new Date();
-  deliveryDate.setDate(deliveryDate.getDate() + 3);
-
-  const session = await getSession(); // guest checkout is allowed
-
   const newOrder: Order = {
     id: `WQ-${randomInt(100000, 1000000)}`,
     createdAt: new Date().toISOString(),
-    status: "Pending Verification",
+    status: "Pending",
     items,
     subtotal,
-    shippingFee: 0, // Free nationwide delivery across Pakistan
+    shippingFee: 0,
     discount,
     total: subtotal - discount,
     shipping: {
       ...shipping,
-      fullName: shipping.fullName.trim(),
-      email,
+      fullName: customer.name,
+      email: customer.email,
       address: shipping.address.trim(),
       city: shipping.city.trim(),
       province: shipping.province.trim(),
-      phone: shipping.phone.trim(),
+      phone: customerPhone,
       postalCode: shipping.postalCode?.trim(),
-      deliveryNotes: shipping.deliveryNotes?.trim(),
     },
     paymentMethod,
     paymentReference:
       typeof body.paymentReference === "string" ? body.paymentReference.slice(0, 120) : undefined,
     slipUrl: slipUrl || undefined,
     whatsapp,
-    userId: session?.sub, // derive from the signed session, never from the body
-    estimatedDelivery: deliveryDate.toLocaleDateString("en-PK", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }),
+    userId: session.sub,
     history: [
       {
-        status: "Pending Verification",
+        status: "Pending",
         timestamp: new Date().toISOString(),
         note: "Order placed; waiting for customer confirmation.",
       },
@@ -231,17 +219,12 @@ export async function POST(request: Request) {
 
   try {
     const savedOrder = await createOrder(newOrder);
-    const notificationStatus = await sendPendingOrderEmail(savedOrder);
-    if (notificationStatus !== "sent") {
-      console.warn(`Pending-order email ${notificationStatus} for ${savedOrder.id}`);
-    }
     const response = NextResponse.json({
       success: true,
       message: "Order placed successfully",
       order: savedOrder,
-      notificationStatus,
     });
-    // Lets the guest who placed this order confirm, upload a slip and cancel it
+    // Lets the signed-in customer who placed this order confirm or cancel it
     // without exposing those actions to anyone who merely guesses the order ID.
     response.cookies.set(
       orderCookieName(savedOrder.id),
@@ -263,7 +246,7 @@ export async function GET(request: Request) {
     const session = await getSession();
 
     // Order-ID lookup stays available to guests, but only as a redacted
-    // shipment summary. Full details require either a matching contact detail
+    // limited order summary. Full details require either a matching contact detail
     // or an authenticated session that owns the order.
     if (id) {
       const order = await getOrderById(id);
@@ -271,12 +254,13 @@ export async function GET(request: Request) {
 
       const verified = await canAccessOrder(order);
 
+      const normalized = normalizeOrderStatus(order);
       return NextResponse.json({
         order: verified
           ? session?.role === "admin"
-            ? order
-            : toCustomerOrder(order)
-          : toTrackingSummary(order),
+            ? normalized
+            : toCustomerOrder(normalized)
+          : toTrackingSummary(normalized),
       });
     }
 
@@ -290,20 +274,20 @@ export async function GET(request: Request) {
     if (session.role === "admin") {
       if (email || phone || userId) {
         return NextResponse.json({
-          orders: await getOrdersByCustomer({
+          orders: (await getOrdersByCustomer({
             email: email || undefined,
             phone: phone || undefined,
             userId: userId || undefined,
-          }),
+          })).map(normalizeOrderStatus),
         });
       }
-      return NextResponse.json({ orders: await getOrders() });
+      return NextResponse.json({ orders: (await getOrders()).map(normalizeOrderStatus) });
     }
 
     // Customers can only see orders tied to their account. Matching by email
     // would also expose guest orders placed with the same address.
     const ownOrders = await getOrdersByCustomer({ userId: session.sub });
-    return NextResponse.json({ orders: ownOrders.map(toCustomerOrder) });
+    return NextResponse.json({ orders: ownOrders.map((order) => toCustomerOrder(normalizeOrderStatus(order))) });
   } catch (err) {
     return handleAuthError(err);
   }
@@ -320,23 +304,21 @@ export async function PATCH(request: Request) {
     const id = typeof body.id === "string" ? body.id : "";
     if (!id) return error("Order ID is required", 400);
 
-    const validStatuses = [
-      "Pending Verification",
-      "Processing",
-      "Dispatched",
-      "Delivered",
-      "Confirmed",
-      "Done",
-      "Cancelled",
-    ];
-    if (typeof body.status === "string" && !validStatuses.includes(body.status)) {
+    if (typeof body.status === "string" && !WORKFLOW_ORDER_STATUSES.includes(body.status as (typeof WORKFLOW_ORDER_STATUSES)[number])) {
       return error("Invalid order status", 400);
     }
 
+    if (typeof body.status === "string") {
+      const result = await transitionOrderStatus(id, body.status as (typeof WORKFLOW_ORDER_STATUSES)[number], {
+        adminNotes: typeof body.adminNotes === "string" ? body.adminNotes.slice(0, 500) : undefined,
+        note: `Admin changed order status to ${body.status}`,
+      });
+      if (!result.order) return error("Order not found", 404);
+      if (result.conflict) return error("This order cannot move to that status", 409);
+      return NextResponse.json({ success: true, message: "Order status updated", order: normalizeOrderStatus(result.order) });
+    }
+
     const updated = await updateOrder(id, {
-      ...(typeof body.status === "string" && { status: body.status as Order["status"] }),
-      ...(typeof body.trackingNumber === "string" && { trackingNumber: body.trackingNumber.slice(0, 120) }),
-      ...(typeof body.courierName === "string" && { courierName: body.courierName.slice(0, 120) }),
       ...(typeof body.adminNotes === "string" && { adminNotes: body.adminNotes.slice(0, 500) }),
     });
 
@@ -345,7 +327,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Order updated successfully",
-      order: updated,
+      order: normalizeOrderStatus(updated),
     });
   } catch (err) {
     return handleAuthError(err);

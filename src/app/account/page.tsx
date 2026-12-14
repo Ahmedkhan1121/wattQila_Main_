@@ -19,6 +19,7 @@ export default function CustomerAccountPage() {
     address: "",
     postalCode: "",
   });
+  const [profilePhone, setProfilePhone] = useState("");
   const [addressSaved, setAddressSaved] = useState(false);
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function CustomerAccountPage() {
           postalCode: user.defaultShipping?.postalCode || "",
         })
       );
+      setProfilePhone(user.phone || "");
 
       // Fetch customer orders (the API now scopes results to the session user)
       fetch(`/api/orders?email=${encodeURIComponent(user.email)}`)
@@ -55,6 +57,7 @@ export default function CustomerAccountPage() {
     e.preventDefault();
     if (!user) return;
     const ok = await updateProfile({
+      phone: profilePhone.trim(),
       defaultShipping: {
         fullName: user.name,
         email: user.email,
@@ -89,7 +92,7 @@ export default function CustomerAccountPage() {
   const latestOrder = orders.length > 0 ? orders[0] : null;
   const activeShipments = orders.filter((o) => {
     const status = String(o.status).toLowerCase();
-    return status !== "delivered" && status !== "cancelled";
+    return status !== "completed" && status !== "cancelled";
   }).length;
   const registeredSystems = orders.reduce(
     (total, order) => total + (order.items?.length || 0),
@@ -143,7 +146,7 @@ export default function CustomerAccountPage() {
                       { icon: "grid_view", label: "Overview", href: "/account", active: true },
                       { icon: "inventory_2", label: "My Orders", href: "/account/orders" },
                       { icon: "favorite", label: "My Wishlist" },
-                      { icon: "pin_drop", label: "My Addresses" },
+                      { icon: "pin_drop", label: "My Contact Details" },
                       { icon: "receipt_long", label: "My Invoices" },
                       { icon: "support_agent", label: "Support", href: "/contact" },
                       { icon: "account_circle", label: "My Profile" },
@@ -193,7 +196,7 @@ export default function CustomerAccountPage() {
             <section className="space-y-8 lg:col-span-10">
               {/* Mobile tab strip */}
               <div className="scrollbar-none -mx-margin-mobile flex gap-2 overflow-x-auto px-margin-mobile pb-1 lg:hidden">
-                {["Overview", "Orders", "Tracking", "Wishlist", "Addresses", "Invoices", "Support", "Profile"].map(
+                {["Overview", "Orders", "Order Status", "Wishlist", "Addresses", "Invoices", "Support", "Profile"].map(
                   (tab, idx) => (
                     <span
                       key={tab}
@@ -245,7 +248,7 @@ export default function CustomerAccountPage() {
                     href="/account/orders"
                     className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-[#000000] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#1a1c1e]"
                   >
-                    <span className="material-symbols-outlined text-[18px]">local_shipping</span>
+                    <span className="material-symbols-outlined text-[18px]">receipt_long</span>
                     My Orders ({orders.length})
                   </Link>
                   {user.role === "admin" && (
@@ -271,9 +274,9 @@ export default function CustomerAccountPage() {
               {/* Stat cards */}
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {[
-                  { icon: "inventory_2", label: "Total Orders", value: String(orders.length).padStart(2, "0"), note: "Lifetime deployed" },
-                  { icon: "local_shipping", label: "Active Shipments", value: String(activeShipments).padStart(2, "0"), note: "Live in transit" },
-                  { icon: "favorite", label: "Registered Systems", value: String(registeredSystems).padStart(2, "0"), note: "Hardware units tracked" },
+                  { icon: "inventory_2", label: "Total Orders", value: String(orders.length).padStart(2, "0"), note: "Lifetime orders" },
+                  { icon: "receipt_long", label: "Active Orders", value: String(activeShipments).padStart(2, "0"), note: "Awaiting completion" },
+                  { icon: "favorite", label: "Registered Systems", value: String(registeredSystems).padStart(2, "0"), note: "Items in order history" },
                   { icon: "verified_user", label: "Warranty Guard", value: "Active", note: "Active hardware coverage" },
                 ].map((stat) => (
                   <div key={stat.label} className="rounded-xl border border-[#c5c6ca]/40 bg-white p-4 sm:p-5">
@@ -285,155 +288,15 @@ export default function CustomerAccountPage() {
                     <p className="text-[11px] text-[#6b6e70]">{stat.note}</p>
                   </div>
                 ))}
-              </div>
-
-              {/* Live shipment tracker */}
+              </div>              {/* Latest order status */}
               {latestOrder && (
-                <div className="overflow-hidden rounded-xl border border-white/10 bg-[#000000] text-white shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
-                  <div className="flex flex-col gap-4 border-b border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-                    <div className="flex items-center gap-3">
-                      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#b9f208] shadow-[0_0_10px_rgba(185,242,8,0.8)]" />
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#bcf511]">
-                          Priority Dispatch Telemetry
-                        </p>
-                        <h2 className="text-[18px] font-semibold leading-6">
-                          Order #{latestOrder.id} — {latestOrder.status}
-                        </h2>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${
-                          latestOrder.status === "Delivered"
-                            ? "bg-[#bcf511] text-[#151f00]"
-                            : latestOrder.status === "Dispatched"
-                            ? "bg-white text-[#191c1b]"
-                            : "bg-white/10 text-white"
-                        }`}
-                      >
-                        {latestOrder.status}
-                      </span>
-                      <span className="text-[11px] text-white/60">
-                        Est: {latestOrder.estimatedDelivery || "To be confirmed"}
-                      </span>
-                    </div>
+                <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 shadow-sm sm:p-7">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#4d6700]">Latest order</p><h2 className="mt-1 text-lg font-semibold">{latestOrder.id}</h2><p className="mt-1 text-xs text-[#6b6e70]">{latestOrder.items.map((item) => `${item.name} × ${item.quantity}`).join(" · ")}</p></div>
+                    <span className="rounded-full bg-[#f0f1ee] px-3 py-1 text-xs font-bold">{latestOrder.status}</span>
                   </div>
-
-                  <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-12">
-                    <div className="lg:col-span-5">
-                      <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-white p-2">
-                          {latestOrder.items?.[0]?.image ? (
-                            <Image
-                              src={latestOrder.items[0].image}
-                              alt={latestOrder.items[0].name}
-                              width={64}
-                              height={64}
-                              className="max-h-full max-w-full object-contain"
-                            />
-                          ) : (
-                            <span className="material-symbols-outlined text-[28px] text-[#191c1b]">inventory_2</span>
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-white/50">Active Payload</p>
-                          <p className="truncate text-[14px] font-semibold">
-                            {latestOrder.items?.[0]?.name || "WATTQILA Power System"}
-                          </p>
-                          <p className="mt-1 text-[11px] text-[#bcf511]">
-                            PKR {latestOrder.total.toLocaleString()}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-7">
-                      <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-white/50">Transit Route</p>
-                        <div className="mt-3 flex items-center gap-3">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                            <span className="material-symbols-outlined text-[16px] text-[#bcf511]">warehouse</span>
-                          </span>
-                          <div className="h-px flex-1 bg-white/20" />
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                            <span className="material-symbols-outlined text-[16px] text-[#bcf511]">pin_drop</span>
-                          </span>
-                        </div>
-                        <div className="mt-2 flex justify-between text-[11px] text-white/60">
-                          <span>Karachi Logistics Hub</span>
-                          <span>{latestOrder.shipping?.city || "Delivery Node"}, {latestOrder.shipping?.province || "Pakistan"}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="px-5 pb-5 sm:px-7 sm:pb-7">
-                    <div className="grid grid-cols-4 gap-2">
-                      {[
-                        { label: "Placed", active: true },
-                        {
-                          label: "Verified",
-                          active: latestOrder.status !== "Pending Verification",
-                        },
-                        {
-                          label: "Dispatched",
-                          active:
-                            latestOrder.status === "Dispatched" ||
-                            latestOrder.status === "Delivered",
-                        },
-                        {
-                          label: "Delivered",
-                          active: latestOrder.status === "Delivered",
-                        },
-                      ].map((milestone) => (
-                        <div key={milestone.label}>
-                          <div
-                            className={`h-2 rounded-full ${
-                              milestone.active ? "bg-[#b9f208]" : "bg-white/15"
-                            }`}
-                          />
-                          <p
-                            className={`mt-2 text-[10px] font-bold uppercase tracking-[0.08em] ${
-                              milestone.active ? "text-white" : "text-white/40"
-                            }`}
-                          >
-                            {milestone.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-
-                    {latestOrder.courierName && (
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-[11px]">
-                        <div>
-                          <p className="text-white/50">Courier Logistics</p>
-                          <p className="font-semibold">{latestOrder.courierName}</p>
-                        </div>
-                        <div>
-                          <p className="text-white/50">Tracking Airway Bill</p>
-                          <p className="font-mono font-semibold">
-                            {latestOrder.trackingNumber || "Assigned"}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-white/50">Driver Status</p>
-                          <p className="text-[#bcf511]">Dispatch team assigned</p>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <Link
-                        href="/account/orders"
-                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#b9f208] px-4 text-[12px] font-semibold text-[#151f00] transition-colors hover:bg-[#bcf511]"
-                      >
-                        <span className="material-symbols-outlined text-[18px]">receipt_long</span>
-                        View Order Details
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e9e5] pt-4"><span className="font-semibold">PKR {latestOrder.total.toLocaleString()}</span><Link href="/account/orders" className="text-xs font-semibold text-[#4d6700] underline">View order history</Link></div>
+                </section>
               )}
 
               {/* Recent activity + quick modules */}
@@ -470,7 +333,7 @@ export default function CustomerAccountPage() {
                 <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
                   {[
                     { icon: "inventory_2", label: "My Orders", note: "History & invoices", href: "/account/orders" },
-                    { icon: "pin_drop", label: "Addresses", note: "Saved dispatch nodes", href: "/account" },
+                    { icon: "pin_drop", label: "Addresses", note: "Your saved contact address", href: "/account" },
                     { icon: "support_agent", label: "Support", note: "Engineering assistance", href: "/contact" },
                   ].map((module) => (
                     <Link
@@ -515,7 +378,7 @@ export default function CustomerAccountPage() {
               <div className="grid gap-6 lg:grid-cols-12">
                 <div className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 lg:col-span-6 sm:p-7">
                   <div className="flex items-center justify-between border-b border-[#c5c6ca]/30 pb-3">
-                    <h2 className="text-[16px] font-semibold text-[#191c1b]">Default Delivery Address</h2>
+                    <h2 className="text-[16px] font-semibold text-[#191c1b]">Default Contact Address</h2>
                     <button
                       type="button"
                       onClick={() => setIsEditingAddress(!isEditingAddress)}
@@ -534,6 +397,19 @@ export default function CustomerAccountPage() {
 
                   {isEditingAddress ? (
                     <form onSubmit={handleSaveAddress} className="mt-5 space-y-4">
+                      <div>
+                        <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-[#191c1b]">Phone / WhatsApp</label>
+                        <input
+                          type="tel"
+                          required
+                          maxLength={24}
+                          autoComplete="tel"
+                          value={profilePhone}
+                          onChange={(event) => setProfilePhone(event.target.value)}
+                          className="h-11 w-full rounded-lg border border-[#c5c6ca]/60 px-3 text-[12px] outline-none focus:border-[#000000]"
+                        />
+                        <p className="mt-1 text-[11px] text-[#6b6e70]">This profile number is used for order contact and WhatsApp.</p>
+                      </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
                           <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-[#191c1b]">City</label>

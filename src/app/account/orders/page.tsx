@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { orderWhatsappLink } from "@/lib/whatsappMessage";
-import { Order, OrderStatus } from "@/types";
+import { Order } from "@/types";
 
 export default function MyOrdersPage() {
   const router = useRouter();
@@ -48,7 +48,7 @@ export default function MyOrdersPage() {
       filterStatus === "ALL"
         ? true
         : filterStatus === "ACTIVE"
-        ? status !== "delivered" && status !== "cancelled"
+        ? status !== "completed" && status !== "cancelled"
         : status === filterStatus.toLowerCase();
 
     if (!statusMatch) return false;
@@ -108,7 +108,7 @@ export default function MyOrdersPage() {
           <span className="material-symbols-outlined animate-spin text-[24px] text-[#191c1b]">
             progress_activity
           </span>
-          <span>Loading your order shipments...</span>
+          <span>Loading your orders...</span>
         </div>
       </div>
     );
@@ -116,10 +116,10 @@ export default function MyOrdersPage() {
 
   const activeCount = orders.filter((o) => {
     const status = String(o.status).toLowerCase();
-    return status !== "delivered" && status !== "cancelled";
+    return status !== "completed" && status !== "cancelled";
   }).length;
   const deliveredCount = orders.filter(
-    (o) => String(o.status).toLowerCase() === "delivered"
+    (o) => String(o.status).toLowerCase() === "completed"
   ).length;
   const cancelledCount = orders.filter(
     (o) => String(o.status).toLowerCase() === "cancelled"
@@ -161,7 +161,7 @@ export default function MyOrdersPage() {
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#b9f208]" />
               Grid Sync: DHA Karachi Hub
             </span>
-            <span className="text-white/50">Client Fleet Logistics &amp; Invoicing</span>
+            <span className="text-white/50">Order updates and WhatsApp confirmation</span>
           </div>
         </div>
 
@@ -179,13 +179,13 @@ export default function MyOrdersPage() {
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">
                   <Link href="/account" className="hover:text-[#191c1b]">My Account</Link>
                   <span>/</span>
-                  <span className="text-[#191c1b]">Order Shipments</span>
+                <span className="text-[#191c1b]">Order History</span>
                 </div>
                 <h1 className="mt-2 text-[28px] font-semibold leading-9 tracking-[-0.02em] text-[#191c1b] lg:text-[44px] lg:leading-[52px]">
                   My Orders
                 </h1>
                 <p className="mt-1 text-[13px] leading-5 text-[#6b6e70]">
-                  Review your hardware purchase history, track active dispatches, and access order details.
+                  Review your order status and contact details.
                 </p>
               </div>
 
@@ -211,7 +211,7 @@ export default function MyOrdersPage() {
               {[
                 { value: "ALL", label: "All", count: orders.length },
                 { value: "ACTIVE", label: "Active", count: activeCount },
-                { value: "DELIVERED", label: "Delivered", count: deliveredCount },
+                { value: "Completed", label: "Completed", count: deliveredCount },
                 { value: "CANCELLED", label: "Cancelled", count: cancelledCount },
               ].map((tab) => (
                 <button
@@ -238,7 +238,7 @@ export default function MyOrdersPage() {
             {[
               { icon: "bolt", label: "Deployed Storage", value: `${orders.reduce((n, o) => n + (o.items?.length || 0), 0)} Units` },
               { icon: "verified_user", label: "Warranty Status", value: "Protected" },
-              { icon: "local_shipping", label: "Logistics", value: "Insured Cargo" },
+              { icon: "chat", label: "Order channel", value: "WhatsApp" },
             ].map((spec) => (
               <div key={spec.label} className="flex items-center gap-3 rounded-lg border border-[#c5c6ca]/40 bg-white p-3">
                 <span className="material-symbols-outlined text-[20px] text-[#4d6700]">{spec.icon}</span>
@@ -277,11 +277,11 @@ export default function MyOrdersPage() {
                 {filteredOrders.map((order) => {
                   const status = String(order.status).toLowerCase();
                   const milestoneIndex =
-                    status === "delivered" || status === "done"
+                    status === "completed"
                       ? 3
-                      : status === "dispatched" || status === "confirmed" || status === "processing"
+                      : status === "confirmed"
                       ? 2
-                      : status === "pending verification"
+                      : status === "pending confirmation"
                       ? 0
                       : 1;
 
@@ -320,9 +320,9 @@ export default function MyOrdersPage() {
                         <div className="flex items-center gap-3">
                           <span
                             className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] ${
-                              status === "delivered" || status === "done"
+                              status === "completed"
                                 ? "bg-[#bcf511] text-[#151f00]"
-                                : status === "dispatched" || status === "confirmed"
+                                : status === "confirmed" || status === "pending confirmation"
                                 ? "bg-[#000000] text-white"
                                 : status === "cancelled"
                                 ? "bg-[#ffdad6] text-[#93000a]"
@@ -339,7 +339,7 @@ export default function MyOrdersPage() {
 
                       {/* Progress bar */}
                       <div className="grid grid-cols-4 gap-1.5 border-b border-[#c5c6ca]/30 bg-[#f9faf7] px-5 py-3 sm:px-6">
-                        {["Placed", "Verified", "Dispatched", "Delivered"].map((label, index) => (
+                        {["Pending", "WhatsApp", "Confirmed", "Completed"].map((label, index) => (
                           <div key={label}>
                             <div
                               className={`h-1.5 rounded-full ${
@@ -391,7 +391,7 @@ export default function MyOrdersPage() {
 
                           <div className="rounded-lg border border-[#c5c6ca]/40 bg-white p-4 text-[12px]">
                             <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">
-                              Delivery Destination
+                              Contact Address
                             </p>
                             <p className="mt-1 font-semibold text-[#191c1b]">
                               {order.shipping.fullName} • {order.shipping.phone}
@@ -402,23 +402,16 @@ export default function MyOrdersPage() {
                           </div>
                         </div>
 
-                        {/* Logistics + actions */}
+                        {/* Order status and actions */}
                         <div className="space-y-4 rounded-lg border border-[#c5c6ca]/30 bg-[#f9faf7] p-4 lg:col-span-5">
                           <div className="flex items-center justify-between border-b border-[#c5c6ca]/30 pb-2">
                             <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#191c1b]">
-                              Logistics &amp; Audit Trail
+                              Order history
                             </span>
                             <span className="text-[10px] font-bold text-[#4d6700]">
-                              {order.courierName || "Insured Cargo"}
+                              {order.status}
                             </span>
                           </div>
-
-                          {order.trackingNumber && (
-                            <div className="flex items-center justify-between rounded-lg border border-[#c5c6ca]/30 bg-white p-2.5 text-[11px]">
-                              <span className="text-[#6b6e70]">Airway Bill (CN):</span>
-                              <span className="font-mono font-bold text-[#191c1b]">{order.trackingNumber}</span>
-                            </div>
-                          )}
 
                           <div className="space-y-3 pt-1">
                             {order.history && order.history.length > 0 ? (
@@ -464,7 +457,7 @@ export default function MyOrdersPage() {
                           )}
 
                           <div className="flex flex-wrap gap-2 border-t border-[#c5c6ca]/30 pt-4">
-                            {order.status === "Pending Verification" && (
+                            {order.status === "Pending" && (
                               <button
                                 type="button"
                                 onClick={() => handleConfirm(order)}
@@ -472,7 +465,7 @@ export default function MyOrdersPage() {
                                 className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#000000] px-3.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#4d6700] disabled:opacity-50"
                               >
                                 <span className="material-symbols-outlined text-[16px]">send</span>
-                                Confirm Order
+                                Continue on WhatsApp
                               </button>
                             )}
                             {(order.status === "Confirmed" || order.whatsapp) && (
@@ -486,12 +479,12 @@ export default function MyOrdersPage() {
                                 WhatsApp
                               </a>
                             )}
-                            {["Pending Verification", "Confirmed"].includes(order.status) && (
+                            {["Pending", "Pending Confirmation"].includes(order.status) && (
                               <button
                                 type="button"
                                 onClick={() => handleCancel(order)}
                                 disabled={busyOrderId === order.id}
-                                title="Cancel this order before fulfillment"
+                                title="Cancel this order before confirmation"
                                 className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#93000a]/30 px-3.5 text-[11px] font-semibold text-[#93000a] transition-colors hover:bg-[#ffdad6]/50 disabled:opacity-50"
                               >
                                 <span className="material-symbols-outlined text-[16px]">cancel</span>
@@ -507,9 +500,6 @@ export default function MyOrdersPage() {
                                 <p><strong className="text-[#191c1b]">Payment:</strong> {order.paymentMethod === "whatsapp" ? "Arrange with our team on WhatsApp" : order.paymentMethod.replace("_", " ")}</p>
                                 <p><strong className="text-[#191c1b]">Recipient:</strong> {order.shipping.fullName}</p>
                                 <p><strong className="text-[#191c1b]">City:</strong> {order.shipping.city}, {order.shipping.province}</p>
-                                {order.estimatedDelivery && (
-                                  <p><strong className="text-[#191c1b]">Estimated delivery:</strong> {order.estimatedDelivery}</p>
-                                )}
                               </div>
                             </details>
                           </div>
@@ -529,7 +519,7 @@ export default function MyOrdersPage() {
               <div>
                 <p className="text-[13px] font-semibold text-[#191c1b]">Official Hardware Warranty</p>
                 <p className="mt-0.5 text-[11px] text-[#6b6e70]">
-                  All dispatched systems include warranty registration and live battery diagnostics.
+                  Completed orders include warranty registration and product support.
                 </p>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 type NavItem = {
@@ -22,12 +22,10 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: "Commerce & Logistics",
+    title: "Commerce",
     items: [
       { label: "Orders Management", icon: "receipt_long", href: "/admin/orders", badge: "Live", badgeTone: "lime" },
       { label: "Revenue Reports", icon: "bar_chart", href: "/admin/reports" },
-      { label: "Shipping & Fleet Dispatch", icon: "local_shipping", badgeTone: "neutral" },
-      { label: "Payment Verification", icon: "verified", badgeTone: "neutral" },
       { label: "Returns & Warranty RMA", icon: "assignment_return" },
     ],
   },
@@ -133,7 +131,9 @@ function NavList({ compact = false }: { compact?: boolean }) {
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, logout } = useAuth();
+  const [signingOut, setSigningOut] = React.useState(false);
   const pageTitles: Record<string, string> = {
     "/admin/dashboard": "Dashboard",
     "/admin/orders": "Orders",
@@ -145,6 +145,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   };
   const pageTitle = pageTitles[pathname] ?? "Dashboard";
   const displayName = user?.name || "Admin";
+
+  const handleLogout = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await logout();
+      router.replace("/");
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   return (
     <>
@@ -199,6 +211,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
         <div className="flex items-center gap-space-md">
           <span className="material-symbols-outlined wq-compact text-[20px] text-[#6b6e70]">notifications</span>
+          <Link
+            href="/"
+            aria-label="Return to WATTQILA storefront"
+            title="Return to storefront"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#c5c6ca]/50 bg-white text-[#191c1b] transition-colors hover:bg-[#f3f4f1]"
+          >
+            <span className="material-symbols-outlined text-[20px]">storefront</span>
+          </Link>
           <div className="flex items-center gap-space-xs border-l border-[#c5c6ca]/40 pl-space-md">
             <span className="material-symbols-outlined h-8 w-8 rounded-full bg-[#17191b] text-center text-[18px] leading-8 text-white">
               person
@@ -208,6 +228,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <span className="text-[11px] text-[#6b6e70]">Super Admin / Owner</span>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            disabled={signingOut}
+            aria-label="Sign out of admin"
+            title="Sign out"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#c5c6ca]/50 px-3 text-xs font-semibold text-[#44474a] transition-colors hover:border-[#ba1a1a]/40 hover:bg-[#ffdad6]/50 hover:text-[#93000a] disabled:opacity-50"
+          >
+            <span className="material-symbols-outlined text-[18px]">logout</span>
+            Sign out
+          </button>
         </div>
       </header>
 
@@ -233,12 +264,25 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-space-xs text-[#6b6e70]">
-            <span className="material-symbols-outlined wq-compact text-[20px]">search</span>
-            <span className="material-symbols-outlined wq-compact text-[20px]">notifications</span>
-            <span className="material-symbols-outlined h-8 w-8 rounded-full bg-[#17191b] text-center text-[18px] leading-8 text-white">
-              person
-            </span>
+          <div className="flex shrink-0 items-center gap-1 text-[#6b6e70]">
+            <Link
+              href="/"
+              aria-label="Return to WATTQILA storefront"
+              title="Return to storefront"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#c5c6ca]/50 bg-white text-[#191c1b]"
+            >
+              <span className="material-symbols-outlined text-[20px]">storefront</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={signingOut}
+              aria-label="Sign out of admin"
+              title="Sign out"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#c5c6ca]/50 bg-white text-[#93000a] disabled:opacity-50"
+            >
+              <span className="material-symbols-outlined text-[20px]">logout</span>
+            </button>
           </div>
         </div>
         <div className="flex items-center justify-between border-t border-[#c5c6ca]/20 bg-[#f3f4f1] px-margin-mobile py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b6e70]">

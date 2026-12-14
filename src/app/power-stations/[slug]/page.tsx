@@ -91,7 +91,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <span className="material-symbols-outlined text-[15px] text-[#4d6700]">
                 local_shipping
               </span>
-              Insured nationwide delivery
+              WhatsApp order support
             </span>
           </div>
         </div>

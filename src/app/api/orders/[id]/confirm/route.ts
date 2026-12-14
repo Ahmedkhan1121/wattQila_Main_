@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { canAccessOrder } from "@/lib/orderAccess";
-import { confirmOrder, getOrderById } from "@/lib/storage";
+import { getOrderById, markOrderPendingConfirmation } from "@/lib/storage";
 import { orderWhatsappLink } from "@/lib/whatsapp";
+import { normalizeOrderStatus } from "@/lib/orderWorkflow";
 
 type Context = { params: Promise<{ id: string }> };
 
 /**
- * Customer confirmation step. Moves a pending order to Confirmed and returns
- * the prefilled WhatsApp chat link containing every product detail.
+ * Records the customer clicking the WhatsApp handoff. The site cannot verify
+ * that the customer sent the message; only an admin can confirm the order.
  */
 export async function POST(_request: Request, { params }: Context) {
   try {
@@ -20,14 +21,19 @@ export async function POST(_request: Request, { params }: Context) {
       return NextResponse.json({ error: "Not allowed to confirm this order" }, { status: 403 });
     }
 
-    if (order.status === "Cancelled") {
+    const current = normalizeOrderStatus(order);
+    if (current.status === "Cancelled") {
       return NextResponse.json({ error: "A cancelled order cannot be confirmed" }, { status: 409 });
     }
-    if (order.status !== "Pending Verification" && order.status !== "Confirmed") {
-      return NextResponse.json({ error: "This order can no longer be confirmed" }, { status: 409 });
+    if (current.status === "Pending Confirmation") {
+      return NextResponse.json({
+        success: true,
+        message: "WhatsApp handoff already recorded; awaiting admin confirmation",
+        order: current,
+        whatsappUrl: orderWhatsappLink(current),
+      });
     }
-
-    const result = await confirmOrder(order.id);
+    const result = await markOrderPendingConfirmation(order.id);
     if (result.conflict) {
       return NextResponse.json({ error: "This order can no longer be confirmed" }, { status: 409 });
     }
@@ -36,8 +42,8 @@ export async function POST(_request: Request, { params }: Context) {
 
     return NextResponse.json({
       success: true,
-      message: "Order confirmed",
-      order: updated,
+      message: "WhatsApp handoff recorded. The order is awaiting admin confirmation.",
+      order: normalizeOrderStatus(updated),
       whatsappUrl: orderWhatsappLink(updated),
     });
   } catch {

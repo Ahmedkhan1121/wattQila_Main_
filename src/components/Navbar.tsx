@@ -2,15 +2,17 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const { totalItems, setIsCartOpen } = useCart();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const previousPathname = useRef(pathname);
 
   useEffect(() => {
@@ -53,6 +55,19 @@ export default function Navbar() {
   ];
   const isAuthOnly = authOnlyRoutes.includes(pathname);
   const hasPageHeader = pageHeaderRoutes.includes(pathname);
+
+  const handleLogout = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await logout();
+      setMobileMenuOpen(false);
+      router.replace("/");
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   if (isAuthOnly) return null;
 
@@ -133,23 +148,35 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           {/* User Account / Sign In */}
           {isAuthenticated && user ? (
-            <Link
-              href={user.role === "admin" ? "/admin/dashboard" : "/account"}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#f3f4f1] hover:bg-[#e7e8e6] text-xs font-bold text-[#191c1b] transition-all"
-              title="My Account"
-            >
-              <div className="w-6 h-6 rounded-full bg-[#17191b] text-white flex items-center justify-center text-[10px]">
-                {user.name ? user.name[0].toUpperCase() : "U"}
-              </div>
-              <span className="hidden md:inline max-w-[80px] truncate">
-                {user.name.split(" ")[0]}
-              </span>
-              {user.role === "admin" && (
-                <span className="hidden sm:inline text-[9px] bg-[#bcf511]/40 text-[#151f00] px-1.5 py-0.5 rounded font-extrabold uppercase">
-                  Admin
+            <>
+              <Link
+                href={user.role === "admin" ? "/admin/dashboard" : "/account"}
+                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#f3f4f1] hover:bg-[#e7e8e6] text-xs font-bold text-[#191c1b] transition-all"
+                title="My Account"
+              >
+                <div className="w-6 h-6 rounded-full bg-[#17191b] text-white flex items-center justify-center text-[10px]">
+                  {user.name ? user.name[0].toUpperCase() : "U"}
+                </div>
+                <span className="hidden md:inline max-w-[80px] truncate">
+                  {user.name.split(" ")[0]}
                 </span>
-              )}
-            </Link>
+                {user.role === "admin" && (
+                  <span className="hidden sm:inline text-[9px] bg-[#bcf511]/40 text-[#151f00] px-1.5 py-0.5 rounded font-extrabold uppercase">
+                    Admin
+                  </span>
+                )}
+              </Link>
+              <button
+                type="button"
+                onClick={() => void handleLogout()}
+                disabled={signingOut}
+                aria-label="Sign out"
+                title="Sign out"
+                className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#44474a] transition-colors hover:bg-[#ffdad6] hover:text-[#93000a] disabled:opacity-50"
+              >
+                <span className="material-symbols-outlined text-[20px]">logout</span>
+              </button>
+            </>
           ) : (
             <Link
               href="/account/login"
@@ -221,13 +248,24 @@ export default function Navbar() {
 
           <div className="pt-3 mt-2 border-t border-[#c5c6ca]/20 space-y-2">
             {isAuthenticated ? (
-              <Link
-                href={user?.role === "admin" ? "/admin/dashboard" : "/account"}
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center min-h-11 py-2.5 rounded-lg bg-[#f3f4f1] text-[#191c1b] font-bold text-sm"
-              >
-                {user?.role === "admin" ? "Admin Console" : "My Account Dashboard"}
-              </Link>
+              <>
+                <Link
+                  href={user?.role === "admin" ? "/admin/dashboard" : "/account"}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center min-h-11 py-2.5 rounded-lg bg-[#f3f4f1] text-[#191c1b] font-bold text-sm"
+                >
+                  {user?.role === "admin" ? "Admin Console" : "My Account Dashboard"}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  disabled={signingOut}
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-11 py-2.5 rounded-lg border border-[#c5c6ca]/50 text-[#93000a] font-bold text-sm disabled:opacity-50"
+                >
+                  <span className="material-symbols-outlined text-[18px]">logout</span>
+                  {signingOut ? "Signing out…" : "Sign Out"}
+                </button>
+              </>
             ) : (
               <Link
                 href="/account/login"

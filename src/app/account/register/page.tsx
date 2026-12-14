@@ -77,7 +77,11 @@ export default function RegisterPage() {
         return;
       }
 
-      router.replace(`/account/login?registered=1&welcomeEmail=${res.emailSent ? "sent" : "unavailable"}`);
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safeNext = next?.startsWith("/") && !next.startsWith("//") ? next : null;
+      const params = new URLSearchParams({ registered: "1", welcomeEmail: res.emailSent ? "sent" : "unavailable" });
+      if (safeNext) params.set("next", safeNext);
+      router.replace(`/account/login?${params.toString()}`);
     } catch {
       setError("An unexpected error occurred during account creation");
       setLoading(false);
@@ -176,7 +180,7 @@ export default function RegisterPage() {
 
               <div>
                   <label htmlFor="register-phone" className="mb-1.5 block text-[14px] font-medium text-[#191c1b]">
-                  Phone Number <span className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#6b6e70]">Courier Updates</span>
+                  Phone / WhatsApp Number <span className="text-[#93000a]">*</span>
                 </label>
                 <div className="relative flex">
                   <span className="inline-flex items-center gap-1 rounded-l-lg border border-r-0 border-[#c5c6ca] bg-[#f3f4f1] px-3 text-[13px] font-semibold text-[#191c1b]">
@@ -188,6 +192,7 @@ export default function RegisterPage() {
                     id="register-phone"
                     name="phone"
                     maxLength={24}
+                    required
                     autoComplete="tel"
                     inputMode="tel"
                     value={formData.phone}
@@ -197,7 +202,7 @@ export default function RegisterPage() {
                   />
                 </div>
                 <p className="mt-1.5 text-[11px] text-[#6b6e70]">
-                  Used for courier and delivery updates only.
+                  Used to contact you about your orders. You can update it later in your profile.
                 </p>
               </div>
 

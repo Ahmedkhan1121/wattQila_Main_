@@ -358,9 +358,9 @@ export default function ProductDetailClient({
                   <div className="flex items-center justify-between text-xs text-[#44474a] pt-1">
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-[#4d6700] text-[16px]">
-                        local_shipping
+                        chat
                       </span>
-                      Free Insured Delivery Across Pakistan
+                      WhatsApp Order Confirmation
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="material-symbols-outlined text-[#4d6700] text-[16px]">
@@ -391,7 +391,6 @@ export default function ProductDetailClient({
                     {[
                       { icon: "verified", title: "Hardware Warranty", body: "Official local coverage." },
                       { icon: "electric_meter", title: "Zero Brownout", body: `${product.upsLatency} transfer.` },
-                      { icon: "local_shipping", title: "Insured Delivery", body: "Tracked nationwide dispatch." },
                     ].map((item) => (
                       <div key={item.title} className="rounded-xl bg-[#f9faf7] border border-[#c5c6ca]/20 p-3">
                         <span className="material-symbols-outlined text-[20px] text-[#4d6700] block mb-1">
@@ -451,7 +450,7 @@ export default function ProductDetailClient({
                 icon: "headset_mic",
                 title: "Dedicated Local Support",
                 meta: "Official Hardware Warranty",
-                body: "Insured nationwide delivery with local service assistance.",
+                body: "WhatsApp ordering with local product support.",
               },
             ].map((item) => (
               <div
@@ -1018,7 +1017,7 @@ export default function ProductDetailClient({
           <div className="bg-[#1a1c1e] rounded-xl p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg shadow-lg">
             <div className="max-w-2xl">
               <span className="wq-label-caps font-bold text-[#bcf511] block mb-1">
-                Immediate Dispatch Nationwide
+                Order directly through WhatsApp
               </span>
               <h2 className="wq-headline-lg text-white">
                 Secure Uninterrupted Energy Today.
@@ -1053,4 +1052,3 @@ export default function ProductDetailClient({
     </>
   );
 }
-

@@ -1,30 +1,24 @@
 import React from "react";
 import { getAdminAnalytics, getOrders } from "@/lib/storage";
-import { OrderStatus } from "@/types";
+import { WorkflowOrderStatus } from "@/types";
+import { normalizeOrderStatus } from "@/lib/orderWorkflow";
 
 const eyebrow =
   "text-[11px] font-semibold uppercase leading-4 tracking-[0.08em]";
 const panel = "rounded-xl border border-[#c5c6ca]/30 bg-white p-space-lg shadow-sm";
 
-const STATUSES: OrderStatus[] = [
-  "Pending Verification",
-  "Confirmed",
-  "Processing",
-  "Dispatched",
-  "Delivered",
-  "Done",
-  "Cancelled",
-];
+const STATUSES: WorkflowOrderStatus[] = ["Pending", "Pending Confirmation", "Confirmed", "Cancelled", "Completed"];
 
 export default async function AdminReportsPage() {
   const [analytics, orders] = await Promise.all([
     getAdminAnalytics(),
     getOrders(),
   ]);
+  const normalizedOrders = orders.map(normalizeOrderStatus);
 
   const statusCounts = STATUSES.map((status) => ({
     status,
-    count: orders.filter((order) => order.status === status).length,
+    count: normalizedOrders.filter((order) => order.status === status).length,
   }));
   const maxStatus = Math.max(1, ...statusCounts.map((row) => row.count));
 
@@ -32,8 +26,8 @@ export default async function AdminReportsPage() {
     string,
     { name: string; units: number; revenue: number }
   >();
-  for (const order of orders) {
-    if (order.status === "Cancelled") continue;
+  for (const order of normalizedOrders) {
+    if (order.status !== "Completed") continue;
     for (const item of order.items) {
       const current = productRows.get(item.productId) ?? {
         name: item.name,
@@ -65,7 +59,7 @@ export default async function AdminReportsPage() {
   return (
     <main className="space-y-space-xl">
       <section data-motion-reveal>
-        <span className={`${eyebrow} text-[#4d6700]`}>Commerce &amp; Logistics</span>
+        <span className={`${eyebrow} text-[#4d6700]`}>Commerce</span>
         <h1 className="mt-space-xs text-[28px] font-semibold leading-[36px] tracking-[-0.01em] text-[#191c1b]">
           Orders &amp; Follow-up Reports
         </h1>
@@ -77,7 +71,7 @@ export default async function AdminReportsPage() {
           {[
             {
               label: "Active order value",
-              value: `PKR ${analytics.totalRevenue.toLocaleString()}`,
+              value: `PKR ${analytics.activeOrderValue.toLocaleString()}`,
               icon: "payments",
             },
             {
@@ -86,13 +80,18 @@ export default async function AdminReportsPage() {
               icon: "receipt_long",
             },
             {
-              label: "Capacity in active orders",
+              label: "Completed revenue",
+              value: `PKR ${analytics.completedRevenue.toLocaleString()}`,
+              icon: "task_alt",
+            },
+            {
+              label: "Confirmed & completed capacity",
               value: `${analytics.totalCapacityWhSold.toLocaleString()}Wh`,
               icon: "battery_charging_full",
             },
             {
               label: "Awaiting customer confirmation",
-              value: analytics.pendingCount.toLocaleString(),
+              value: analytics.pendingConfirmationCount.toLocaleString(),
               icon: "fact_check",
             },
           ].map((stat) => (
@@ -136,7 +135,7 @@ export default async function AdminReportsPage() {
                     className={`h-full rounded-full ${
                       row.status === "Cancelled"
                         ? "bg-[#93000a]"
-                        : row.status === "Delivered"
+                        : row.status === "Completed"
                           ? "bg-[#a4d700]"
                           : "bg-[#17191b]"
                     }`}
@@ -151,7 +150,7 @@ export default async function AdminReportsPage() {
         <div className={panel}>
           <span className={`${eyebrow} text-[#4d6700]`}>Demand by Region</span>
           <h2 className="mt-space-xs text-[20px] font-semibold text-[#191c1b]">
-            Top delivery cities
+            Top customer cities
           </h2>
           <div className="mt-space-md space-y-space-sm">
             {topCities.length ? (
@@ -173,7 +172,7 @@ export default async function AdminReportsPage() {
               ))
             ) : (
               <p className="text-[13px] text-[#6b6e70]">
-                No delivery regions recorded yet.
+                No customer cities recorded yet.
               </p>
             )}
           </div>
@@ -183,7 +182,7 @@ export default async function AdminReportsPage() {
       <section data-motion-reveal className={panel}>
         <span className={`${eyebrow} text-[#4d6700]`}>Hardware Performance</span>
         <h2 className="mt-space-xs text-[20px] font-semibold text-[#191c1b]">
-          Top revenue products
+          Completed order products
         </h2>
         <div className="mt-space-md space-y-space-sm">
           {topProducts.length ? (

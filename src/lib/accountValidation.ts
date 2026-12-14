@@ -18,7 +18,7 @@ export function validateFullName(value: string): string | null {
 }
 
 export function validatePhone(value: string): string | null {
-  if (!value.trim()) return null;
+  if (!value.trim()) return "A phone/WhatsApp number is required.";
   if (!/^\+?[0-9().\-\s]{7,24}$/.test(value.trim())) return "Enter a valid phone number.";
   const digitCount = value.replace(/\D/g, "").length;
   return digitCount >= 7 && digitCount <= 15 ? null : "Phone number must contain 7–15 digits.";

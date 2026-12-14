@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth";
 import { getUserById, updateUserProfile } from "@/lib/storage";
 import { sanitizeProfileUpdates } from "@/lib/session";
 import { readJsonObject } from "@/lib/requestBody";
+import { validatePhone } from "@/lib/accountValidation";
 
 function apiError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
@@ -34,7 +35,12 @@ export async function POST(request: Request) {
     return apiError("You are not allowed to modify this profile", 403);
   }
 
-  const updated = await updateUserProfile(id, sanitizeProfileUpdates(body.updates));
+  const updates = sanitizeProfileUpdates(body.updates);
+  if (updates.phone !== undefined) {
+    const phoneError = validatePhone(updates.phone);
+    if (phoneError) return apiError(phoneError, 400);
+  }
+  const updated = await updateUserProfile(id, updates);
   if (!updated) return apiError("User not found", 404);
   return NextResponse.json({ success: true, user: updated });
 }

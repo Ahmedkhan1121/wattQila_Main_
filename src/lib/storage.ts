@@ -7,11 +7,13 @@ import {
   AdminAnalytics,
   Inquiry,
   InquiryStatus,
+  WorkflowOrderStatus,
 } from "@/types";
 import { expansionCapacity } from "@/data/products";
 import { hashPassword } from "@/lib/session";
 import { getProductRecords } from "@/lib/catalog";
 import { inTransaction, isPostgresConfigured, isUniqueViolation, query as pgQuery } from "@/lib/postgres";
+import { isAllowedOrderTransition, normalizeOrderStatus, workflowStatus } from "@/lib/orderWorkflow";
 
 /** Repository layer: PostgreSQL when DATABASE_URL is set, JSON for local development only. */
 
@@ -471,10 +473,37 @@ export async function updateOrder(
   });
 }
 
-/** Atomically transition an eligible customer order to Confirmed. */
-export async function confirmOrder(
-  id: string
+/** Atomically move an order to a legal workflow status. */
+export async function transitionOrderStatus(
+  id: string,
+  nextStatus: WorkflowOrderStatus,
+  options: { note?: string; adminNotes?: string } = {},
 ): Promise<{ order: Order | null; conflict: boolean }> {
+  const transition = (existing: Order): { updated: Order | null; conflict: boolean } => {
+    const currentStatus = workflowStatus(existing.status);
+    if (!isAllowedOrderTransition(currentStatus, nextStatus)) {
+      return { updated: existing, conflict: true };
+    }
+    if (currentStatus === nextStatus && existing.status === nextStatus) {
+      return { updated: existing, conflict: false };
+    }
+    const now = new Date().toISOString();
+    const updated: Order = {
+      ...existing,
+      status: nextStatus,
+      ...(nextStatus === "Confirmed" && { confirmedAt: now }),
+      ...(nextStatus === "Completed" && { completedAt: now }),
+      ...(nextStatus === "Cancelled" && { cancelledAt: now }),
+      ...(options.adminNotes !== undefined && { adminNotes: options.adminNotes }),
+      history: [...(existing.history || []), {
+        status: nextStatus,
+        timestamp: now,
+        note: options.note || `Status updated to ${nextStatus}`,
+      }],
+    };
+    return { updated, conflict: false };
+  };
+
   if (isPostgresConfigured()) {
     return inTransaction(async (client) => {
       const selected = await client.query<{ id: string; data: Order }>(
@@ -483,23 +512,15 @@ export async function confirmOrder(
       );
       const row = selected.rows[0];
       if (!row) return { order: null, conflict: false };
-      const existing = row.data;
-      if (existing.status === "Confirmed") return { order: existing, conflict: false };
-      if (existing.status !== "Pending Verification") return { order: existing, conflict: true };
-      const now = new Date().toISOString();
-      const updated: Order = {
-        ...existing,
-        status: "Confirmed",
-        confirmedAt: now,
-        history: [...(existing.history || []), {
-          status: "Confirmed", timestamp: now, note: "Status updated to Confirmed",
-        }],
-      };
+      const result = transition(row.data);
+      if (!result.updated || result.conflict || result.updated === row.data) {
+        return { order: result.updated, conflict: result.conflict };
+      }
       await client.query(
         "UPDATE orders SET status=$2,data=$3::jsonb WHERE id=$1",
-        [row.id, updated.status, JSON.stringify(updated)]
+        [row.id, result.updated.status, JSON.stringify(result.updated)]
       );
-      return { order: updated, conflict: false };
+      return { order: result.updated, conflict: false };
     });
   }
   if (IS_PRODUCTION) throw new Error("DATABASE_URL is required in production.");
@@ -507,80 +528,75 @@ export async function confirmOrder(
     const orders = await getOrders();
     const index = orders.findIndex((order) => order.id.toUpperCase() === id.toUpperCase());
     if (index < 0) return { order: null, conflict: false };
-    const existing = orders[index];
-    if (existing.status === "Confirmed") return { order: existing, conflict: false };
-    if (existing.status !== "Pending Verification") return { order: existing, conflict: true };
-    const now = new Date().toISOString();
-    const updated: Order = {
-      ...existing,
-      status: "Confirmed",
-      confirmedAt: now,
-      history: [...(existing.history || []), {
-        status: "Confirmed", timestamp: now, note: "Status updated to Confirmed",
-      }],
-    };
-    orders[index] = updated;
+    const result = transition(orders[index]);
+    if (!result.updated || result.conflict || result.updated === orders[index]) {
+      return { order: result.updated, conflict: result.conflict };
+    }
+    orders[index] = result.updated;
     await saveOrders(orders);
-    return { order: updated, conflict: false };
+    return { order: result.updated, conflict: false };
   });
 }
 
-/** Atomically enforce the customer cancellation window with the status update. */
+/** Customer handoff records Pending Confirmation; it cannot verify message delivery. */
+export async function markOrderPendingConfirmation(id: string) {
+  return transitionOrderStatus(id, "Pending Confirmation", {
+    note: "Customer opened the WhatsApp order handoff.",
+  });
+}
+
+/** Atomically cancel an order that has not been confirmed by the admin. */
 export async function cancelOrder(
   id: string,
   reason: string,
-  allowOverride: boolean
 ): Promise<{ order: Order | null; conflict: boolean }> {
+  return transitionOrderStatus(id, "Cancelled", {
+    note: reason || "Cancelled before admin confirmation.",
+    adminNotes: reason,
+  });
+}
+
+/** Reserve one daily operations digest; the primary key prevents duplicate runs. */
+export async function claimOrderDigest(date: string): Promise<boolean> {
   if (isPostgresConfigured()) {
-    return inTransaction(async (client) => {
-      const selected = await client.query<{ id: string; data: Order }>("SELECT id,data FROM orders WHERE upper(id)=upper($1) FOR UPDATE", [id]);
-      const row = selected.rows[0];
-      if (!row) return { order: null, conflict: false };
-      const existing = row.data;
-      const cancellable = ["Pending Verification", "Confirmed"].includes(existing.status);
-      if (existing.status === "Cancelled" || (!allowOverride && !cancellable)) return { order: existing, conflict: true };
-      const now = new Date().toISOString();
-      const updated: Order = {
-        ...existing, status: "Cancelled", cancelledAt: now,
-        adminNotes: reason || existing.adminNotes,
-        history: [...(existing.history || []), { status: "Cancelled", timestamp: now, note: "Status updated to Cancelled" }],
-      };
-      await client.query(
-        `UPDATE orders SET status=$2,data=$3::jsonb WHERE id=$1`,
-        [row.id, updated.status, JSON.stringify(updated)]
-      );
-      return { order: updated, conflict: false };
-    });
+    const result = await pgQuery(
+      "INSERT INTO order_digest_runs (digest_date) VALUES ($1::date) ON CONFLICT DO NOTHING",
+      [date],
+    );
+    return (result.rowCount || 0) > 0;
   }
   if (IS_PRODUCTION) throw new Error("DATABASE_URL is required in production.");
   return withWriteLock(async () => {
-    const orders = await getOrders();
-    const index = orders.findIndex((order) => order.id.toUpperCase() === id.toUpperCase());
-    if (index < 0) return { order: null, conflict: false };
+    ensureDirectory();
+    const file = path.join(DATA_DIR, "order-digest-runs.json");
+    const dates = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) as string[] : [];
+    if (dates.includes(date)) return false;
+    dates.push(date);
+    atomicWrite(file, JSON.stringify(dates, null, 2));
+    return true;
+  });
+}
 
-    const existing = orders[index];
-    const cancellable = ["Pending Verification", "Confirmed"].includes(existing.status);
-    if (existing.status === "Cancelled" || (!allowOverride && !cancellable)) {
-      return { order: existing, conflict: true };
-    }
+export async function finishOrderDigest(date: string): Promise<void> {
+  if (isPostgresConfigured()) {
+    await pgQuery("UPDATE order_digest_runs SET sent_at=now() WHERE digest_date=$1::date", [date]);
+    return;
+  }
+  if (IS_PRODUCTION) throw new Error("DATABASE_URL is required in production.");
+}
 
-    const updated: Order = {
-      ...existing,
-      status: "Cancelled",
-      cancelledAt: new Date().toISOString(),
-      adminNotes: reason || existing.adminNotes,
-      history: [
-        ...(existing.history || []),
-        {
-          status: "Cancelled",
-          timestamp: new Date().toISOString(),
-          note: "Status updated to Cancelled",
-        },
-      ],
-    };
-    orders[index] = updated;
-    await saveOrders(orders);
-    return { order: updated, conflict: false };
+export async function releaseOrderDigest(date: string): Promise<void> {
+  if (isPostgresConfigured()) {
+    await pgQuery("DELETE FROM order_digest_runs WHERE digest_date=$1::date AND sent_at IS NULL", [date]);
+    return;
+  }
+  if (IS_PRODUCTION) throw new Error("DATABASE_URL is required in production.");
+  await withWriteLock(async () => {
+    ensureDirectory();
+    const file = path.join(DATA_DIR, "order-digest-runs.json");
+    const current = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) as string[] : [];
+    const dates = current.filter((entry) => entry !== date);
+    atomicWrite(file, JSON.stringify(dates, null, 2));
   });
 }
 
@@ -872,14 +888,17 @@ export async function deleteInquiry(id: string): Promise<boolean> {
 export async function getAdminAnalytics(): Promise<AdminAnalytics> {
   const [orders, products] = await Promise.all([getOrders(), getProductRecords()]);
   const productMap = new Map(products.map((product) => [product.id, product]));
-  const totalRevenue = orders.reduce(
-    (sum, o) => (o.status !== "Cancelled" ? sum + o.total : sum),
-    0
-  );
+  const normalizedOrders = orders.map(normalizeOrderStatus);
+  const activeOrderValue = normalizedOrders
+    .filter((order) => order.status === "Confirmed")
+    .reduce((sum, order) => sum + order.total, 0);
+  const completedRevenue = normalizedOrders
+    .filter((order) => order.status === "Completed")
+    .reduce((sum, order) => sum + order.total, 0);
 
   // Derived from real line items instead of the previous hardcoded 8400.
-  const totalCapacityWhSold = orders
-    .filter((order) => order.status !== "Cancelled")
+  const totalCapacityWhSold = normalizedOrders
+    .filter((order) => order.status === "Confirmed" || order.status === "Completed")
     .reduce(
       (sum, order) =>
         sum +
@@ -893,16 +912,15 @@ export async function getAdminAnalytics(): Promise<AdminAnalytics> {
     );
 
   return {
-    totalRevenue,
-    totalOrders: orders.length,
-    pendingCount: orders.filter((o) => o.status === "Pending Verification").length,
-    processingCount: orders.filter((o) => o.status === "Processing").length,
-    dispatchedCount: orders.filter((o) => o.status === "Dispatched").length,
-    deliveredCount: orders.filter((o) => o.status === "Delivered").length,
-    confirmedCount: orders.filter((o) => o.status === "Confirmed").length,
-    doneCount: orders.filter((o) => o.status === "Done").length,
-    cancelledCount: orders.filter((o) => o.status === "Cancelled").length,
+    activeOrderValue,
+    completedRevenue,
+    totalOrders: normalizedOrders.length,
+    pendingCount: normalizedOrders.filter((o) => o.status === "Pending").length,
+    pendingConfirmationCount: normalizedOrders.filter((o) => o.status === "Pending Confirmation").length,
+    confirmedCount: normalizedOrders.filter((o) => o.status === "Confirmed").length,
+    cancelledCount: normalizedOrders.filter((o) => o.status === "Cancelled").length,
+    completedCount: normalizedOrders.filter((o) => o.status === "Completed").length,
     totalCapacityWhSold,
-    recentOrders: orders.slice(0, 10),
+    recentOrders: normalizedOrders.slice(0, 10),
   };
 }

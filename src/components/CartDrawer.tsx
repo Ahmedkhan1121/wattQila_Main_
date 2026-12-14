@@ -51,12 +51,12 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* Insured Free Shipping Notice */}
+          {/* Order and payment details */}
           <div className="bg-[#bcf511]/20 px-6 py-2.5 border-b border-[#bcf511]/30 flex items-center gap-2 text-xs font-semibold text-[#151f00]">
             <span className="material-symbols-outlined text-[16px] text-[#4d6700]">
               verified
             </span>
-            <span>Free Insured Doorstep Delivery Included Across Pakistan</span>
+            <span>No online payment — confirm your order with us on WhatsApp</span>
           </div>
 
           {/* Item List */}
@@ -161,7 +161,7 @@ export default function CartDrawer() {
                   </span>
                 </div>
                 <div className="flex justify-between text-[#44474a]">
-                  <span>Doorstep Delivery</span>
+                  <span>WhatsApp Order Confirmation</span>
                   <span className="text-[#4d6700] font-bold">FREE</span>
                 </div>
                 <div className="flex justify-between text-[#191c1b] text-base font-extrabold pt-2 border-t border-[#c5c6ca]/30">

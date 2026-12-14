@@ -127,14 +127,22 @@ export interface OrderStatusHistory {
   note?: string;
 }
 
-export type OrderStatus =
+export type WorkflowOrderStatus =
+  | "Pending"
+  | "Pending Confirmation"
+  | "Confirmed"
+  | "Cancelled"
+  | "Completed";
+
+/** Legacy values remain readable until existing rows are naturally updated. */
+export type LegacyOrderStatus =
   | "Pending Verification"
   | "Processing"
   | "Dispatched"
   | "Delivered"
-  | "Confirmed"
-  | "Done"
-  | "Cancelled";
+  | "Done";
+
+export type OrderStatus = WorkflowOrderStatus | LegacyOrderStatus;
 
 /** Snapshot of product details stored with an order for the WhatsApp handoff. */
 export interface OrderItemSnapshot {
@@ -172,7 +180,7 @@ export interface Order {
   trackingNumber?: string;
   courierName?: string;
   adminNotes?: string;
-  estimatedDelivery: string;
+  estimatedDelivery?: string;
   history?: OrderStatusHistory[];
   userId?: string;
   /** Required WhatsApp number used for the order confirmation chat. */
@@ -193,15 +201,14 @@ export interface User {
 }
 
 export interface AdminAnalytics {
-  totalRevenue: number;
+  activeOrderValue: number;
+  completedRevenue: number;
   totalOrders: number;
   pendingCount: number;
-  processingCount: number;
-  dispatchedCount: number;
-  deliveredCount: number;
+  pendingConfirmationCount: number;
   confirmedCount: number;
-  doneCount: number;
   cancelledCount: number;
+  completedCount: number;
   totalCapacityWhSold: number;
   recentOrders: Order[];
 }

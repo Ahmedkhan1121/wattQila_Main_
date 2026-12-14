@@ -127,7 +127,7 @@ export default function CalculatorPage() {
                     </span>
                   </span>
                   <span className="text-[13px] font-semibold text-[#191c1b]">
-                    Doorstep Delivery in Karachi &amp; Nationwide
+                    Local support in Karachi and beyond
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

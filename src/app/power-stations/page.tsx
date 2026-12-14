@@ -926,8 +926,8 @@ export default function PowerStationsPage() {
               },
               {
                 icon: "local_shipping",
-                title: "Doorstep Delivery",
-                body: "Insured nationwide delivery to your home or workplace.",
+                title: "WhatsApp Ordering",
+                body: "Place your order and coordinate directly with the WATTQILA team.",
               },
             ].map((pillar) => (
               <div

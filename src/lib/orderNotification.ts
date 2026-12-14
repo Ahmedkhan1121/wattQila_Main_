@@ -1,6 +1,7 @@
 import { Order } from "@/types";
 import { formatPKR } from "@/lib/format";
 import { sendMail, type MailDeliveryResult } from "@/lib/mailer";
+import { normalizeOrderStatus } from "@/lib/orderWorkflow";
 
 export interface PendingOrderEmail {
   subject: string;
@@ -47,7 +48,6 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
     `WhatsApp: ${order.whatsapp}`,
     ...(order.shipping.email ? [`Email: ${order.shipping.email}`] : []),
     `Address: ${address}`,
-    ...(order.shipping.deliveryNotes ? [`Delivery notes: ${order.shipping.deliveryNotes}`] : []),
     "",
     "ORDER DETAILS",
     ...products.map((item) => `${item.name} — Qty ${item.quantity} × ${item.unitPrice} = ${item.lineTotal}`),
@@ -72,7 +72,6 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
     ["WhatsApp", order.whatsapp],
     ...(order.shipping.email ? [["Email", order.shipping.email]] : []),
     ["Address", address],
-    ...(order.shipping.deliveryNotes ? [["Delivery notes", order.shipping.deliveryNotes]] : []),
   ].map(([label, value]) => `
     <tr><th style="padding:7px 12px;text-align:left;color:#6b7280;font-weight:500">${escapeHtml(label)}</th>
     <td style="padding:7px 12px;color:#111827">${escapeHtml(value)}</td></tr>`).join("");
@@ -99,6 +98,49 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
 }
 
 export type OrderNotificationResult = MailDeliveryResult;
+
+/** One nightly digest with separate Pending and Pending Confirmation tables. */
+export function buildPendingOrdersDigest(orders: Order[], date: string): PendingOrderEmail {
+  const pending = orders.filter((order) => normalizeOrderStatus(order).status === "Pending");
+  const awaiting = orders.filter((order) => normalizeOrderStatus(order).status === "Pending Confirmation");
+  const groups = [
+    { title: "Pending — checkout started, WhatsApp not opened", rows: pending },
+    { title: "Pending Confirmation — WhatsApp handoff opened, awaiting admin review", rows: awaiting },
+  ];
+  const timestamp = (value: string) => new Date(value).toLocaleString("en-PK", {
+    dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi",
+  });
+  const orderDetails = (order: Order) => {
+    const address = [order.shipping.address, order.shipping.city, order.shipping.province, order.shipping.postalCode].filter(Boolean).join(", ");
+    const items = order.items.map((item) => `${item.name} × ${item.quantity}`).join("; ");
+    return { address, items, status: normalizeOrderStatus(order).status };
+  };
+  const htmlGroups = groups.map(({ title, rows }) => `
+    <h2 style="font-size:18px;margin:28px 0 10px">${escapeHtml(title)} (${rows.length})</h2>
+    ${rows.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#f3f4f1"><th style="padding:9px;text-align:left">Order / Time</th><th style="padding:9px;text-align:left">Customer / Contact</th><th style="padding:9px;text-align:left">Products</th><th style="padding:9px;text-align:left">Address</th><th style="padding:9px;text-align:right">Total</th></tr></thead><tbody>${rows.map((order) => {
+      const details = orderDetails(order);
+      return `<tr><td style="padding:9px;border-bottom:1px solid #e5e7eb"><strong>${escapeHtml(order.id)}</strong><br>${escapeHtml(timestamp(order.createdAt))}<br>${escapeHtml(details.status)}</td><td style="padding:9px;border-bottom:1px solid #e5e7eb">${escapeHtml(order.shipping.fullName)}<br>${escapeHtml(order.shipping.email || "No email")}<br>Phone / WhatsApp: ${escapeHtml(order.whatsapp || order.shipping.phone || "Not provided")}</td><td style="padding:9px;border-bottom:1px solid #e5e7eb">${escapeHtml(details.items)}</td><td style="padding:9px;border-bottom:1px solid #e5e7eb">${escapeHtml(details.address || "Not provided")}</td><td style="padding:9px;text-align:right;border-bottom:1px solid #e5e7eb">${escapeHtml(formatPKR(order.total))}</td></tr>`;
+    }).join("")}</tbody></table>` : `<p style="color:#6b7280">No orders in this status.</p>`}`).join("");
+  const textGroups = groups.map(({ title, rows }) => [
+    `${title} (${rows.length})`,
+    ...(rows.length ? rows.flatMap((order) => {
+      const details = orderDetails(order);
+      return [
+        `${order.id} | ${details.status} | ${timestamp(order.createdAt)}`,
+        `Customer: ${order.shipping.fullName} | Email: ${order.shipping.email || "Not provided"} | Phone/WhatsApp: ${order.whatsapp || order.shipping.phone || "Not provided"}`,
+        `Address: ${details.address || "Not provided"}`,
+        `Products: ${details.items}`,
+        `Total: ${formatPKR(order.total)}`,
+        "",
+      ];
+    }) : ["No orders."]),
+  ].join("\n")).join("\n\n");
+  return {
+    subject: `WATTQILA pending orders digest — ${date} (${pending.length + awaiting.length})`,
+    text: `WATTQILA DAILY ORDER DIGEST — ${date}\n\n${textGroups}`,
+    html: `<!doctype html><html><body style="margin:0;background:#f6f7f4;font-family:Arial,sans-serif;color:#191c1b"><main style="max-width:1000px;margin:24px auto;padding:24px;background:#fff;border:1px solid #e5e7eb;border-radius:12px"><p style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#4d6700">WATTQILA · DAILY ORDER FOLLOW-UP</p><h1 style="font-size:24px;margin:8px 0">Pending orders — ${escapeHtml(date)}</h1><p style="color:#6b7280">${pending.length} Pending · ${awaiting.length} Pending Confirmation</p>${htmlGroups}</main></body></html>`,
+  };
+}
 
 function getSiteUrl(): URL | null {
   const configured = process.env.NEXT_PUBLIC_SITE_URL || process.env.AUTH_URL;
@@ -150,4 +192,10 @@ export async function sendPendingOrderEmail(order: Order): Promise<OrderNotifica
 
   const email = buildPendingOrderEmail(order);
   return sendMail({ to: recipient, ...email });
+}
+
+export async function sendPendingOrdersDigest(orders: Order[], date: string): Promise<OrderNotificationResult> {
+  const recipient = process.env.ORDER_NOTIFICATION_EMAIL?.trim();
+  if (!recipient) return "not_configured";
+  return sendMail({ to: recipient, ...buildPendingOrdersDigest(orders, date) });
 }

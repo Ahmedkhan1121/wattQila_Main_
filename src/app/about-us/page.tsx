@@ -396,7 +396,7 @@ export default async function AboutUsPage() {
           </div>
           <div className="mt-space-lg flex flex-wrap gap-x-space-lg gap-y-space-xs border-t border-white/10 pt-space-md text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d9dad7]">
             <span className="inline-flex items-center gap-1.5"><span className="material-symbols-outlined wq-compact text-[16px] text-[#bcf511]">verified</span> Official Warranty</span>
-            <span className="inline-flex items-center gap-1.5"><span className="material-symbols-outlined wq-compact text-[16px] text-[#bcf511]">local_shipping</span> Doorstep Delivery Across Pakistan</span>
+            <span className="inline-flex items-center gap-1.5"><span className="material-symbols-outlined wq-compact text-[16px] text-[#bcf511]">local_shipping</span> Local product support</span>
             <span className="inline-flex items-center gap-1.5"><span className="material-symbols-outlined wq-compact text-[16px] text-[#bcf511]">shield</span> Local Support</span>
           </div>
         </div>

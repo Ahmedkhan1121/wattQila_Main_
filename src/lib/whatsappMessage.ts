@@ -5,10 +5,10 @@ import { Order } from "@/types";
 /** Official WATTQILA WhatsApp desk used for customer order confirmations. */
 export const BUSINESS_WHATSAPP = "03138869009";
 
-/** Pure (client-safe) WhatsApp message builder for a confirmed order. */
+/** Pure (client-safe) order handoff message builder. */
 export function buildOrderMessage(order: Order): string {
   const lines: string[] = [
-    "New Order Confirmation - WATTQILA",
+    "WATTQILA Order WhatsApp Handoff",
     `Order ID: ${order.id}`,
     `Customer: ${order.shipping.fullName}`,
     `WhatsApp: ${order.whatsapp}`,
@@ -18,7 +18,6 @@ export function buildOrderMessage(order: Order): string {
   ];
   if (order.shipping.email) lines.splice(5, 0, `Email: ${order.shipping.email}`);
   if (order.shipping.postalCode) lines.push(`Postal Code: ${order.shipping.postalCode}`);
-  if (order.shipping.deliveryNotes) lines.push(`Delivery Notes: ${order.shipping.deliveryNotes}`);
 
   lines.push("", "Products:");
   order.items.forEach((item, index) => {
@@ -42,7 +41,8 @@ export function buildOrderMessage(order: Order): string {
     `Subtotal: ${formatPKR(order.subtotal)}`,
     `Total: ${formatPKR(order.total)}`,
     `Payment: ${order.paymentMethod === "whatsapp" ? "To be arranged with WATTQILA" : order.paymentMethod.replace("_", " ")}`,
-    `Current Status: ${order.status}`
+    `Current Status: ${order.status}`,
+    "Note: Opening this message does not confirm the order; the WATTQILA team will confirm it after speaking with the customer."
   );
   return lines.join("\n");
 }
@@ -76,7 +76,7 @@ export function buildAdminConfirmationRequestMessage(order: Order): string {
     .split("\n")
     .filter(
       (line) =>
-        !line.startsWith("New Order Confirmation") &&
+        !line.startsWith("WATTQILA Order WhatsApp Handoff") &&
         !line.startsWith("Current Status:")
     );
 
@@ -96,7 +96,7 @@ export function customerWhatsappLink(order: Order): string {
   if (!number) return "";
 
   const message =
-    order.status === "Pending Verification"
+    order.status === "Pending" || order.status === "Pending Confirmation"
       ? buildAdminConfirmationRequestMessage(order)
       : [
           `Hi ${order.shipping.fullName}, this is WATTQILA regarding your order ${order.id}.`,

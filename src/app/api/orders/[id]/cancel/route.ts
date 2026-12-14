@@ -23,11 +23,9 @@ export async function POST(request: Request, { params }: Context) {
       return NextResponse.json({ error: "Not allowed to cancel this order" }, { status: 403 });
     }
     const session = await getSession();
-    const isAdmin = session?.role === "admin";
     const result = await cancelOrder(
       order.id,
       asTrimmedString(body.reason, 500),
-      isAdmin
     );
     if (result.conflict) {
       return NextResponse.json(

@@ -489,7 +489,7 @@ export default async function HomePage() {
                     icon: "headset_mic",
                     title: "Dedicated Local Support",
                     meta: "Regional Care",
-                    body: "Insured nationwide delivery with local warranty and service assistance.",
+                    body: "WhatsApp ordering with local warranty and service assistance.",
                   },
                 ].map((pillar) => (
                   <div
@@ -676,7 +676,7 @@ export default async function HomePage() {
                   Official Manufacturer Warranty
                 </h3>
                 <p className="text-sm text-[#44474a] leading-relaxed">
-                  Direct official manufacturer warranty service, genuine spare parts, and diagnostic support center based in Karachi with nationwide delivery coverage.
+                  Direct official manufacturer warranty service, genuine spare parts, and diagnostic support center based in Karachi.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-[#c5c6ca]/20 text-xs font-bold text-[#4d6700] uppercase">

@@ -1,6 +1,7 @@
 import React from "react";
 import { getOrders, getUsers } from "@/lib/storage";
 import { User } from "@/types";
+import { normalizeOrderStatus } from "@/lib/orderWorkflow";
 
 const eyebrow =
   "text-[11px] font-semibold uppercase leading-4 tracking-[0.08em]";
@@ -21,27 +22,28 @@ export default async function AdminCustomersPage() {
     .filter((user) => user.role === "customer")
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
+  const statsByUser = new Map<string, CustomerStats>();
   const statsByEmail = new Map<string, CustomerStats>();
   for (const order of orders) {
     const email = order.shipping.email.trim().toLowerCase();
-    if (!email) continue;
-
-    const current = statsByEmail.get(email) ?? {
+    const status = normalizeOrderStatus(order).status;
+    const current = (order.userId && statsByUser.get(order.userId)) || statsByEmail.get(email) || {
       orders: 0,
       spent: 0,
       lastOrder: order.createdAt,
     };
     current.orders += 1;
-    if (order.status !== "Cancelled") current.spent += order.total;
+    if (status === "Completed") current.spent += order.total;
     if (order.createdAt > current.lastOrder) current.lastOrder = order.createdAt;
-    statsByEmail.set(email, current);
+    if (order.userId) statsByUser.set(order.userId, current);
+    if (email) statsByEmail.set(email, current);
   }
 
   const withOrders = customers.filter(
-    (customer) => (statsByEmail.get(customer.email.toLowerCase())?.orders ?? 0) > 0
+    (customer) => ((statsByUser.get(customer.id) || statsByEmail.get(customer.email.toLowerCase()))?.orders ?? 0) > 0
   ).length;
   const totalSpend = orders
-    .filter((order) => order.status !== "Cancelled")
+    .filter((order) => normalizeOrderStatus(order).status === "Completed")
     .reduce((sum, order) => sum + order.total, 0);
 
   const formatDate = (value: string) => {
@@ -72,7 +74,7 @@ export default async function AdminCustomersPage() {
             { label: "Registered customers", value: customers.length, icon: "group" },
             { label: "Customers with orders", value: withOrders, icon: "shopping_bag" },
             {
-              label: "Customer revenue",
+              label: "Completed customer revenue",
               value: `PKR ${totalSpend.toLocaleString()}`,
               icon: "payments",
             },
@@ -119,7 +121,7 @@ export default async function AdminCustomersPage() {
                 <tr className="border-b border-[#c5c6ca]/40 text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">
                   <th className="pb-space-sm pr-space-sm">Customer</th>
                   <th className="pb-space-sm pr-space-sm">Contact</th>
-                  <th className="pb-space-sm pr-space-sm">City</th>
+                  <th className="pb-space-sm pr-space-sm">Profile address</th>
                   <th className="pb-space-sm pr-space-sm">Orders</th>
                   <th className="pb-space-sm pr-space-sm">Spend</th>
                   <th className="pb-space-sm">Joined</th>
@@ -127,7 +129,7 @@ export default async function AdminCustomersPage() {
               </thead>
               <tbody className="divide-y divide-[#c5c6ca]/30">
                 {customers.map((customer: User) => {
-                  const stats = statsByEmail.get(customer.email.toLowerCase());
+                  const stats = statsByUser.get(customer.id) || statsByEmail.get(customer.email.toLowerCase());
                   return (
                     <tr key={customer.id} className="align-middle">
                       <td className="py-space-sm pr-space-sm">
@@ -152,7 +154,7 @@ export default async function AdminCustomersPage() {
                         </p>
                       </td>
                       <td className="py-space-sm pr-space-sm text-[#44474a]">
-                        {customer.defaultShipping?.city || "—"}
+                        {[customer.defaultShipping?.address, customer.defaultShipping?.city, customer.defaultShipping?.province].filter(Boolean).join(", ") || "—"}
                       </td>
                       <td className="py-space-sm pr-space-sm font-semibold text-[#191c1b]">
                         {stats?.orders ?? 0}

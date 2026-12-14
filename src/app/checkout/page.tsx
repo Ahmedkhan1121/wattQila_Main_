@@ -24,7 +24,7 @@ const CITY_PROVINCE: Record<string, string> = {
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, isLoaded, subtotal, total, discount, promoCode } = useCart();
-  const { user } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
   const [step, setStep] = useState<1 | 2>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,7 +40,6 @@ export default function CheckoutPage() {
     province: "Sindh",
     address: "",
     postalCode: "",
-    deliveryNotes: "",
     paymentMethod: "whatsapp" as const,
   });
 
@@ -76,10 +75,10 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (
       !formData.fullName.trim() ||
-      formData.whatsapp.replace(/\D/g, "").length < 10 ||
+      (user?.phone || "").replace(/\D/g, "").length < 7 ||
       !formData.address.trim()
     ) {
-      setError("Please complete all required shipping fields, including WhatsApp.");
+      setError("Please complete your address and add a valid WhatsApp number in your profile.");
       return;
     }
     setError(null);
@@ -115,14 +114,11 @@ export default function CheckoutPage() {
           shipping: {
             fullName: formData.fullName,
             email: formData.email,
-            phone: formData.phone,
             city: formData.city,
             address: formData.address,
             province: formData.province,
             postalCode: formData.postalCode,
-            deliveryNotes: formData.deliveryNotes,
           },
-          whatsapp: formData.whatsapp,
           paymentMethod: formData.paymentMethod,
           promoCode: promoCode || undefined,
           userId: user?.id || undefined,
@@ -175,7 +171,7 @@ export default function CheckoutPage() {
 
   const stepper = [
     { n: "01", label: "Cart", state: "done" },
-    { n: "02", label: "Shipping", state: step === 1 ? "active" : "done" },
+    { n: "02", label: "Details", state: step === 1 ? "active" : "done" },
     { n: "03", label: "Order Review", state: step === 2 ? "active" : "upcoming" },
     { n: "04", label: "Confirmation", state: "upcoming" },
   ];
@@ -184,6 +180,25 @@ export default function CheckoutPage() {
     return (
       <main role="status" className="flex min-h-[70vh] w-full items-center justify-center bg-[#f9faf7] px-4 pt-20 text-center text-[13px] text-[#6b6e70] lg:pt-0">
         Checking your saved cart…
+      </main>
+    );
+  }
+
+  if (authLoading) {
+    return <main role="status" className="flex min-h-[70vh] items-center justify-center bg-[#f9faf7] px-4 text-sm text-[#6b6e70]">Checking your account…</main>;
+  }
+
+  if (!isAuthenticated || !user) {
+    const next = encodeURIComponent("/checkout");
+    return (
+      <main className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f9faf7] px-5 pt-20 text-center">
+        <span className="material-symbols-outlined text-4xl text-[#4d6700]">account_circle</span>
+        <h1 className="mt-4 text-2xl font-semibold text-[#191c1b]">Sign in to continue</h1>
+        <p className="mt-2 max-w-md text-sm leading-6 text-[#6b6e70]">Checkout uses the phone number saved in your WATTQILA profile, so you need an account to place an order.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href={`/account/login?next=${next}`} className="inline-flex h-11 items-center rounded-lg bg-[#bcf511] px-5 text-sm font-semibold text-[#151f00]">Sign in</Link>
+          <Link href={`/account/register?next=${next}`} className="inline-flex h-11 items-center rounded-lg border border-[#c5c6ca] px-5 text-sm font-semibold text-[#191c1b]">Create account</Link>
+        </div>
       </main>
     );
   }
@@ -261,10 +276,6 @@ export default function CheckoutPage() {
           </div>
         )}
         <div className="flex justify-between text-[#6b6e70]">
-          <span>Insured Freight</span>
-          <span className="font-bold uppercase text-[#4d6700]">Included</span>
-        </div>
-        <div className="flex justify-between text-[#6b6e70]">
           <span>GST &amp; Duties</span>
           <span className="font-semibold text-[#191c1b]">Included</span>
         </div>
@@ -291,7 +302,7 @@ export default function CheckoutPage() {
           <button
             type="button"
             onClick={() => (step === 1 ? router.push("/cart") : setStep(1))}
-            aria-label={step === 1 ? "Back to cart" : "Back to shipping"}
+            aria-label={step === 1 ? "Back to cart" : "Back to contact details"}
             className="flex h-11 w-11 items-center justify-center -ml-2 text-[#191c1b]"
           >
             <span className="material-symbols-outlined text-[22px]">arrow_back</span>
@@ -330,7 +341,7 @@ export default function CheckoutPage() {
                   Secure Checkout
                 </p>
                 <h1 className="mt-1 text-[28px] font-semibold leading-9 tracking-[-0.02em] text-[#191c1b] lg:text-[44px] lg:leading-[52px]">
-                  {step === 1 ? "Shipping & Delivery Information" : "Review & Confirm Order"}
+                  {step === 1 ? "Contact & Order Details" : "Review & Confirm Order"}
                 </h1>
                 <p className="mt-1 text-[13px] leading-5 text-[#6b6e70]">
                   {step === 1
@@ -400,7 +411,7 @@ export default function CheckoutPage() {
               <div className="lg:col-span-8">
                 {step === 1 ? (
                   <form onSubmit={handleNextStep} className="space-y-6">
-                    {/* Contact */}
+                    {/* Account contact */}
                     <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
                       <div className="flex items-center gap-3 border-b border-[#c5c6ca]/30 pb-4">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-[12px] font-bold text-white">1</span>
@@ -408,97 +419,19 @@ export default function CheckoutPage() {
                         <span className="ml-auto text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Step 1 of 2</span>
                       </div>
 
-                      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <div className="md:col-span-2">
-                          <label htmlFor="checkout-email" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">
-                            Email Address <span className="text-[#6b6e70]">(Optional for now)</span>
-                          </label>
-                          <div className="relative">
-                            <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-[#75777a]">alternate_email</span>
-                            <input
-                              type="email"
-                              id="checkout-email"
-                              name="email"
-                              value={formData.email}
-                              onChange={handleChange}
-                              placeholder="tariq@example.com"
-                              className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] pl-11 pr-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
-                            />
-                          </div>
-                          <p className="mt-1.5 text-[11px] text-[#6b6e70]">
-                            We may use it to contact you about this order. Email updates are not enabled yet.
-                          </p>
-                        </div>
-
-                        <div>
-                          <label htmlFor="checkout-fullName" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Full Name</label>
-                          <input
-                            type="text"
-                            id="checkout-fullName"
-                            name="fullName"
-                            required
-                            value={formData.fullName}
-                            onChange={handleChange}
-                            placeholder="e.g. Tariq Mehmood"
-                            className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
-                          />
-                        </div>
-
-                        <div>
-                          <label htmlFor="checkout-whatsapp" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">
-                            WhatsApp Number <span className="text-[#93000a]">*</span>
-                          </label>
-                          <div className="relative flex">
-                            <span className="inline-flex items-center rounded-l-lg border border-r-0 border-[#c5c6ca] bg-[#f3f4f1] px-3 text-[13px] font-semibold text-[#191c1b]">+92</span>
-                            <input
-                              type="tel"
-                              id="checkout-whatsapp"
-                              name="whatsapp"
-                              required
-                              value={formData.whatsapp}
-                              onChange={handleChange}
-                              placeholder="313-8886009"
-                              className="h-[50px] w-full rounded-r-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
-                            />
-                          </div>
-                          <p className="mt-1.5 text-[11px] text-[#6b6e70]">
-                            Required. We send the full order details to this chat after you confirm.
-                          </p>
-                        </div>
-
-                        <div>
-                          <label htmlFor="checkout-phone" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">
-                            Other Phone Number <span className="font-normal text-[#6b6e70]">(optional)</span>
-                          </label>
-                          <div className="relative flex">
-                            <span className="inline-flex items-center rounded-l-lg border border-r-0 border-[#c5c6ca] bg-[#f3f4f1] px-3 text-[13px] font-semibold text-[#191c1b]">+92</span>
-                            <input
-                              type="tel"
-                              id="checkout-phone"
-                              name="phone"
-                              value={formData.phone}
-                              onChange={handleChange}
-                              placeholder="300-1234567"
-                              className="h-[50px] w-full rounded-r-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
-                            />
-                          </div>
-                        </div>
+                      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Customer</p><p className="mt-1 break-words text-sm font-semibold text-[#191c1b]">{user.name}</p></div>
+                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Email</p><p className="mt-1 break-all text-sm font-semibold text-[#191c1b]">{user.email}</p></div>
+                        <div className="rounded-lg bg-[#f9faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">WhatsApp</p><p className="mt-1 break-words text-sm font-semibold text-[#191c1b]">{user.phone || "Add a number in your profile"}</p></div>
                       </div>
-
-                      <div className="mt-4 flex items-start gap-2 rounded-lg bg-[#f3f4f1] p-3 text-[12px] text-[#44474a]">
-                        <span className="material-symbols-outlined text-[18px] text-[#4d6700]">chat</span>
-                        <span>
-                          Your WhatsApp number is compulsory. After placing the order you will confirm it and
-                          the complete product details open directly in WhatsApp for the team to action.
-                        </span>
-                      </div>
+                      <Link href="/account#profile" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-[#4d6700] underline underline-offset-2">Manage account details</Link>
                     </section>
 
                     {/* Address */}
                     <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
                       <div className="flex items-center gap-3 border-b border-[#c5c6ca]/30 pb-4">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-[12px] font-bold text-white">2</span>
-                        <h2 className="text-[16px] font-semibold text-[#191c1b]">Delivery Address in Pakistan</h2>
+                        <h2 className="text-[16px] font-semibold text-[#191c1b]">Your Contact Address</h2>
                       </div>
 
                       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -517,7 +450,7 @@ export default function CheckoutPage() {
                         </div>
 
                         <div>
-                          <label htmlFor="checkout-city" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Destination City</label>
+                          <label htmlFor="checkout-city" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">City</label>
                           <select
                             name="city"
                             id="checkout-city"
@@ -532,9 +465,9 @@ export default function CheckoutPage() {
                             }}
                             className="h-[50px] w-full cursor-pointer rounded-lg border border-[#c5c6ca] bg-white px-4 text-[14px] outline-none focus:border-[#000000]"
                           >
-                            <option value="Karachi">Karachi (Same-Day / Scheduled Hub Available)</option>
-                            <option value="Lahore">Lahore (Armored Cargo 24h)</option>
-                            <option value="Islamabad">Islamabad / Rawalpindi (Tracked Freight)</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Islamabad">Islamabad / Rawalpindi</option>
                             <option value="Rawalpindi">Rawalpindi</option>
                             <option value="Peshawar">Peshawar</option>
                             <option value="Multan">Multan</option>
@@ -542,12 +475,12 @@ export default function CheckoutPage() {
                             <option value="Quetta">Quetta</option>
                             <option value="Sialkot">Sialkot</option>
                             <option value="Gujranwala">Gujranwala</option>
-                            <option value="Other">Other City (Nationwide)</option>
+                            <option value="Other">Other City</option>
                           </select>
                         </div>
 
                         <div>
-                          <label htmlFor="checkout-province" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Priority Grid Region / Province</label>
+                          <label htmlFor="checkout-province" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Province</label>
                           <select
                             name="province"
                             id="checkout-province"
@@ -577,19 +510,6 @@ export default function CheckoutPage() {
                             className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
                           />
                         </div>
-
-                        <div>
-                          <label htmlFor="checkout-deliveryNotes" className="mb-1.5 block text-[13px] font-medium text-[#191c1b]">Delivery Notes &amp; Drop-off Specifications</label>
-                          <input
-                            type="text"
-                            name="deliveryNotes"
-                            id="checkout-deliveryNotes"
-                            value={formData.deliveryNotes}
-                            onChange={handleChange}
-                            placeholder="e.g. Call before arrival, service elevator available"
-                            className="h-[50px] w-full rounded-lg border border-[#c5c6ca] bg-[#f9faf7] px-4 text-[14px] outline-none focus:border-[#000000] focus:bg-white"
-                          />
-                        </div>
                       </div>
                     </section>
 
@@ -616,12 +536,12 @@ export default function CheckoutPage() {
                     <section className="flex flex-col gap-4 rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                       <div className="flex items-start gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3f4f1] text-[#4d6700]">
-                          <span className="material-symbols-outlined text-[19px]">local_shipping</span>
+                          <span className="material-symbols-outlined text-[19px]">location_on</span>
                         </span>
                         <div>
                           <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Destination</p>
                           <p className="text-[13px] font-semibold text-[#191c1b]">
-                            {formData.fullName || "Valued Customer"} • {formData.phone || "Contact pending"}
+                            {user.name} • {user.phone || "Add a number in your profile"}
                           </p>
                           <p className="mt-0.5 text-[11px] text-[#6b6e70]">
                             {formData.address || "Address pending"}, {formData.city}, {formData.province}
@@ -634,7 +554,7 @@ export default function CheckoutPage() {
                         className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#c5c6ca]/50 px-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#4d6700] transition-colors hover:bg-[#f9faf7]"
                       >
                         <span className="material-symbols-outlined text-[16px]">edit</span>
-                        Edit Shipping Info
+                        Edit Contact Details
                       </button>
                     </section>
 
@@ -646,7 +566,7 @@ export default function CheckoutPage() {
                         <div>
                           <h2 className="text-[18px] font-semibold text-[#191c1b]">Confirm through WhatsApp</h2>
                           <p className="mt-1 text-[12px] leading-5 text-[#6b6e70]">
-                            No online payment is collected here. Your order is saved as Pending; when you confirm, WhatsApp opens with your contact, delivery address, products, quantities, and total ready to send.
+                            No online payment is collected here. Your order is saved as Pending; when you confirm, WhatsApp opens with your contact, contact address, products, quantities, and total ready to send.
                           </p>
                         </div>
                       </div>
@@ -656,7 +576,7 @@ export default function CheckoutPage() {
                       </div>
                       <p className="mt-4 flex items-start gap-2 text-[11px] leading-4 text-[#6b6e70]">
                         <span className="material-symbols-outlined text-[16px] text-[#4d6700]">info</span>
-                            Save it as pending, or confirm it now and open WhatsApp with the complete order message ready to send.
+                            Saving creates a Pending order. Opening WhatsApp moves it to Pending Confirmation; an admin confirms it after speaking with you.
                       </p>
                     </section>
                     <div className="hidden items-center justify-between gap-3 lg:flex">
@@ -666,7 +586,7 @@ export default function CheckoutPage() {
                         className="inline-flex h-11 items-center gap-1.5 text-[12px] font-semibold text-[#6b6e70] transition-colors hover:text-[#191c1b]"
                       >
                         <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                        Back to Shipping
+                        Back to Contact Details
                       </button>
                       <button
                         type="submit"
@@ -682,7 +602,7 @@ export default function CheckoutPage() {
                         disabled={isSubmitting}
                         className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#25D366] px-5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#102b18] disabled:opacity-50"
                       >
-                        {isSubmitting ? "Processing..." : "Confirm & Go to WhatsApp"}
+                        {isSubmitting ? "Processing..." : "Continue to WhatsApp"}
                         <span className="material-symbols-outlined text-[18px]">chat</span>
                       </button>
                     </div>
@@ -700,7 +620,7 @@ export default function CheckoutPage() {
                   <div className="space-y-3 rounded-xl border border-[#c5c6ca]/40 bg-[#edeeeb]/60 p-5">
                     {[
                       { icon: "verified_user", label: "Official Hardware Warranty" },
-                      { icon: "local_shipping", label: "Doorstep Physical Inspection" },
+                      { icon: "location_on", label: "Product support" },
                       { icon: "support_agent", label: "Local Engineering Support" },
                       { icon: "lock", label: "WhatsApp Order Confirmation" },
                     ].map((item) => (
@@ -739,7 +659,7 @@ export default function CheckoutPage() {
               disabled={isSubmitting}
               className="inline-flex h-11 shrink-0 items-center gap-1 rounded-lg bg-[#25D366] px-3 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#102b18] disabled:opacity-50"
             >
-              {isSubmitting ? "Processing..." : "Confirm on WhatsApp"}
+              {isSubmitting ? "Processing..." : "Go to WhatsApp"}
               <span className="material-symbols-outlined text-[16px]">chat</span>
             </button>
           </div>

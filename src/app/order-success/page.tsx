@@ -15,10 +15,6 @@ function OrderSuccessContent() {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Bank slip upload on receipt page
-  const [uploadingSlip, setUploadingSlip] = useState(false);
-  const [slipSuccess, setSlipSuccess] = useState(false);
-  const [slipError, setSlipError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
@@ -74,50 +70,6 @@ function OrderSuccessContent() {
     };
   }, [orderId, clearCart]);
 
-  const handleSlipUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !order) return;
-
-    if (file.size > 5 * 1024 * 1024) {
-      alert("File size exceeds 5MB limit.");
-      return;
-    }
-
-    setUploadingSlip(true);
-    setSlipError(null);
-    const reader = new FileReader();
-    reader.onloadend = async () => {
-      const base64 = reader.result as string;
-      try {
-        const res = await fetch("/api/orders/slip", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            orderId: order.id,
-            email: order.shipping?.email,
-            slipUrl: base64,
-          }),
-        });
-        const data = await res.json();
-
-        if (!res.ok) {
-          setSlipError(data.error || "Could not attach the payment slip.");
-          return;
-        }
-
-        setSlipSuccess(true);
-        const updated = (data.order as Order) ?? { ...order, slipUrl: base64 };
-        setOrder(updated);
-        sessionStorage.setItem("latest_order", JSON.stringify(updated));
-      } catch (err) {
-        setSlipError((err as Error).message || "Could not attach the payment slip.");
-      } finally {
-        setUploadingSlip(false);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
   const handleConfirmOrder = async () => {
     if (!order) return;
     setConfirming(true);
@@ -152,7 +104,7 @@ function OrderSuccessContent() {
   const itemCount = items.reduce((acc, item) => acc + (item.quantity || 0), 0);
   const resolvedWhatsappUrl = whatsappUrl
     ? whatsappUrl
-    : order && (order.status === "Confirmed" || order.status === "Done")
+    : order && (order.status === "Pending Confirmation" || order.status === "Confirmed" || order.status === "Completed")
     ? orderWhatsappLink(order)
     : null;
 
@@ -167,19 +119,19 @@ function OrderSuccessContent() {
               <span className="material-symbols-outlined text-[32px]">check_circle</span>
             </div>
             <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#4d6700]">
-              {order?.status === "Pending Verification" ? "Order Placed & Logged" : "Order Confirmed & Logged"}
+              {order?.status === "Pending" ? "Order Placed & Logged" : order?.status === "Pending Confirmation" ? "Awaiting team confirmation" : "Order status"}
             </p>
             <h1 className="mt-2 text-[28px] font-semibold leading-9 tracking-[-0.02em] text-[#191c1b] lg:text-[44px] lg:leading-[52px]">
               Thank You, {recipientName.split(" ")[0]}.
             </h1>
             <p className="mt-2 max-w-xl text-[13px] leading-5 text-[#6b6e70]">
-              {order?.status === "Pending Verification"
-                ? "Your order is saved and waiting for your confirmation. Confirm below to send the full order details to our team on WhatsApp."
-                : "Your order is confirmed. Send the prefilled details to our team on WhatsApp so they can follow up about payment and delivery."}
+              {order?.status === "Pending"
+                ? "Your order is saved as Pending. Continue to WhatsApp to open the prefilled order message."
+                : "Your current status is shown below. The WATTQILA team will confirm the order after speaking with you."}
             </p>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Order Reference</p>
               <p className="mt-1 font-mono text-[14px] font-bold text-[#191c1b]">
@@ -187,29 +139,22 @@ function OrderSuccessContent() {
               </p>
             </div>
             <div className="rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Estimated Arrival</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Order Status</p>
               <p className="mt-1 text-[14px] font-semibold text-[#4d6700]">
-                {order?.estimatedDelivery || "2 to 3 Business Days"}
-              </p>
-            </div>
-            <div className="rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Current Status</p>
-              <p className="mt-1 text-[14px] font-semibold text-[#191c1b]">
-                {order?.status || "Pending Verification"}
+                {order?.status || "Pending"}
               </p>
             </div>
           </div>
 
-          {order?.status === "Pending Verification" ? (
+          {order?.status === "Pending" ? (
             <div className="mt-6 rounded-xl border border-[#b9f208]/60 bg-[#f7ffe6] p-4 sm:p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <span className="material-symbols-outlined text-[22px] text-[#4d6700]">send</span>
                   <div>
-                    <p className="text-[14px] font-semibold text-[#191c1b]">Confirm your order</p>
+                    <p className="text-[14px] font-semibold text-[#191c1b]">Continue on WhatsApp</p>
                     <p className="mt-1 text-[12px] leading-5 text-[#6b6e70]">
-                      Confirming moves the order forward and opens WhatsApp with your complete order details
-                      ready to send to our team.
+                      Opening WhatsApp changes the status to Pending Confirmation. Admin confirms only after speaking with you.
                     </p>
                   </div>
                 </div>
@@ -220,7 +165,7 @@ function OrderSuccessContent() {
                   className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#17191b] px-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#4d6700] disabled:opacity-50"
                 >
                   <span className="material-symbols-outlined text-[18px]">chat</span>
-                  {confirming ? "Confirming..." : "Confirm Order"}
+                  {confirming ? "Opening WhatsApp..." : "Go to WhatsApp"}
                 </button>
               </div>
               {confirmError && (
@@ -235,9 +180,11 @@ function OrderSuccessContent() {
                 <div className="flex items-start gap-3">
                   <span className="material-symbols-outlined text-[22px] text-[#4d6700]">check_circle</span>
                   <div>
-                    <p className="text-[14px] font-semibold text-[#191c1b]">Order confirmed</p>
+                    <p className="text-[14px] font-semibold text-[#191c1b]">WhatsApp handoff</p>
                     <p className="mt-1 text-[12px] leading-5 text-[#6b6e70]">
-                      Send the prefilled order details to our team on WhatsApp to finish processing.
+                      {order?.status === "Pending Confirmation"
+                        ? "Your status is Pending Confirmation. This site cannot tell whether you sent the message; our team confirms after speaking with you."
+                        : `Current status: ${order?.status}. Contact the team on WhatsApp if you need help.`}
                     </p>
                   </div>
                 </div>
@@ -273,195 +220,29 @@ function OrderSuccessContent() {
           </div>
         </div>
       </section>
-
-      {/* Fulfillment stream */}
+      {/* What happens next */}
       <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
-        <div className="flex items-center justify-between border-b border-[#c5c6ca]/30 pb-3">
-          <h2 className="text-[16px] font-semibold text-[#191c1b]">Active Fulfillment Stream</h2>
-          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#4d6700]">Live</span>
-        </div>
-
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <h2 className="text-base font-semibold text-[#191c1b]">What happens next</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
-            { icon: "check_circle", title: "Order Placed & Logged", note: "Your order has been recorded and linked to your account." },
-            { icon: "refresh", title: "Verification & Calibration", note: "Payment details and hardware configuration are reviewed by our desk." },
-            { icon: "local_shipping", title: "Dispatch Preparation", note: "Packaging, labeling, and insured courier allocation are handled in Karachi." },
-            { icon: "verified_user", title: "Doorstep Handover", note: "Inspect the sealed crate and verify the unit before final release." },
-          ].map((stage, index) => (
-            <div key={stage.title} className="flex items-start gap-3 rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
-              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${index === 0 ? "bg-[#b9f208] text-[#151f00]" : "bg-[#edeeeb] text-[#191c1b]"}`}>
-                {index + 1}
-              </span>
-              <div>
-                <p className="text-[13px] font-semibold text-[#191c1b]">{stage.title}</p>
-                <p className="mt-0.5 text-[11px] leading-4 text-[#6b6e70]">{stage.note}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {order?.history && order.history.length > 0 && (
-          <div className="mt-5 space-y-3 border-t border-[#c5c6ca]/30 pt-5">
-            {order.history.map((entry, index) => (
-              <div key={index} className="flex items-start gap-2 text-[11px]">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#000000]" />
-                <div>
-                  <p className="font-semibold text-[#191c1b]">{entry.status}</p>
-                  {entry.note && <p className="text-[#6b6e70]">{entry.note}</p>}
-                  <p className="text-[10px] text-[#75777a]">
-                    {new Date(entry.timestamp).toLocaleString()}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {order?.courierName && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#c5c6ca]/40 bg-[#f3f4f1] p-4 text-[11px]">
-            <span className="inline-flex items-center gap-2 text-[#191c1b]">
-              <span className="material-symbols-outlined text-[18px] text-[#4d6700]">engineering</span>
-              Assigned Logistics: <strong>{order.courierName}</strong>
-            </span>
-            {order.trackingNumber && (
-              <span className="font-mono font-semibold text-[#4d6700]">{order.trackingNumber}</span>
-            )}
-          </div>
-        )}
+            ["1", "Order saved", "Your order details are linked to your account."],
+            ["2", "WhatsApp handoff", "Your message opens ready for you to send."],
+            ["3", "Team confirmation", "Our admin confirms after contacting you."],
+          ].map(([number, title, note]) => <li key={number} className="rounded-lg bg-[#f7f8f5] p-4"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#b9f208] text-sm font-bold">{number}</span><h3 className="mt-3 text-sm font-semibold">{title}</h3><p className="mt-1 text-xs leading-5 text-[#6b6e70]">{note}</p></li>)}
+        </ol>
       </section>
-
-      {/* Delivery + settlement */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 lg:col-span-7 sm:p-7">
-          <div className="flex items-center gap-2 border-b border-[#c5c6ca]/30 pb-3">
-            <span className="material-symbols-outlined text-[20px] text-[#4d6700]">pin_drop</span>
-            <h2 className="text-[16px] font-semibold text-[#191c1b]">Delivery &amp; Protocol Details</h2>
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Consignee</p>
-              <p className="mt-1 text-[13px] font-semibold text-[#191c1b]">{recipientName}</p>
-              <p className="text-[11px] text-[#6b6e70]">{order?.shipping?.phone || "Phone not provided"}</p>
-            </div>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Destination</p>
-              <p className="mt-1 text-[13px] font-semibold text-[#191c1b]">
-                {order?.shipping?.city || "City not set"}, {order?.shipping?.province || "Pakistan"}
-              </p>
-              <p className="text-[11px] text-[#6b6e70]">
-                {order?.shipping?.address || "Address as provided during checkout"}
-              </p>
-            </div>
-            <div className="sm:col-span-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Special Delivery Instructions</p>
-              <p className="mt-1 text-[12px] leading-5 text-[#44474a]">
-                {order?.shipping?.deliveryNotes || "No additional delivery instructions were provided."}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
-            <p className="text-[12px] font-semibold text-[#191c1b]">What happens upon delivery?</p>
-            <ol className="mt-3 space-y-2 text-[11px] leading-4 text-[#6b6e70]">
-              <li>1. Inspect the tamper-evident seal and outer crate before handover.</li>
-              <li>2. Verify unit condition, ports, and display readout with the technician.</li>
-              <li>3. Confirm receipt using the process required by the delivery team.</li>
-            </ol>
-          </div>
-        </section>
-
-        <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 lg:col-span-5 sm:p-7">
-          <div className="flex items-center gap-2 border-b border-[#c5c6ca]/30 pb-3">
-            <span className="material-symbols-outlined text-[20px] text-[#4d6700]">account_balance</span>
-            <h2 className="text-[16px] font-semibold text-[#191c1b]">Order Total &amp; Contact</h2>
-          </div>
-          <div className="mt-4 space-y-3 text-[12px]">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Payment Arrangement</p>
-              <p className="mt-1 font-semibold capitalize text-[#191c1b]">
-                {order?.paymentMethod === "whatsapp" ? "Arrange with our team on WhatsApp" : order?.paymentMethod?.replace("_", " ") || "Pending"}
-              </p>
-            </div>
-            {order?.paymentReference && (
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Transaction Reference</p>
-                <p className="mt-1 font-mono font-semibold text-[#191c1b]">{order.paymentReference}</p>
-              </div>
-            )}
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">Confirmation Email</p>
-              <p className="mt-1 break-all font-semibold text-[#191c1b]">
-                {order?.shipping?.email || "Not provided"}
-              </p>
-            </div>
-            <div className="flex items-baseline justify-between border-t border-[#c5c6ca]/30 pt-3">
-              <span className="text-[12px] font-bold text-[#191c1b]">Order Total</span>
-              <span className="text-[20px] font-bold text-[#191c1b]">
-                PKR {(order?.total || 0).toLocaleString()}
-              </span>
-            </div>
-            <p className="text-[10px] text-[#6b6e70]">All applicable federal and provincial duties are included.</p>
-          </div>
-
-          {/* Bank Transfer Slip Upload Section */}
-          {order?.paymentMethod === "bank_transfer" && (
-            <div className="mt-5 space-y-3 rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7] p-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase text-[#191c1b]">
-                  Bank Transfer Verification Slip
-                </span>
-                <span className="text-[10px] font-bold text-[#4d6700]">Accounts Desk Review</span>
-              </div>
-
-              {slipSuccess && (
-                <div className="rounded-lg bg-[#bcf511]/30 p-2.5 text-[12px] font-bold text-[#151f00]">
-                  ✓ Bank slip uploaded successfully! Accounts desk will review.
-                </div>
-              )}
-
-              {slipError && (
-                <div className="rounded-lg bg-[#ffdad6] p-2.5 text-[12px] font-bold text-[#93000a]">
-                  {slipError}
-                </div>
-              )}
-
-              {order.slipUrl ? (
-                <div className="flex items-center justify-between text-[11px] font-semibold text-[#4d6700]">
-                  <span className="inline-flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px]">check_circle</span>
-                    Screenshot Attached
-                  </span>
-                  <a
-                    href={order.slipUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline hover:text-[#191c1b]"
-                  >
-                    View Receipt Slip
-                  </a>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <p className="text-[11px] text-[#6b6e70]">
-                    Attach your transfer screenshot to fast-track same-day dispatch verification.
-                  </p>
-                  <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-[#000000] px-4 text-[11px] font-bold text-white transition-colors hover:bg-[#1a1c1e]">
-                    <span className="material-symbols-outlined text-[16px]">upload_file</span>
-                    <span>{uploadingSlip ? "Uploading..." : "Attach Payment Slip"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleSlipUpload}
-                      disabled={uploadingSlip}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-              )}
-            </div>
-          )}
-        </section>
-      </div>
+      {/* Customer contact details */}
+      <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
+        <div className="flex items-center gap-2 border-b border-[#c5c6ca]/30 pb-3"><span className="material-symbols-outlined text-xl text-[#4d6700]">person_pin_circle</span><h2 className="text-base font-semibold">Customer contact details</h2></div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Name</p><p className="mt-1 text-sm font-semibold">{recipientName}</p></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Phone / WhatsApp</p><p className="mt-1 text-sm font-semibold">{order?.whatsapp || order?.shipping?.phone || "Not provided"}</p></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Email</p><p className="mt-1 break-all text-sm font-semibold">{order?.shipping?.email || "Not provided"}</p></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">City</p><p className="mt-1 text-sm font-semibold">{order?.shipping?.city || "Not set"}, {order?.shipping?.province || ""}</p></div>
+          <div className="sm:col-span-2 lg:col-span-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#6b6e70]">Contact address</p><p className="mt-1 break-words text-sm">{order?.shipping?.address || "Not provided"}</p></div>
+          <div className="sm:col-span-2 lg:col-span-4 border-t border-[#e8e9e5] pt-4"><div className="flex items-baseline justify-between"><span className="text-sm font-bold">Order total</span><span className="text-xl font-bold">PKR {(order?.total || 0).toLocaleString()}</span></div><p className="mt-1 text-[11px] text-[#6b6e70]">No online payment is collected on this website; coordinate payment with our team.</p></div>
+        </div>
+      </section>
 
       {/* Order details */}
       <section className="rounded-xl border border-[#c5c6ca]/40 bg-white p-5 sm:p-7">
@@ -470,7 +251,7 @@ function OrderSuccessContent() {
             Order Details ({itemCount} {itemCount === 1 ? "Item" : "Items"})
           </h2>
           <span className="rounded-full bg-[#f3f4f1] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b6e70]">
-            Confirmed
+            {order?.status || "Pending"}
           </span>
         </div>
 
@@ -513,8 +294,8 @@ function OrderSuccessContent() {
             </span>
           </div>
           <div className="flex justify-between text-[#6b6e70]">
-            <span>Insured Delivery</span>
-            <span className="font-semibold text-[#4d6700]">Included</span>
+            <span>Payment</span>
+            <span className="font-semibold text-[#191c1b]">Coordinate on WhatsApp</span>
           </div>
           <div className="flex items-baseline justify-between border-t border-[#c5c6ca]/30 pt-3">
             <span className="font-bold text-[#191c1b]">Order Total</span>
@@ -544,7 +325,7 @@ function OrderSuccessContent() {
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#000000] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#1a1c1e]"
           >
             <span className="material-symbols-outlined text-[18px]">headset_mic</span>
-            Dispatch Coordination
+            Contact WATTQILA
           </Link>
         </div>
       </section>
@@ -566,7 +347,7 @@ export default function OrderSuccessPage() {
             alt="WATTQILA"
             className="h-8 w-auto object-contain"
           />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4d6700]">Secure</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4d6700]">Order status</span>
         </div>
         <span className="inline-flex h-11 items-center text-[#6b6e70]">
           <span className="material-symbols-outlined text-[20px]">help_outline</span>
@@ -577,7 +358,7 @@ export default function OrderSuccessPage() {
         <div className="mx-auto w-full max-w-[1360px] wq-gutter">
           {/* Mobile stepper */}
           <div className="mb-6 grid grid-cols-4 gap-2 lg:hidden">
-            {["Cart", "Ship", "Pay", "Done"].map((label, index) => (
+            {["Cart", "Contact", "WhatsApp", "Done"].map((label, index) => (
               <div key={label} className="flex flex-col gap-1.5">
                 <div className={`h-1.5 w-full rounded-full ${index === 3 ? "bg-[#b9f208]" : "bg-[#000000]"}`} />
                 <span className={`text-[10px] font-bold uppercase tracking-[0.08em] ${index === 3 ? "text-[#4d6700]" : "text-[#6b6e70]"}`}>
@@ -590,7 +371,7 @@ export default function OrderSuccessPage() {
           <Suspense
             fallback={
               <div className="rounded-xl border border-[#c5c6ca]/40 bg-white p-12 text-center text-sm text-[#6b6e70]">
-                Loading confirmed order...
+                Loading your order...
               </div>
             }
           >
