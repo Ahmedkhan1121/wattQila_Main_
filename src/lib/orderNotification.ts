@@ -19,7 +19,7 @@ function escapeHtml(value: string): string {
 }
 
 /** Builds the admin follow-up email for a newly placed pending order. */
-export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
+export function buildPendingOrderEmail(order: Order, status: "Pending" | "Pending Confirmation" = "Pending"): PendingOrderEmail {
   const products = order.items.map((item) => ({
     name: item.name,
     quantity: item.quantity,
@@ -39,15 +39,15 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
   });
 
   const text = [
-    `New pending order: ${order.id}`,
+    `${status === "Pending" ? "New pending checkout" : "WhatsApp handoff awaiting confirmation"}: ${order.id}`,
     `Placed: ${createdAt}`,
     "",
     "CUSTOMER DETAILS",
-    `Name: ${order.shipping.fullName}`,
+    `Name: ${order.shipping.fullName || "Not provided yet"}`,
     `Phone: ${order.shipping.phone || "Not provided"}`,
-    `WhatsApp: ${order.whatsapp}`,
+    `WhatsApp: ${order.whatsapp || "Not provided yet"}`,
     ...(order.shipping.email ? [`Email: ${order.shipping.email}`] : []),
-    `Address: ${address}`,
+    `Address: ${address || "Not provided yet"}`,
     "",
     "ORDER DETAILS",
     ...products.map((item) => `${item.name} — Qty ${item.quantity} × ${item.unitPrice} = ${item.lineTotal}`),
@@ -55,7 +55,7 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
     ...(order.discount ? [`Discount: -${formatPKR(order.discount)}`] : []),
     `Order total: ${formatPKR(order.total)}`,
     "",
-    "Status: Pending customer confirmation",
+    `Status: ${status}${status === "Pending" ? " — customer has not completed checkout details" : " — WhatsApp handoff opened; admin confirmation is still required"}`,
   ].join("\n");
 
   const productRows = products.map((item) => `
@@ -67,11 +67,11 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
     </tr>`).join("");
 
   const detailRows = [
-    ["Name", order.shipping.fullName],
+    ["Name", order.shipping.fullName || "Not provided yet"],
     ["Phone", order.shipping.phone || "Not provided"],
-    ["WhatsApp", order.whatsapp],
+    ["WhatsApp", order.whatsapp || "Not provided yet"],
     ...(order.shipping.email ? [["Email", order.shipping.email]] : []),
-    ["Address", address],
+    ["Address", address || "Not provided yet"],
   ].map(([label, value]) => `
     <tr><th style="padding:7px 12px;text-align:left;color:#6b7280;font-weight:500">${escapeHtml(label)}</th>
     <td style="padding:7px 12px;color:#111827">${escapeHtml(value)}</td></tr>`).join("");
@@ -79,8 +79,8 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
   const html = `<!doctype html><html><body style="margin:0;background:#f6f7f4;font-family:Arial,sans-serif;color:#191c1b">
     <main style="max-width:680px;margin:24px auto;padding:24px;background:#fff;border:1px solid #e5e7eb;border-radius:12px">
       <p style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#4d6700">WATTQILA · ORDER FOLLOW-UP</p>
-      <h1 style="font-size:24px;margin:8px 0">Pending order ${escapeHtml(order.id)}</h1>
-      <p style="color:#6b7280">Placed ${escapeHtml(createdAt)} · Waiting for customer confirmation</p>
+      <h1 style="font-size:24px;margin:8px 0">${status === "Pending" ? "Pending checkout" : "Pending Confirmation"} ${escapeHtml(order.id)}</h1>
+      <p style="color:#6b7280">Placed ${escapeHtml(createdAt)} · ${status === "Pending" ? "Customer has not completed checkout details yet" : "WhatsApp handoff opened; admin confirmation is still required"}</p>
       <h2 style="font-size:17px;margin:24px 0 8px">Customer details</h2>
       <table style="width:100%;border-collapse:collapse">${detailRows}</table>
       <h2 style="font-size:17px;margin:24px 0 8px">Order details</h2>
@@ -91,10 +91,10 @@ export function buildPendingOrderEmail(order: Order): PendingOrderEmail {
       <p style="text-align:right;color:#6b7280">Subtotal: ${escapeHtml(formatPKR(order.subtotal))}</p>
       ${order.discount ? `<p style="text-align:right;color:#4d6700">Discount: -${escapeHtml(formatPKR(order.discount))}</p>` : ""}
       <p style="text-align:right;font-size:18px;font-weight:bold">Order total: ${escapeHtml(formatPKR(order.total))}</p>
-      <p style="margin-top:24px;padding:12px;background:#f7ffe6;border-radius:8px">Follow up with the customer on WhatsApp when convenient.</p>
+      <p style="margin-top:24px;padding:12px;background:#f7ffe6;border-radius:8px">${status === "Pending" ? "This order was saved when checkout opened. Contact details may not be complete yet." : "Opening WhatsApp does not prove the message was sent. Confirm only after speaking with the customer."}</p>
     </main></body></html>`;
 
-  return { subject: `Pending order ${order.id} — customer follow-up`, text, html };
+  return { subject: `${status} order ${order.id} — customer follow-up`, text, html };
 }
 
 export type OrderNotificationResult = MailDeliveryResult;
@@ -186,11 +186,11 @@ export async function sendPasswordResetEmail(email: string, name: string, token:
 }
 
 /** Sends a pending-order alert to the configured operations inbox. */
-export async function sendPendingOrderEmail(order: Order): Promise<OrderNotificationResult> {
+export async function sendPendingOrderEmail(order: Order, status: "Pending" | "Pending Confirmation" = "Pending"): Promise<OrderNotificationResult> {
   const recipient = process.env.ORDER_NOTIFICATION_EMAIL?.trim();
   if (!recipient) return "not_configured";
 
-  const email = buildPendingOrderEmail(order);
+  const email = buildPendingOrderEmail(order, status);
   return sendMail({ to: recipient, ...email });
 }
 

@@ -185,6 +185,10 @@ export interface Order {
   userId?: string;
   /** Required WhatsApp number used for the order confirmation chat. */
   whatsapp: string;
+  /** Identifies a checkout draft so retries reuse one Pending order. */
+  checkoutKey?: string;
+  /** True until the customer submits the checkout contact details. */
+  checkoutDraft?: boolean;
   confirmedAt?: string;
   completedAt?: string;
   cancelledAt?: string;

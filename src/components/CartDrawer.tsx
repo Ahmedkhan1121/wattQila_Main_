@@ -27,22 +27,22 @@ export default function CartDrawer() {
         onClick={() => setIsCartOpen(false)}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="animate-drawer-in w-screen max-w-md bg-[#f9faf7] shadow-2xl flex flex-col border-l border-[#c5c6ca]/40">
+      <div className="fixed inset-y-0 right-0 flex w-full min-w-0 max-w-full sm:w-[min(100vw,28rem)]">
+        <div className="animate-drawer-in flex h-full w-full min-w-0 max-w-full flex-col border-l border-[#c5c6ca]/40 bg-[#f9faf7] shadow-2xl">
           {/* Drawer Header */}
-          <div className="px-6 py-5 bg-white border-b border-[#c5c6ca]/30 flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center justify-between gap-3 border-b border-[#c5c6ca]/30 bg-white px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex min-w-0 items-center gap-2">
               <span className="material-symbols-outlined text-[#191c1b] text-xl">
                 shopping_bag
               </span>
-              <h2 className="text-lg font-bold text-[#191c1b]">
+              <h2 className="min-w-0 truncate text-base font-bold text-[#191c1b] sm:text-lg">
                 Your Cart ({items.reduce((acc, i) => acc + i.quantity, 0)})
               </h2>
             </div>
             <button
               type="button"
               onClick={() => setIsCartOpen(false)}
-              className="w-11 h-11 rounded-full bg-[#f3f4f1] text-[#44474a] hover:text-[#191c1b] flex items-center justify-center transition-colors"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f3f4f1] text-[#44474a] transition-colors hover:text-[#191c1b]"
               aria-label="Close cart"
             >
               <span className="material-symbols-outlined text-[18px]">
@@ -52,15 +52,15 @@ export default function CartDrawer() {
           </div>
 
           {/* Order and payment details */}
-          <div className="bg-[#bcf511]/20 px-6 py-2.5 border-b border-[#bcf511]/30 flex items-center gap-2 text-xs font-semibold text-[#151f00]">
-            <span className="material-symbols-outlined text-[16px] text-[#4d6700]">
+          <div className="flex min-w-0 items-start gap-2 border-b border-[#bcf511]/30 bg-[#bcf511]/20 px-4 py-3 text-xs font-semibold leading-5 text-[#151f00] sm:px-6">
+            <span className="material-symbols-outlined mt-0.5 shrink-0 text-[16px] text-[#4d6700]">
               verified
             </span>
-            <span>No online payment — confirm your order with us on WhatsApp</span>
+            <span className="min-w-0 break-words">No online payment — confirm your order with us on WhatsApp</span>
           </div>
 
           {/* Item List */}
-          <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:px-6">
             {!isLoaded ? (
               <p role="status" className="py-16 text-center text-sm text-[#6b6e70]">
                 Checking your saved cart…
@@ -91,9 +91,9 @@ export default function CartDrawer() {
               items.map(({ product, quantity, expansionTier = 0 }) => (
                 <div
                   key={`${product.id}-${expansionTier}`}
-                  className="wq-card shadow-xs bg-white p-4 border border-[#c5c6ca]/30 flex gap-3.5 items-center"
+                  className="wq-card flex min-w-0 items-center gap-3 border border-[#c5c6ca]/30 bg-white p-3 shadow-xs sm:gap-3.5 sm:p-4"
                 >
-                  <div className="w-20 h-20 rounded-xl bg-[#f3f4f1] flex items-center justify-center p-2 shrink-0 border border-[#c5c6ca]/20">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#c5c6ca]/20 bg-[#f3f4f1] p-2 sm:h-20 sm:w-20">
                     <img
                       src={product.image}
                       alt={product.name}
@@ -101,11 +101,11 @@ export default function CartDrawer() {
                     />
                   </div>
 
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm text-[#191c1b] truncate">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="break-words text-sm font-bold leading-5 text-[#191c1b]">
                       {product.name}
                     </h4>
-                    <p className="text-xs text-[#6b6e70] mt-0.5">
+                    <p className="mt-0.5 break-words text-[11px] leading-4 text-[#6b6e70] sm:text-xs">
                       {(product.capacityWh + expansionCapacity(expansionTier)).toLocaleString()} Wh • {product.acContinuousW}W Pure Sine
                       {expansionTier > 0 && ` • +${expansionTier} Expansion Pack${expansionTier > 1 ? "s" : ""}`}
                     </p>
@@ -113,23 +113,23 @@ export default function CartDrawer() {
                       PKR {((product.price + expansionPrice(expansionTier)) * quantity).toLocaleString()}
                     </p>
 
-                    <div className="flex items-center justify-between mt-2">
-                      <div className="flex items-center border border-[#c5c6ca]/40 rounded-lg overflow-hidden bg-[#f9faf7]">
+                    <div className="mt-2 flex min-w-0 flex-wrap items-center justify-start gap-x-2 gap-y-1.5 sm:justify-between sm:gap-x-3">
+                      <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-[#c5c6ca]/40 bg-[#f9faf7]">
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, quantity - 1, expansionTier)}
-                          className="w-11 h-11 flex items-center justify-center hover:bg-[#edeeeb] text-[#191c1b]"
+                          className="flex h-10 w-9 items-center justify-center text-[#191c1b] hover:bg-[#edeeeb] sm:h-11 sm:w-11"
                           aria-label="Decrease quantity"
                         >
                           -
                         </button>
-                        <span className="w-8 text-center text-xs font-bold">
+                        <span className="w-7 text-center text-xs font-bold sm:w-8">
                           {quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, quantity + 1, expansionTier)}
-                          className="w-11 h-11 flex items-center justify-center hover:bg-[#edeeeb] text-[#191c1b]"
+                          className="flex h-10 w-9 items-center justify-center text-[#191c1b] hover:bg-[#edeeeb] sm:h-11 sm:w-11"
                           aria-label="Increase quantity"
                         >
                           +
@@ -139,7 +139,7 @@ export default function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => removeFromCart(product.id, expansionTier)}
-                        className="text-xs text-[#ba1a1a] hover:underline font-medium min-h-11 inline-flex items-center"
+                        className="inline-flex min-h-10 items-center text-xs font-medium text-[#ba1a1a] hover:underline sm:min-h-11"
                       >
                         Remove
                       </button>
@@ -152,21 +152,21 @@ export default function CartDrawer() {
 
           {/* Drawer Footer */}
           {isLoaded && items.length > 0 && (
-            <div className="px-6 py-5 bg-white border-t border-[#c5c6ca]/30 space-y-3">
+            <div className="space-y-3 border-t border-[#c5c6ca]/30 bg-white px-4 py-4 sm:px-6 sm:py-5">
               <div className="space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#44474a]">
+                <div className="flex min-w-0 items-baseline justify-between gap-3 text-[#44474a]">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-[#191c1b]">
+                  <span className="shrink-0 text-right font-semibold tabular-nums text-[#191c1b]">
                     PKR {subtotal.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#44474a]">
-                  <span>WhatsApp Order Confirmation</span>
-                  <span className="text-[#4d6700] font-bold">FREE</span>
+                <div className="flex min-w-0 items-baseline justify-between gap-3 text-[#44474a]">
+                  <span className="min-w-0 break-words">WhatsApp Order Confirmation</span>
+                  <span className="shrink-0 font-bold text-[#4d6700]">FREE</span>
                 </div>
-                <div className="flex justify-between text-[#191c1b] text-base font-extrabold pt-2 border-t border-[#c5c6ca]/30">
-                  <span>Total Amount</span>
-                  <span className="text-lg">PKR {total.toLocaleString()}</span>
+                <div className="flex min-w-0 items-baseline justify-between gap-3 border-t border-[#c5c6ca]/30 pt-2 text-base font-extrabold text-[#191c1b]">
+                  <span className="min-w-0">Total Amount</span>
+                  <span className="shrink-0 text-right text-lg tabular-nums">PKR {total.toLocaleString()}</span>
                 </div>
               </div>
 
@@ -174,7 +174,7 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={() => setIsCartOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-11 py-3.5 rounded-xl bg-[#bcf511] hover:bg-[#b9f208] text-[#151f00] font-bold text-sm tracking-wide transition-all shadow-md"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#bcf511] px-3 py-3 text-center text-sm font-bold tracking-wide text-[#151f00] shadow-md transition-all hover:bg-[#b9f208]"
                 >
                   <span>Proceed to Checkout</span>
                   <span className="material-symbols-outlined text-[18px]">

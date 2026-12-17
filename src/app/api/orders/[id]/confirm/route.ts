@@ -3,6 +3,7 @@ import { canAccessOrder } from "@/lib/orderAccess";
 import { getOrderById, markOrderPendingConfirmation } from "@/lib/storage";
 import { orderWhatsappLink } from "@/lib/whatsapp";
 import { normalizeOrderStatus } from "@/lib/orderWorkflow";
+import { sendPendingOrderEmail } from "@/lib/orderNotification";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -39,6 +40,9 @@ export async function POST(_request: Request, { params }: Context) {
     }
     const updated = result.order;
     if (!updated) return NextResponse.json({ error: "Order not found" }, { status: 404 });
+
+    const emailResult = await sendPendingOrderEmail(updated, "Pending Confirmation");
+    if (emailResult === "failed") console.error("Pending Confirmation email delivery failed");
 
     return NextResponse.json({
       success: true,

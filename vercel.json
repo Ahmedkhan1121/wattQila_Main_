@@ -1,9 +1,3 @@
 {
-  "buildCommand": "node scripts/vercel-build.mjs",
-  "crons": [
-    {
-      "path": "/api/cron/order-digest",
-      "schedule": "0 17 * * *"
-    }
-  ]
+  "buildCommand": "node scripts/vercel-build.mjs"
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -71,6 +71,10 @@ export default function CheckoutPage() {
   const [step, setStep] = useState<1 | 2>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [draftOrderId, setDraftOrderId] = useState<string | null>(null);
+  const [isDraftSaving, setIsDraftSaving] = useState(false);
+  const draftRequestRef = useRef<string | null>(null);
+  const cartSignature = items.map((item) => `${item.product.id}:${item.quantity}:${item.expansionTier ?? 0}`).sort().join("|");
 
   // Form State
   const [formData, setFormData] = useState({
@@ -103,6 +107,62 @@ export default function CheckoutPage() {
       );
     }
   }, [user]);
+
+  // Save one Pending order as soon as an authenticated customer opens checkout,
+  // even if they leave before completing the contact form.
+  useEffect(() => {
+    if (!isLoaded || authLoading || !user || !items.length || !cartSignature) return;
+    const storageKey = `wattqila-checkout:${user.id}:${cartSignature}`;
+    if (draftRequestRef.current === storageKey) return;
+    draftRequestRef.current = storageKey;
+    setIsDraftSaving(true);
+
+    void (async () => {
+      try {
+        const cachedOrderId = sessionStorage.getItem(`${storageKey}:order`);
+        if (cachedOrderId) {
+          const existingResponse = await fetch(`/api/orders?id=${encodeURIComponent(cachedOrderId)}`, { cache: "no-store" });
+          if (existingResponse.ok) {
+            const existingData = await existingResponse.json();
+            if (existingData.order?.status === "Pending" && existingData.order?.checkoutDraft) {
+              setDraftOrderId(existingData.order.id);
+              return;
+            }
+          }
+          sessionStorage.removeItem(`${storageKey}:order`);
+        }
+
+        let checkoutKey = sessionStorage.getItem(`${storageKey}:key`);
+        if (!checkoutKey) {
+          checkoutKey = window.crypto.randomUUID();
+          sessionStorage.setItem(`${storageKey}:key`, checkoutKey);
+        }
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            intent: "draft",
+            checkoutKey,
+            paymentMethod: "whatsapp",
+            items: items.map((item) => ({
+              productId: item.product.id,
+              quantity: item.quantity,
+              expansionTier: item.expansionTier ?? 0,
+            })),
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not save your pending checkout");
+        setDraftOrderId(data.order.id);
+        sessionStorage.setItem(`${storageKey}:order`, data.order.id);
+      } catch (draftError) {
+        draftRequestRef.current = null;
+        setError((draftError as Error).message || "Could not save your pending checkout");
+      } finally {
+        setIsDraftSaving(false);
+      }
+    })();
+  }, [isLoaded, authLoading, user, cartSignature]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -153,6 +213,7 @@ export default function CheckoutPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          orderId: draftOrderId || undefined,
           items: orderItems,
           shipping: {
             fullName: formData.fullName,
@@ -623,7 +684,7 @@ export default function CheckoutPage() {
                       </div>
                       <p className="mt-4 flex items-start gap-2 text-[11px] leading-4 text-[#6b6e70]">
                         <span className="material-symbols-outlined text-[16px] text-[#4d6700]">info</span>
-                            Saving creates a Pending order. Opening WhatsApp moves it to Pending Confirmation; an admin confirms it after speaking with you.
+                            Opening checkout saves a Pending order automatically. Opening WhatsApp moves it to Pending Confirmation; an admin confirms it after speaking with you.
                       </p>
                     </section>
                     <div className="hidden items-center justify-between gap-3 lg:flex">
@@ -638,7 +699,7 @@ export default function CheckoutPage() {
                       <button
                         type="submit"
                         data-intent="pending"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || isDraftSaving}
                         className="inline-flex h-12 items-center gap-2 rounded-lg border border-[#c5c6ca]/50 bg-white px-5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#191c1b] disabled:opacity-50"
                       >
                         Save as Pending
@@ -646,10 +707,10 @@ export default function CheckoutPage() {
                       <button
                         type="submit"
                         data-intent="whatsapp"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || isDraftSaving}
                         className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#25D366] px-5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#102b18] disabled:opacity-50"
                       >
-                        {isSubmitting ? "Processing..." : "Continue to WhatsApp"}
+                        {isDraftSaving ? "Saving checkout..." : isSubmitting ? "Processing..." : "Continue to WhatsApp"}
                         <span className="material-symbols-outlined text-[18px]">chat</span>
                       </button>
                     </div>
@@ -694,7 +755,7 @@ export default function CheckoutPage() {
               type="submit"
               form="payment-form"
               data-intent="pending"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isDraftSaving}
               className="inline-flex h-11 shrink-0 items-center rounded-lg border border-[#c5c6ca]/50 bg-white px-3 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#191c1b] disabled:opacity-50"
             >
               Save Pending
@@ -703,10 +764,10 @@ export default function CheckoutPage() {
               type="submit"
               form="payment-form"
               data-intent="whatsapp"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isDraftSaving}
               className="inline-flex h-11 shrink-0 items-center gap-1 rounded-lg bg-[#25D366] px-3 text-[10px] font-semibold uppercase tracking-[0.04em] text-[#102b18] disabled:opacity-50"
             >
-              {isSubmitting ? "Processing..." : "Go to WhatsApp"}
+              {isDraftSaving ? "Saving checkout..." : isSubmitting ? "Processing..." : "Go to WhatsApp"}
               <span className="material-symbols-outlined text-[16px]">chat</span>
             </button>
           </div>

@@ -23,6 +23,7 @@ import {
   transitionOrderStatus,
 } from "@/lib/storage";
 import { normalizeOrderStatus, WORKFLOW_ORDER_STATUSES } from "@/lib/orderWorkflow";
+import { sendPendingOrderEmail } from "@/lib/orderNotification";
 
 export const runtime = "nodejs";
 
@@ -81,7 +82,8 @@ export async function POST(request: Request) {
   const body = parsedBody.body;
 
   const rawItems = body.items;
-  const shipping = body.shipping as Order["shipping"] | undefined;
+  const isDraft = body.intent === "draft";
+  const shippingInput = body.shipping as Partial<Order["shipping"]> | undefined;
   const session = await getSession();
   if (!session || session.role !== "customer") {
     return error("Please sign in or register before placing an order", 401);
@@ -91,34 +93,6 @@ export async function POST(request: Request) {
   if (!Array.isArray(rawItems) || rawItems.length === 0 || rawItems.length > 20) {
     return error("A cart with 1 to 20 items is required", 400);
   }
-  const orderName = typeof shipping?.fullName === "string" ? shipping.fullName.trim() : "";
-  const email = typeof shipping?.email === "string" ? shipping.email.trim().toLowerCase() : "";
-  const orderPhone = typeof shipping?.phone === "string" ? shipping.phone.trim() : "";
-  if (
-    !shipping ||
-    !orderName ||
-    !email ||
-    !orderPhone ||
-    typeof shipping.city !== "string" ||
-    !shipping.city.trim() ||
-    typeof shipping.address !== "string" ||
-    !shipping.address.trim()
-  ) {
-    return error("A contact address is required", 400);
-  }
-  if (
-    orderName.length > 120 || email.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    orderPhone.replace(/\D/g, "").length < 7 || orderPhone.length > 24 ||
-    shipping.address.trim().length > 300 || shipping.city.trim().length > 80 ||
-    typeof shipping.province !== "string" || shipping.province.length > 80 ||
-    (shipping.postalCode !== undefined && (typeof shipping.postalCode !== "string" || shipping.postalCode.length > 30))
-  ) {
-    return error("One or more contact address fields exceed the allowed format or length", 400);
-  }
-
-  const whatsapp = orderPhone;
-
   // Never trust client-supplied prices: resolve every line item from the catalog.
   const catalog = await listProducts();
   const items: Order["items"] = [];
@@ -173,6 +147,33 @@ export async function POST(request: Request) {
     return error("Orders must be confirmed through WhatsApp", 400);
   }
 
+  const profileShipping = customer.defaultShipping || {};
+  const shipping: Order["shipping"] = {
+    fullName: typeof shippingInput?.fullName === "string" ? shippingInput.fullName.trim() : customer.name.trim(),
+    email: typeof shippingInput?.email === "string" ? shippingInput.email.trim().toLowerCase() : customer.email.trim().toLowerCase(),
+    phone: typeof shippingInput?.phone === "string" ? shippingInput.phone.trim() : customer.phone.trim(),
+    address: typeof shippingInput?.address === "string" ? shippingInput.address.trim() : profileShipping.address?.trim() || "",
+    city: typeof shippingInput?.city === "string" ? shippingInput.city.trim() : profileShipping.city?.trim() || "",
+    province: typeof shippingInput?.province === "string" ? shippingInput.province.trim() : profileShipping.province?.trim() || "",
+    postalCode: typeof shippingInput?.postalCode === "string" ? shippingInput.postalCode.trim() : profileShipping.postalCode?.trim() || "",
+  };
+  const orderName = shipping.fullName;
+  const email = shipping.email;
+  const orderPhone = shipping.phone;
+  if (!isDraft && (!orderName || !email || !orderPhone || !shipping.city || !shipping.address)) {
+    return error("A contact address is required", 400);
+  }
+  if (
+    orderName.length > 120 || email.length > 254 ||
+    (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
+    (orderPhone && (orderPhone.replace(/\D/g, "").length < 7 || orderPhone.length > 24)) ||
+    shipping.address.length > 300 || shipping.city.length > 80 ||
+    shipping.province.length > 80 || (shipping.postalCode || "").length > 30
+  ) {
+    return error("One or more contact address fields exceed the allowed format or length", 400);
+  }
+  const whatsapp = orderPhone;
+
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discount =
     typeof body.promoCode === "string" && body.promoCode.trim().toUpperCase() === "WATTQILA10"
@@ -182,6 +183,20 @@ export async function POST(request: Request) {
   const slipUrl = validateSlipDataUrl(body.slipUrl);
   if (body.slipUrl !== undefined && !slipUrl) {
     return error("Invalid payment slip image", 400);
+  }
+
+  const checkoutKey = typeof body.checkoutKey === "string" ? body.checkoutKey.slice(0, 100) : undefined;
+  if (isDraft && !checkoutKey) return error("Checkout session key is required", 400);
+
+  if (isDraft && checkoutKey) {
+    const prior = (await getOrdersByCustomer({ userId: session.sub })).find(
+      (order) => order.checkoutKey === checkoutKey && order.status === "Pending" && order.checkoutDraft
+    );
+    if (prior) {
+      const response = NextResponse.json({ success: true, message: "Pending checkout already saved", order: prior });
+      response.cookies.set(orderCookieName(prior.id), createOrderToken(prior.id), orderCookieOptions);
+      return response;
+    }
   }
 
   const newOrder: Order = {
@@ -197,11 +212,11 @@ export async function POST(request: Request) {
       ...shipping,
       fullName: orderName,
       email,
-      address: shipping.address.trim(),
-      city: shipping.city.trim(),
-      province: shipping.province.trim(),
+      address: shipping.address,
+      city: shipping.city,
+      province: shipping.province,
       phone: orderPhone,
-      postalCode: shipping.postalCode?.trim(),
+      postalCode: shipping.postalCode,
     },
     paymentMethod,
     paymentReference:
@@ -209,6 +224,8 @@ export async function POST(request: Request) {
     slipUrl: slipUrl || undefined,
     whatsapp,
     userId: session.sub,
+    checkoutKey,
+    checkoutDraft: isDraft,
     history: [
       {
         status: "Pending",
@@ -219,10 +236,32 @@ export async function POST(request: Request) {
   };
 
   try {
-    const savedOrder = await createOrder(newOrder);
+    let savedOrder: Order;
+    const existingId = typeof body.orderId === "string" ? body.orderId : "";
+    if (existingId && !isDraft) {
+      const existing = await getOrderById(existingId);
+      if (!existing || existing.userId !== session.sub) return error("Checkout order not found", 404);
+      if (existing.status !== "Pending" || !existing.checkoutDraft) return error("Checkout order can no longer be edited", 409);
+      const updated = await updateOrder(existing.id, {
+        ...newOrder,
+        id: existing.id,
+        createdAt: existing.createdAt,
+        history: existing.history,
+        checkoutKey: existing.checkoutKey,
+        checkoutDraft: false,
+      });
+      if (!updated) return error("Checkout order not found", 404);
+      savedOrder = updated;
+    } else {
+      savedOrder = await createOrder(newOrder);
+    }
+    if (!existingId || isDraft) {
+      const delivery = await sendPendingOrderEmail(savedOrder, "Pending");
+      if (delivery === "failed") console.error("Pending order email delivery failed");
+    }
     const response = NextResponse.json({
       success: true,
-      message: "Order placed successfully",
+      message: isDraft ? "Checkout saved as pending" : "Order placed successfully",
       order: savedOrder,
     });
     // Lets the signed-in customer who placed this order confirm or cancel it
