@@ -167,12 +167,12 @@ export default function ContactPage() {
               },
               {
                 icon: "location_on",
-                label: "Karachi Hub",
-                title: "Visit Us",
-                copy: "Speak with our team at the Shahrah-e-Faisal / Clifton center.",
-                detail: "Mon–Sat, 9am–7pm",
-                action: "Get Directions",
-                href: "/contact",
+                label: "Online Service",
+                title: "Karachi, Pakistan",
+                copy: "Currently serving customers online.",
+                detail: "Physical Store Coming Soon",
+                action: "WhatsApp Us",
+                href: "https://wa.me/923138869009",
               },
             ].map((item) => {
               const external = item.target === "_blank";
@@ -364,35 +364,15 @@ export default function ContactPage() {
                 <h2 className="mt-space-xs text-[28px] font-semibold leading-9 tracking-[-0.015em] text-[#191c1b]">
                   We&apos;d be happy to help you with your power needs.
                 </h2>
-                <div className="mt-space-lg space-y-space-md">
-                  <div className="flex items-start gap-space-sm rounded-lg bg-[#f3f4f1] p-space-md">
-                    <span className="material-symbols-outlined text-[20px] text-[#4d6700]">store</span>
-                    <div>
-                      <p className="text-[13px] font-semibold text-[#191c1b]">Flagship Presence</p>
-                      <p className="mt-1 text-[13px] leading-5 text-[#44474a]">
-                        Shahrah-e-Faisal / Clifton Center, Suite 402, Business Avenue, Main Shahrah-e-Faisal, Karachi.
-                      </p>
-                      <p className="mt-1 text-[12px] font-semibold text-[#151f00]">+92 21 3456 7890 • Mon–Sat, 9am–7pm</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-space-sm rounded-lg bg-[#f3f4f1] p-space-md">
-                    <span className="material-symbols-outlined text-[20px] text-[#4d6700]">precision_manufacturing</span>
-                    <div>
-                      <p className="text-[13px] font-semibold text-[#191c1b]">Lahore Service Hub</p>
-                      <p className="mt-1 text-[13px] leading-5 text-[#44474a]">
-                        Gulberg III / MM Alam Road, Plaza 14-B, Near Mini Market, Gulberg III, Lahore.
-                      </p>
-                      <p className="mt-1 text-[12px] font-semibold text-[#151f00]">+92 42 3578 9012 • Mon–Sat, 9am–7pm</p>
-                    </div>
-                  </div>
+                '<div className="mt-space-lg rounded-xl border border-[#dfe1dc] bg-[#f3f4f1] p-5">
+                  <span className="material-symbols-outlined text-2xl text-[#4d6700]">location_on</span>
+                  <p className="mt-2 text-base font-bold text-[#191c1b]">Karachi, Pakistan</p>
+                  <p className="mt-1 text-sm text-[#44474a]">Currently serving customers online.</p>
+                  <p className="mt-3 inline-flex rounded-full bg-[#e8f6ae] px-3 py-1.5 text-xs font-bold text-[#354600]">Physical Store Coming Soon</p>
                 </div>
-                <p className="mt-space-md inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4d6700]">
-                  <span className="material-symbols-outlined wq-compact text-[16px]">local_shipping</span>
-                  Same-Day Dispatch &amp; Pickup in Karachi
-                </p>
               </div>
 
-              <div className="rounded-xl border border-[#c5c6ca]/30 bg-[#edeeeb] p-space-lg">
+              <div className="rounded-xl border border-[#c5c6ca]/30 bg-[#edeeeb] p-space-lg">'
                 <p className={`${eyebrow} text-[#6b6e70]`}>Operational Schedule</p>
                 <p className="mt-space-xs text-[15px] font-semibold text-[#191c1b]">Monday to Saturday: 9:00 AM – 7:00 PM PKT</p>
                 <p className="mt-1 text-[13px] text-[#44474a]">Closed on Sundays for system recalibration.</p>
@@ -455,3 +435,4 @@ export default function ContactPage() {
     </main>
   );
 }
+

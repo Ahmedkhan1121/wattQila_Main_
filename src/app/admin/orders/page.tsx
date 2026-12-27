@@ -6,7 +6,10 @@ import { useAuth } from "@/context/AuthContext";
 import { normalizeOrderStatus, WORKFLOW_ORDER_STATUSES } from "@/lib/orderWorkflow";
 import type { Order, WorkflowOrderStatus } from "@/types";
 
-const tabs: { status: WorkflowOrderStatus; title: string; icon: string }[] = [
+type OrderTab = "All" | WorkflowOrderStatus;
+
+const tabs: { status: OrderTab; title: string; icon: string }[] = [
+  { status: "All", title: "All", icon: "list_alt" },
   { status: "Pending", title: "Pending", icon: "schedule" },
   { status: "Pending Confirmation", title: "Pending Confirmation", icon: "chat" },
   { status: "Confirmed", title: "Confirmed", icon: "task_alt" },
@@ -23,7 +26,7 @@ export default function AdminOrdersPage() {
   const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
-  const [active, setActive] = useState<WorkflowOrderStatus>("Pending Confirmation");
+  const [active, setActive] = useState<OrderTab>("All");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -49,13 +52,17 @@ export default function AdminOrdersPage() {
     if (!isLoading && isAuthenticated && user?.role === "admin") void load();
   }, [isLoading, isAuthenticated, user, router, load]);
 
-  const counts = useMemo(() => Object.fromEntries(
-    WORKFLOW_ORDER_STATUSES.map((status) => [status, orders.filter((order) => normalizeOrderStatus(order).status === status).length]),
-  ) as Record<WorkflowOrderStatus, number>, [orders]);
+  const counts = useMemo(() => ({
+    All: orders.length,
+    ...Object.fromEntries(WORKFLOW_ORDER_STATUSES.map((status) => [
+      status,
+      orders.filter((order) => normalizeOrderStatus(order).status === status).length,
+    ])),
+  }) as Record<OrderTab, number>, [orders]);
 
   const shown = useMemo(() => orders
     .map(normalizeOrderStatus)
-    .filter((order) => order.status === active)
+    .filter((order) => active === "All" || order.status === active)
     .filter((order) => {
       const q = search.trim().toLocaleLowerCase();
       return !q || [order.id, order.shipping.fullName, order.shipping.email, order.whatsapp, order.shipping.phone, ...order.items.map((item) => item.name)]
@@ -84,6 +91,25 @@ export default function AdminOrdersPage() {
     }
   };
 
+  const removeOrder = async (order: Order) => {
+    if (busyId) return;
+    if (!window.confirm(`Permanently delete order ${order.id}? This cannot be undone.`)) return;
+    setBusyId(order.id);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(order.id)}`, { method: "DELETE" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Order deletion failed");
+      setOrders((current) => current.filter((item) => item.id !== order.id));
+      setNotice(`${order.id} was permanently deleted.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Order deletion failed");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   if (isLoading || (!isAuthenticated && loading)) {
     return <main className="flex min-h-[60vh] items-center justify-center text-sm text-[#6b6e70]">Loading orders…</main>;
   }
@@ -106,7 +132,7 @@ export default function AdminOrdersPage() {
         {notice && <p role="status" className="mt-5 rounded-lg border border-lime-200 bg-lime-50 p-3 text-sm text-[#355000]">{notice}</p>}
 
         <section className="mt-7 rounded-2xl border border-[#e1e3de] bg-white p-4 shadow-sm sm:p-6">
-          <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
             {tabs.map((tab) => (
               <button key={tab.status} onClick={() => setActive(tab.status)} aria-pressed={active === tab.status}
                 className={`flex min-h-[70px] items-center justify-between gap-2 rounded-xl border px-3 py-3 text-left transition-colors ${active === tab.status ? "border-[#191c1b] bg-[#191c1b] text-white" : "border-[#e1e3de] bg-white hover:bg-[#f7f8f5]"}`}>
@@ -122,14 +148,14 @@ export default function AdminOrdersPage() {
           </div>
 
           {loading ? <p className="py-12 text-center text-sm text-[#6b6e70]">Loading orders…</p> : shown.length === 0 ? (
-            <div className="py-14 text-center"><span className="material-symbols-outlined text-4xl text-[#b2b5ae]">inbox</span><p className="mt-2 font-semibold">No {active.toLowerCase()} orders</p><p className="mt-1 text-sm text-[#6b6e70]">Orders will appear here when their status changes.</p></div>
+            <div className="py-14 text-center"><span className="material-symbols-outlined text-4xl text-[#b2b5ae]">inbox</span><p className="mt-2 font-semibold">No {active === "All" ? "" : `${active.toLowerCase()} `}orders</p><p className="mt-1 text-sm text-[#6b6e70]">Orders will appear here when their status changes.</p></div>
           ) : (
             <div className="mt-4 space-y-4">
               {shown.map((order) => {
                 const phone = order.whatsapp || order.shipping.phone;
                 return <article key={order.id} className="rounded-xl border border-[#e1e3de] bg-white p-4 sm:p-5">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                    <div><div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{order.id}</h3><span className="rounded-full bg-[#f0f1ee] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">{active}</span></div><p className="mt-1 text-xs text-[#6b6e70]">Placed {date(order.createdAt)}</p></div>
+                    <div><div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{order.id}</h3><span className="rounded-full bg-[#f0f1ee] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">{order.status}</span></div><p className="mt-1 text-xs text-[#6b6e70]">Placed {date(order.createdAt)}</p></div>
                     <p className="text-xl font-bold">{money(order.total)}</p>
                   </div>
                   <div className="mt-4 grid gap-4 border-t border-[#eff0ed] pt-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -139,12 +165,13 @@ export default function AdminOrdersPage() {
                     <div className="sm:col-span-2 lg:col-span-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#777a74]">Customer address</p><p className="mt-1 break-words text-sm">{[order.shipping.address, order.shipping.city, order.shipping.province, order.shipping.postalCode].filter(Boolean).join(", ") || "Not provided"}</p>{order.adminNotes && <p className="mt-2 text-xs text-[#656963]">Admin note: {order.adminNotes}</p>}</div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2 border-t border-[#eff0ed] pt-4">
-                    {active === "Pending Confirmation" && <>
+                    {order.status === "Pending Confirmation" && <>
                       <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Confirmed")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#b9f208] px-4 text-sm font-bold text-[#151f00] disabled:opacity-50"><span className="material-symbols-outlined text-lg">check_circle</span>Confirm order</button>
                       <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Cancelled")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-200 px-4 text-sm font-semibold text-red-800 hover:bg-red-50 disabled:opacity-50"><span className="material-symbols-outlined text-lg">cancel</span>Cancel</button>
                     </>}
-                    {active === "Pending" && <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Cancelled")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-200 px-4 text-sm font-semibold text-red-800 hover:bg-red-50 disabled:opacity-50"><span className="material-symbols-outlined text-lg">cancel</span>Cancel stale order</button>}
-                    {active === "Confirmed" && <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Completed")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#191c1b] px-4 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"><span className="material-symbols-outlined text-lg">done_all</span>Mark as completed</button>}
+                    {order.status === "Pending" && <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Cancelled")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-200 px-4 text-sm font-semibold text-red-800 hover:bg-red-50 disabled:opacity-50"><span className="material-symbols-outlined text-lg">cancel</span>Cancel stale order</button>}
+                    {order.status === "Confirmed" && <button disabled={busyId === order.id} onClick={() => void changeStatus(order, "Completed")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#191c1b] px-4 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"><span className="material-symbols-outlined text-lg">done_all</span>Mark as completed</button>}
+                    <button disabled={busyId === order.id} onClick={() => void removeOrder(order)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-300 px-4 text-sm font-semibold text-red-800 hover:bg-red-50 disabled:opacity-50"><span className="material-symbols-outlined text-lg">delete</span>Delete order</button>
                     {busyId === order.id && <span className="self-center text-xs text-[#6b6e70]">Updating…</span>}
                   </div>
                 </article>;

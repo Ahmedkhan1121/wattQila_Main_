@@ -18,6 +18,7 @@ describe("five-state order workflow", () => {
     expect(isAllowedOrderTransition("Pending", "Pending Confirmation")).toBe(true);
     expect(isAllowedOrderTransition("Pending", "Confirmed")).toBe(false);
     expect(isAllowedOrderTransition("Pending Confirmation", "Confirmed")).toBe(true);
+    expect(isAllowedOrderTransition("Confirmed", "Cancelled")).toBe(false);
     expect(isAllowedOrderTransition("Confirmed", "Completed")).toBe(true);
     expect(isAllowedOrderTransition("Completed", "Cancelled")).toBe(false);
   });

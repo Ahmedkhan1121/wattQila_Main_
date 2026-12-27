@@ -556,6 +556,26 @@ export async function cancelOrder(
   });
 }
 
+/** Permanently removes an order; callers must enforce administrator access. */
+export async function deleteOrder(id: string): Promise<Order | null> {
+  if (isPostgresConfigured()) {
+    const result = await pgQuery<{ data: Order }>(
+      "DELETE FROM orders WHERE upper(id)=upper($1) RETURNING data",
+      [id],
+    );
+    return result.rows[0]?.data || null;
+  }
+  if (IS_PRODUCTION) throw new Error("DATABASE_URL is required in production.");
+  return withWriteLock(async () => {
+    const orders = await getOrders();
+    const index = orders.findIndex((order) => order.id.toUpperCase() === id.trim().toUpperCase());
+    if (index < 0) return null;
+    const [removed] = orders.splice(index, 1);
+    await saveOrders(orders);
+    return removed;
+  });
+}
+
 /** Reserve one daily operations digest; the primary key prevents duplicate runs. */
 export async function claimOrderDigest(date: string): Promise<boolean> {
   if (isPostgresConfigured()) {

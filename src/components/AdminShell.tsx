@@ -48,6 +48,13 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: "Editorial",
+    items: [
+      { label: "Blog Library", icon: "article", href: "/admin/blogs" },
+      { label: "Customer Reviews", icon: "rate_review", href: "/admin/reviews" },
+    ],
+  },
+  {
     title: "Enterprise",
     items: [
       { label: "Staff & Roles", icon: "badge" },
@@ -142,6 +149,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     "/admin/customers": "Customers",
     "/admin/reports": "Reports",
     "/admin/settings": "Settings",
+    "/admin/blogs": "Blog Library",
+    "/admin/blogs/new": "New Article",
+    "/admin/reviews": "Customer Reviews",
   };
   const pageTitle = pageTitles[pathname] ?? "Dashboard";
   const displayName = user?.name || "Admin";
@@ -300,12 +310,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-[#c5c6ca]/30 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-7 border-t border-[#c5c6ca]/30 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         {([
           { label: "Dashboard", mobileLabel: "Home", icon: "dashboard", href: "/admin/dashboard" },
           { label: "Orders", icon: "local_shipping", href: "/admin/orders" },
           { label: "Inbox", icon: "inbox", href: "/admin/inquiries" },
           { label: "Products", icon: "inventory_2", href: "/admin/products" },
+          { label: "Content", icon: "article", href: "/admin/blogs" },
           { label: "Customers", mobileLabel: "Clients", icon: "group", href: "/admin/customers" },
           { label: "Reports", icon: "bar_chart", href: "/admin/reports" },
         ] as NavItem[]).map((item) => {
@@ -340,3 +351,5 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     </>
   );
 }
+
+
